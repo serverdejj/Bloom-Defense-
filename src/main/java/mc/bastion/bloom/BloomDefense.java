@@ -49,7 +49,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private static final int Y=80, SIZE=30;
     private static final List<String> DIFF=List.of("facil","normal","dificil");
     @Override public void onEnable(){
-        saveDefaultConfig(); getConfig().options().copyDefaults(true); if(!getConfig().getBoolean("visuals.scale-migrated-v04",false)){if(Math.abs(getConfig().getDouble("visuals.enemy-scale",.30)-.40)<.000001)getConfig().set("visuals.enemy-scale",.30);getConfig().set("visuals.scale-migrated-v04",true);} saveConfig(); plantKey=new NamespacedKey(this,"plant"); entityKey=new NamespacedKey(this,"visual");
+        saveDefaultConfig(); getConfig().options().copyDefaults(true); if(!getConfig().getBoolean("visuals.scale-migrated-v04",false)){if(Math.abs(getConfig().getDouble("visuals.enemy-scale",.30)-.40)<.000001)getConfig().set("visuals.enemy-scale",.30);getConfig().set("visuals.scale-migrated-v04",true);} if(!getConfig().getBoolean("visuals.fountain-size-migrated-v104",false)){if(Math.abs(getConfig().getDouble("plants.regador.fountain-scale",.28)-.45)<.000001)getConfig().set("plants.regador.fountain-scale",.28);getConfig().set("visuals.fountain-size-migrated-v104",true);} saveConfig(); plantKey=new NamespacedKey(this,"plant"); entityKey=new NamespacedKey(this,"visual");
         loadTags();
         dataFile=new File(getDataFolder(),"players.yml"); data=YamlConfiguration.loadConfiguration(dataFile); hotbarKey=new NamespacedKey(this,"lobby_item"); loadCollectionConfig(); migrateUnits();
         world=Bukkit.createWorld(new WorldCreator(getConfig().getString("world","bloom_prototype")).generator(new ChunkGenerator(){
@@ -261,7 +261,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         int levelValue(String k,int fallback){List<Integer> vals=getConfig().getIntegerList(key(k));return vals.isEmpty()?fallback:vals.get(Math.min(level-1,vals.size()-1));}
         ItemDisplay prop(Location l,Material m,float scale){return world.spawn(l,ItemDisplay.class,e->{mark(e);e.setGravity(false);e.setInvulnerable(true);e.setItemStack(new ItemStack(m));var tr=e.getTransformation();tr.getScale().set(scale,scale,scale);e.setTransformation(tr);e.setViewRange((float)num("visuals.unit-view-range",3.5));e.setTeleportDuration(1);});}
         void createFountain(){
-            Game g=gamesByPlayer.get(owner); double scale=Math.max(.15,Math.min(.65,num(key("fountain-scale"),.45)));
+            Game g=gamesByPlayer.get(owner); double scale=Math.max(.15,Math.min(.65,num(key("fountain-scale"),.28)));
             waterSource=loc.clone().add(-.28,0,0);
             if(g!=null&&!g.arena.inside(waterSource))waterSource=loc.clone().add(.0,0,-.28);
             if(!getConfig().getBoolean(key("fountain-enabled"),true))return;

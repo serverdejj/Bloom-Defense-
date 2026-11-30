@@ -40,7 +40,7 @@ plants:
   flor_hielo: {name: Flor de hielo, material: BLUE_ORCHID, rarity: '&bRARA', cost: 450, damage: 25, range: 6.0, interval-ticks: 30, limit: 6, max-level: 5, upgrade-cost: 180, slow-ticks: 40, slow-factor: 0.65}
   regador:
     fountain-enabled: true
-    fountain-scale: 0.45
+    fountain-scale: 0.28
     name: El Regador
     material: WATER_BUCKET
     icon-texture-url: https://textures.minecraft.net/texture/c7e575cff11014a5acadf33ee488568cc89e43193511ca74efc83eebb76f4
