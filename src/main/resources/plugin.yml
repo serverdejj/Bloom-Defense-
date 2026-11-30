@@ -1,5 +1,5 @@
 name: BloomDefense
-version: 0.10.5
+version: 0.11.0
 main: mc.bastion.bloom.BloomDefense
 api-version: '1.21'
 author: BASTION MC
@@ -19,6 +19,8 @@ commands:
     description: Colección de plantas
   equipamiento:
     description: Equipamiento
+  cajas:
+    description: Cajas de plantas
   perfil:
     description: Perfil
   enciclopedia:

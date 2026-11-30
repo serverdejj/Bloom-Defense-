@@ -60,3 +60,11 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Iconos de cabeza de aldeano para Ventas y Regador, configurables con icon-texture-url. Referencias: https://minecraft-heads.com/custom-heads/head/70578-villager-farmer y https://headdb.org/details/72addbc1-e43e-3b0f-82a8-d89255e3509a .
 - La visibilidad del aldeano real depende también del cliente y del tracking del servidor; no se altera spigot.yml automáticamente. Si desaparece, probar distancia de entidades del cliente al 200% y revisar world-settings.bloom_prototype.entity-tracking-range en spigot.yml.
 - Sin cambios en el sonido de Ventas ni en los datos guardados.
+
+## Cajas físicas (0.11.0)
+- `/bloom caja set comun|encantada|mistica|evento`: colocar en el lobby.
+- `/bloom caja remove <tipo>`, `/bloom caja lista`, `/bloom caja reload` (OP).
+- Ubicaciones guardadas inmediatamente en `crates-locations.yml`, con respaldo `.bak` al actualizar. Se restauran al cargar el chunk.
+- `/bloom coins give|remove|set <jugador conectado> <cantidad>`, `/bloom coins balance <jugador conectado>` (OP o consola).
+- Abrir 1 o 10; las recompensas se guardan antes de la animación. Si no hay caja física cerca, se muestra directamente el resumen.
+- Las rarezas sin plantas disponibles se excluyen de las tiradas hasta que se agreguen unidades. Los porcentajes del resultado son por planta y por tirada.

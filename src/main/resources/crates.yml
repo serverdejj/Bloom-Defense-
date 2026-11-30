@@ -1,0 +1,145 @@
+rotation-minutes: 60
+units-per-rarity: 3
+animation:
+  steps: 20
+  interval-ticks: 3
+  bag-material: BUNDLE
+  burst-ticks: 30
+  display-ticks: 70
+  sound: entity.firework_rocket.blast
+pools:
+  comun:
+  - ventas
+  - cactus
+  poco_comun:
+  - hongo
+  rara:
+  - flor_hielo
+  epica:
+  - regador
+  legendaria: []
+  mitica: []
+  secreta: []
+rarities:
+  comun:
+    name: '&7COMÚN'
+    material: COAL
+  poco_comun:
+    name: '&aPOCO COMÚN'
+    material: EMERALD
+  rara:
+    name: '&bRARA'
+    material: DIAMOND
+  epica:
+    name: '&5ÉPICA'
+    material: AMETHYST_SHARD
+  legendaria:
+    name: '&6LEGENDARIA'
+    material: GOLD_INGOT
+  mitica:
+    name: '&dMÍTICA'
+    material: NETHER_STAR
+  secreta:
+    name: '&cSECRETA'
+    material: DRAGON_EGG
+boxes:
+  comun:
+    enabled: true
+    slot: 10
+    name: '&7Caja Común'
+    material: CHEST
+    price: 100
+    weights:
+      comun: 65
+      poco_comun: 24
+      rara: 8
+      epica: 2.889
+      legendaria: 0.1
+      mitica: 0.01
+      secreta: 0.001
+    price-ten: 900
+  encantada:
+    enabled: true
+    slot: 12
+    name: '&5Caja Encantada'
+    material: ENDER_CHEST
+    price: 200
+    weights:
+      comun: 45
+      poco_comun: 30
+      rara: 18
+      epica: 6.889
+      legendaria: 0.1
+      mitica: 0.01
+      secreta: 0.001
+    price-ten: 1800
+  mistica:
+    enabled: true
+    slot: 14
+    name: '&dCaja Mística'
+    material: PURPLE_SHULKER_BOX
+    price: 500
+    weights:
+      comun: 25
+      poco_comun: 30
+      rara: 30
+      epica: 14.889
+      legendaria: 0.1
+      mitica: 0.01
+      secreta: 0.001
+    price-ten: 4500
+  evento:
+    enabled: false
+    slot: 16
+    name: '&6Caja de Evento'
+    material: BARREL
+    price: 100
+    weights:
+      comun: 65
+      poco_comun: 24
+      rara: 8
+      epica: 2.889
+      legendaria: 0.1
+      mitica: 0.01
+      secreta: 0.001
+menu:
+  title: '&8Cajas de plantas'
+  price: '&ePrecio: {price} SC'
+  inspect: '&aClic para ver recompensas'
+  balance: '&eSaldo: {coins} SC'
+  detail-title: '&8Recompensas: {box}'
+  chance: '&fProbabilidad: {chance}%'
+  empty-rarity: '&7Sin unidades disponibles'
+  open: '&aAbrir 1: {price} SC'
+  affordable: '&7Puedes abrir: {count}'
+  back: '&eVolver'
+  rotation: '&eRotación: {time}'
+  rolling: '&8Abriendo caja...'
+  open-ten: '&aAbrir 10: {price} SC'
+  result-title: '&6¡FELICIDADES!'
+  congrats: '&6¡Felicidades!'
+  again: '&aAbrir nuevamente'
+  close: '&cCerrar'
+  saved: '&aRecompensas añadidas a tu colección'
+messages:
+  coming-soon: '&ePróximamente en desarrollo'
+  player-not-found: '&cJugador no conectado.'
+  invalid-amount: '&cCantidad inválida.'
+  save-error: '&cNo se pudo guardar.'
+  coins-updated: '&aSaldo de {player}: {coins} SC'
+  rotated: '&eLas recompensas cambiaron.'
+  funds: '&cNo tienes suficientes Seed Coins.'
+  full: '&cColección llena.'
+  empty: '&cNo hay recompensas disponibles.'
+  reward: '&aHas obtenido: {plant}'
+  location-saved: '&aCaja actualizada.'
+physical:
+  scale: 1.2
+  hologram-height: 1.7
+  view-range: 4
+  particles: true
+  hologram: '&e{price} SC
+
+    &aClic derecho
+
+    &7Rotación: {time}'
