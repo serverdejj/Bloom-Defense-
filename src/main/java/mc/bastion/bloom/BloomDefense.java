@@ -41,6 +41,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private YamlConfiguration data;
     private File dataFile;
     private YamlConfiguration tags;
+    private final Map<UUID,TextDisplay> lobbyTags=new HashMap<>();
     private final Map<UUID,Long> tagResume=new HashMap<>();
     private long tick, engineNanos;
     private static final int Y=80, SIZE=30;
@@ -68,13 +69,13 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         for(String d:DIFF)for(int n=1;n<=4;n++)queues.add(new Queue(n,d));
         Bukkit.getScheduler().runTaskTimer(this,this::step,1,1);
     }
-    @Override public void onDisable(){for(Game g:new ArrayList<>(games))g.close();for(TextDisplay t:platformTags.values())t.remove();saveData();}
+    @Override public void onDisable(){for(Game g:new ArrayList<>(games))g.close();for(TextDisplay t:platformTags.values())t.remove();clearLobbyTags();saveData();}
     private World lobbyWorld(){Location l=lobbyData==null?null:lobbyData.getLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.getWorld();World w=Bukkit.getWorld(getConfig().getString("lobby-world","spawn"));return w!=null?w:Bukkit.getWorlds().stream().filter(x->x!=world).findFirst().orElse(null);}
     private Location lobbySpawn(Location fallback){Location l=lobbyData==null?null:lobbyData.getLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.clone();World w=lobbyWorld();return w==null?fallback:w.getSpawnLocation();}
     private boolean lobbyMob(Entity e){return e.getWorld()==lobbyWorld()&&e instanceof Mob&&!e.getPersistentDataContainer().has(entityKey,PersistentDataType.BYTE)&&!e.hasMetadata("NPC");}
     private void protectLobby(){World w=lobbyWorld();if(w==null)return;w.setGameRule(GameRule.DO_MOB_SPAWNING,false);w.setSpawnFlags(false,false);for(Entity e:w.getEntities())if(lobbyMob(e))e.remove();}
     private YamlConfiguration resourceYaml(String name){File f=new File(getDataFolder(),name);if(!f.exists())saveResource(name,false);YamlConfiguration y=YamlConfiguration.loadConfiguration(f);try(var in=getResource(name)){if(in!=null)y.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)));}catch(IOException ex){getLogger().warning(ex.toString());}return y;}
-    private void loadLobby(){wandKey=new NamespacedKey(this,"platform_wand");lobbyFile=new File(getDataFolder(),"lobby.yml");lobbyData=YamlConfiguration.loadConfiguration(lobbyFile);holograms=resourceYaml("holograms.yml");lobbyMenus=resourceYaml("lobby-menus.yml");for(TextDisplay t:platformTags.values())t.remove();platformTags.clear();platforms.clear();standing.clear();for(String d:DIFF){Location a=lobbyData.getLocation("platforms."+d+".a"),b=lobbyData.getLocation("platforms."+d+".b");if(a!=null&&b!=null&&a.getWorld()!=null&&a.getWorld()==b.getWorld())platforms.put(d,new Platform(a,b));}protectLobby();refreshPlatforms();}
+    private void loadLobby(){wandKey=new NamespacedKey(this,"platform_wand");lobbyFile=new File(getDataFolder(),"lobby.yml");lobbyData=YamlConfiguration.loadConfiguration(lobbyFile);holograms=resourceYaml("holograms.yml");lobbyMenus=resourceYaml("lobby-menus.yml");migrateLobbyMenus();for(TextDisplay t:platformTags.values())t.remove();platformTags.clear();platforms.clear();standing.clear();for(String d:DIFF){Location a=lobbyData.getLocation("platforms."+d+".a"),b=lobbyData.getLocation("platforms."+d+".b");if(a!=null&&b!=null&&a.getWorld()!=null&&a.getWorld()==b.getWorld())platforms.put(d,new Platform(a,b));}protectLobby();refreshPlatforms();}
     private void saveLobby(){try{lobbyData.save(lobbyFile);}catch(IOException ex){getLogger().warning(ex.toString());}}
     private String lm(String key,String... kv){String v=lobbyMenus.getString("messages."+key,key);for(int i=0;i+1<kv.length;i+=2)v=v.replace("{"+kv[i]+"}",kv[i+1]);return color(v);}
     private String difficultyName(String d){return lobbyMenus.getString("difficulty-names."+d,d);}
@@ -84,8 +85,47 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private void platformCommand(Player p,String[] a){if(a.length<2){p.sendMessage("/bloom plataforma wand|crear|eliminar|lista");return;}switch(a[1]){case "wand"->{ItemStack i=new ItemStack(Material.GOLDEN_AXE);var meta=i.getItemMeta();meta.setDisplayName(lm("wand-name"));meta.getPersistentDataContainer().set(wandKey,PersistentDataType.BYTE,(byte)1);i.setItemMeta(meta);p.getInventory().addItem(i);}case "crear"->{if(a.length!=3||!DIFF.contains(a[2]))return;Location[] c=corners.get(p.getUniqueId());if(c==null||c[0]==null||c[1]==null||c[0].getWorld()!=c[1].getWorld()||c[0].getWorld()!=lobbyWorld()){p.sendMessage(lm("select-first"));return;}lobbyData.set("platforms."+a[2]+".a",c[0]);lobbyData.set("platforms."+a[2]+".b",c[1]);saveLobby();platforms.put(a[2],new Platform(c[0],c[1]));refreshPlatforms();p.sendMessage(lm("platform-saved","difficulty",a[2]));}case "eliminar"->{if(a.length!=3||!DIFF.contains(a[2]))return;platforms.remove(a[2]);lobbyData.set("platforms."+a[2],null);saveLobby();refreshPlatforms();}case "lista"->p.sendMessage(String.join(", ",platforms.keySet()));}}
     private void selectCorner(PlayerInteractEvent e){Player p=e.getPlayer();ItemStack i=e.getItem();if(!p.isOp()||e.getHand()!=EquipmentSlot.HAND||i==null||!i.hasItemMeta()||!i.getItemMeta().getPersistentDataContainer().has(wandKey,PersistentDataType.BYTE)||e.getClickedBlock()==null)return;int n=switch(e.getAction()){case LEFT_CLICK_BLOCK->0;case RIGHT_CLICK_BLOCK->1;default->-1;};if(n<0)return;e.setCancelled(true);corners.computeIfAbsent(p.getUniqueId(),x->new Location[2])[n]=e.getClickedBlock().getLocation();p.sendMessage(lm("corner","number",""+(n+1)));}
     private void lobbyMove(PlayerMoveEvent e){Player p=e.getPlayer();Location l=e.getTo();UUID u=p.getUniqueId();if(l.getWorld()==lobbyWorld()&&l.getY()<getConfig().getDouble("lobby-void-y",-32)){e.setTo(lobbySpawn(l));return;}if(e.getFrom().getWorld()==l.getWorld()&&e.getFrom().getBlockX()==l.getBlockX()&&e.getFrom().getBlockY()==l.getBlockY()&&e.getFrom().getBlockZ()==l.getBlockZ())return;String d=null;for(var entry:platforms.entrySet())if(entry.getValue().contains(l)){d=entry.getKey();break;}String before=standing.get(u);if(d==null){standing.remove(u);return;}standing.put(u,d);if(d.equals(before)||queued.containsKey(u))return;String chosen=d;Bukkit.getScheduler().runTask(this,()->{if(p.isOnline()&&chosen.equals(standing.get(u))&&!gamesByPlayer.containsKey(u)&&!queued.containsKey(u))openQueue(p,chosen);});}
-    private void openQueue(Player p,String d){if(!unlocked(p.getUniqueId(),d)){tell(p,"locked","player",p.getName(),"difficulty",difficultyName(d));return;}Inventory inv=menu("queue:"+d,lobbyMenus.getString("title","&aSelecciona modalidad").replace("{difficulty}",difficultyName(d)));for(int n=1;n<=4;n++){Queue q=queue(d,n);String k="modes."+n;Material m=Material.matchMaterial(lobbyMenus.getString(k+".material","PLAYER_HEAD"));String name=lobbyMenus.getString(k+".name",List.of("SOLO","DUO","TRIO","SQUAD").get(n-1));int slot=lobbyMenus.getInt(k+".slot",9+n*2);if(slot<0||slot>=27)continue;String[] lore=lobbyMenus.getStringList(k+".lore").stream().map(x->x.replace("{players}",""+q.members.size()).replace("{capacity}",""+q.capacity)).toArray(String[]::new);button(inv,slot,m==null?Material.PLAYER_HEAD:m,name,lore);}p.openInventory(inv);}
-    private void lobbyClick(InventoryClickEvent e,Player p){if(!(e.getView().getTopInventory().getHolder() instanceof Menu m)||!m.kind.startsWith("queue:"))return;e.setCancelled(true);String d=m.kind.substring(6);if(!DIFF.contains(d)||queued.containsKey(p.getUniqueId()))return;for(int n=1;n<=4;n++)if(e.getRawSlot()==lobbyMenus.getInt("modes."+n+".slot",9+n*2)){int capacity=n;Bukkit.getScheduler().runTask(this,()->{if(!p.isOnline()||gamesByPlayer.containsKey(p.getUniqueId())||queued.containsKey(p.getUniqueId()))return;p.closeInventory();queue(d,capacity).join(p,d);});break;}}
+    private int queueSize(){return Math.max(9,Math.min(54,9*((lobbyMenus.getInt("size",45)+8)/9)));}
+    private int modeSlot(int n){return lobbyMenus.getInt("modes."+n+".slot",17+n*2);}
+    private int closeSlot(){return lobbyMenus.getInt("close.slot",40);}
+    private void migrateLobbyMenus(){
+        if(!lobbyMenus.contains("size",true)){
+            boolean old=true;for(int n=1;n<=4;n++)old &= lobbyMenus.getInt("modes."+n+".slot")==9+n*2;
+            if(old)for(int n=1;n<=4;n++)lobbyMenus.set("modes."+n+".slot",17+n*2);
+            lobbyMenus.set("size",45);
+        }
+        lobbyMenus.options().copyDefaults(true);
+        try{lobbyMenus.save(new File(getDataFolder(),"lobby-menus.yml"));}catch(IOException ex){getLogger().warning(ex.toString());}
+    }
+    private Material menuMaterial(String key,Material fallback){Material m=Material.matchMaterial(lobbyMenus.getString(key,fallback.name()));return m!=null&&m.isItem()&&!m.isAir()?m:fallback;}
+    private net.kyori.adventure.text.Component menuText(String value){return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(color(value)).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false);}
+    private ItemStack lobbyItem(Material material,String name,List<String> lore,int amount){ItemStack i=new ItemStack(material,Math.max(1,Math.min(material.getMaxStackSize(),amount)));var m=i.getItemMeta();m.displayName(menuText(name));m.lore(lore.stream().map(this::menuText).toList());i.setItemMeta(m);return i;}
+    private void openQueue(Player p,String d){
+        if(!unlocked(p.getUniqueId(),d)){tell(p,"locked","player",p.getName(),"difficulty",difficultyName(d));return;}
+        Inventory inv=Bukkit.createInventory(new Menu("queue:"+d),queueSize(),color(lobbyMenus.getString("title","&aSelecciona modalidad").replace("{difficulty}",difficultyName(d))));
+        if(lobbyMenus.getBoolean("decoration.enabled",true))for(int slot=0;slot<inv.getSize();slot++){
+            boolean corner=slot==0||slot==8||slot==inv.getSize()-9||slot==inv.getSize()-1;
+            if(corner||slot<9||slot>=inv.getSize()-9||slot%9==0||slot%9==8){String key=corner?"decoration.corners."+d:"decoration.border";inv.setItem(slot,lobbyItem(menuMaterial(key,Material.GRAY_STAINED_GLASS_PANE),lobbyMenus.getString("decoration.name"," "),List.of(),1));}
+        }
+        for(int n=1;n<=4;n++){
+            Queue q=queue(d,n);String k="modes."+n;int slot=modeSlot(n);if(slot<0||slot>=inv.getSize())continue;
+            String name=lobbyMenus.getString(k+".name",List.of("SOLO","DUO","TRIO","SQUAD").get(n-1));
+            List<String> lore=lobbyMenus.getStringList(k+".lore").stream().map(x->x.replace("{players}",""+q.members.size()).replace("{capacity}",""+q.capacity)).toList();
+            ItemStack item=lobbyItem(menuMaterial(k+".material",Material.PLAYER_HEAD),name,lore,lobbyMenus.getInt(k+".amount",n));
+            if(item.getItemMeta() instanceof org.bukkit.inventory.meta.SkullMeta skull){
+                String url=lobbyMenus.getString(k+".texture-url","");
+                try{if(!url.isBlank()){
+                    java.net.URI uri=java.net.URI.create(url);if(!"https".equals(uri.getScheme())||!"textures.minecraft.net".equalsIgnoreCase(uri.getHost())||!uri.getPath().matches("/texture/[a-fA-F0-9]+"))throw new IllegalArgumentException("URL de textura inválida");
+                    var profile=Bukkit.createPlayerProfile(UUID.nameUUIDFromBytes(url.getBytes(java.nio.charset.StandardCharsets.UTF_8)));var textures=profile.getTextures();textures.setSkin(uri.toURL());profile.setTextures(textures);skull.setOwnerProfile(profile);
+                }else skull.setOwningPlayer(p);}catch(Exception ex){skull.setOwningPlayer(p);}item.setItemMeta(skull);
+            }
+            inv.setItem(slot,item);
+        }
+        if(closeSlot()>=0&&closeSlot()<inv.getSize())inv.setItem(closeSlot(),lobbyItem(menuMaterial("close.material",Material.BARRIER),lobbyMenus.getString("close.name","&cCerrar"),lobbyMenus.getStringList("close.lore"),1));
+        p.openInventory(inv);
+    }
+    private void lobbyClick(InventoryClickEvent e,Player p){if(!(e.getView().getTopInventory().getHolder() instanceof Menu m)||!m.kind.startsWith("queue:"))return;e.setCancelled(true);String d=m.kind.substring(6);if(!DIFF.contains(d)||queued.containsKey(p.getUniqueId())||e.getRawSlot()<0||e.getRawSlot()>=e.getView().getTopInventory().getSize())return;if(e.getRawSlot()==closeSlot()){Bukkit.getScheduler().runTask(this,p::closeInventory);return;}for(int n=1;n<=4;n++)if(e.getRawSlot()==modeSlot(n)){int capacity=n;Bukkit.getScheduler().runTask(this,()->{if(!p.isOnline()||gamesByPlayer.containsKey(p.getUniqueId())||queued.containsKey(p.getUniqueId()))return;p.closeInventory();try{p.playSound(p.getLocation(),lobbyMenus.getString("select-sound","minecraft:ui.button.click"),1,1);}catch(IllegalArgumentException ignored){}queue(d,capacity).join(p,d);});break;}}
+    @EventHandler public void lobbyDrag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof Menu m&&m.kind.startsWith("queue:"))e.setCancelled(true);}
     @EventHandler public void joinLobby(PlayerJoinEvent e){Player p=e.getPlayer();Bukkit.getScheduler().runTask(this,()->{if(p.isOnline()&&!gamesByPlayer.containsKey(p.getUniqueId()))tp(p,lobbySpawn(p.getLocation()));});}
     @EventHandler public void lobbyRespawn(PlayerRespawnEvent e){if(!gamesByPlayer.containsKey(e.getPlayer().getUniqueId()))e.setRespawnLocation(lobbySpawn(e.getRespawnLocation()));}
     private void saveData(){if(data==null)return;try{data.save(dataFile);}catch(IOException ex){getLogger().warning(ex.toString());}}
@@ -96,9 +136,21 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private void tell(Player p,String k,String... kv){p.sendMessage(msg("prefix")+msg(k,kv));}
     private boolean unlocked(UUID u,String diff){return diff.equals("facil")||data.getInt(u+".wins."+(diff.equals("normal")?"facil":"normal"))>0;}
     private void tp(Player p,Location l){detachTravel(p);internalTeleport.add(p.getUniqueId());try{if(!p.teleport(l))getLogger().warning("Teleport rechazado: "+p.getName());}finally{internalTeleport.remove(p.getUniqueId());}}
-    private void detachTravel(Player p){Game g=gamesByPlayer.get(p.getUniqueId());if(g!=null){removeTag(g.playerTags.remove(p.getUniqueId()));tagResume.put(p.getUniqueId(),tick+Math.max(1,tags.getInt("player.remount-delay-ticks",5)));}}
+    private void detachTravel(Player p){removeTag(lobbyTags.remove(p.getUniqueId()));tagResume.put(p.getUniqueId(),tick+Math.max(1,tags.getInt("lobby.remount-delay-ticks",5)));Game g=gamesByPlayer.get(p.getUniqueId());if(g!=null){removeTag(g.playerTags.remove(p.getUniqueId()));tagResume.put(p.getUniqueId(),tick+Math.max(1,tags.getInt("player.remount-delay-ticks",5)));}}
+    private void clearLobbyTags(){for(TextDisplay d:lobbyTags.values())removeTag(d);lobbyTags.clear();}
+    private void updateLobbyTags(){
+        lobbyTags.entrySet().removeIf(entry->{Player p=Bukkit.getPlayer(entry.getKey());if(p==null||p.getWorld()!=lobbyWorld()||gamesByPlayer.containsKey(entry.getKey())||!tags.getBoolean("lobby.enabled",true)){removeTag(entry.getValue());return true;}return false;});
+        if(!tags.getBoolean("lobby.enabled",true))return;
+        World lobby=lobbyWorld();if(lobby==null)return;
+        for(Player p:lobby.getPlayers()){
+            UUID u=p.getUniqueId();if(gamesByPlayer.containsKey(u)||p.isDead()||tick<tagResume.getOrDefault(u,0L))continue;tagResume.remove(u);
+            TextDisplay tag=lobbyTags.get(u);
+            String text=color(formatTag("lobby.format","plants",""+data.getInt(u+".collection-count",0),"capacity",""+data.getInt(u+".collection-capacity",200),"coins",""+data.getInt(u+".seed-coins",0),"level",""+data.getInt(u+".level",1),"player",p.getName()));
+            if(tag==null||!tag.isValid()||!p.equals(tag.getVehicle())){removeTag(tag);tag=mountedTag(p,"lobby",(float)tags.getDouble("lobby.passenger-height-offset",.2),text);if(tag!=null)lobbyTags.put(u,tag);else lobbyTags.remove(u);}else if(!text.equals(tag.getText()))tag.setText(text);
+        }
+    }
     private void removeTag(TextDisplay d){if(d!=null){Entity v=d.getVehicle();if(v!=null)v.removePassenger(d);d.remove();}}
-    private void loadTags(){File f=new File(getDataFolder(),"nametags.yml");boolean fresh=!f.exists();if(fresh)saveResource("nametags.yml",false);tags=YamlConfiguration.loadConfiguration(f);try(var in=getResource("nametags.yml")){if(in!=null)tags.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)));}catch(IOException ex){getLogger().warning(ex.toString());}if(fresh){tags.set("player.format",getConfig().getString("player-tag.format",tags.getString("player.format")));tags.set("player.scale",num("player-tag.scale",1));tags.set("player.view-range",num("player-tag.view-range",1));tags.set("enemy.view-range",num("visuals.enemy-tag-view-range",1));tags.set("plant.height-offset",num("visuals.plant-label-offset",.4));tags.set("plant.damage-line",getConfig().getString("visuals.plant-damage-line","&cDaño: &f{damage}"));try{tags.save(f);}catch(IOException ex){getLogger().warning(ex.toString());}}}
+    private void loadTags(){File f=new File(getDataFolder(),"nametags.yml");boolean fresh=!f.exists();if(fresh)saveResource("nametags.yml",false);tags=YamlConfiguration.loadConfiguration(f);try(var in=getResource("nametags.yml")){if(in!=null)tags.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)));}catch(IOException ex){getLogger().warning(ex.toString());}if(!tags.contains("lobby",true)){tags.options().copyDefaults(true);try{tags.save(f);}catch(IOException ex){getLogger().warning(ex.toString());}}if(fresh){tags.set("player.format",getConfig().getString("player-tag.format",tags.getString("player.format")));tags.set("player.scale",num("player-tag.scale",1));tags.set("player.view-range",num("player-tag.view-range",1));tags.set("enemy.view-range",num("visuals.enemy-tag-view-range",1));tags.set("plant.height-offset",num("visuals.plant-label-offset",.4));tags.set("plant.damage-line",getConfig().getString("visuals.plant-damage-line","&cDaño: &f{damage}"));try{tags.save(f);}catch(IOException ex){getLogger().warning(ex.toString());}}}
     private String formatTag(String key,String... kv){String value=tags.getString(key,"");for(int i=0;i+1<kv.length;i+=2)value=value.replace("{"+kv[i]+"}",kv[i+1]);return value;}
     private void styleTag(TextDisplay d,String key,float offset){float scale=(float)Math.max(.05,tags.getDouble(key+".scale",1));var tr=d.getTransformation();tr.getScale().set(scale,scale,scale);tr.getTranslation().set(0,offset,0);d.setTransformation(tr);d.setViewRange((float)Math.max(.01,tags.getDouble(key+".view-range",1)));d.setShadowed(tags.getBoolean(key+".shadow",true));d.setDefaultBackground(tags.getBoolean(key+".background",false));d.setInterpolationDuration(0);}
     private TextDisplay mountedTag(Entity vehicle,String key,float offset,String text){TextDisplay d=label(vehicle.getLocation(),text);styleTag(d,key,offset);if(!vehicle.addPassenger(d)){d.remove();return null;}return d;}
@@ -199,7 +251,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         void leave(UUID u){detach(u,true);if(members.isEmpty())close();else if(!results&&votes.size()>=needed()&&(wave==0||spawning==0&&wave<total))begin();}
         void close(){if(closed)return;closed=true;for(UUID u:new ArrayList<>(members.keySet()))detach(u,true);clean();base.removeAll();waves.removeAll();arena.release();games.remove(this);}
     }
-    private void step(){long start=System.nanoTime();tick++;for(Queue q:queues)q.update();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
+    private void step(){long start=System.nanoTime();tick++;if(tick%4==0)updateLobbyTags();for(Queue q:queues)q.update();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
     private record Menu(String kind) implements InventoryHolder{public Inventory getInventory(){return null;}}
     private Inventory menu(String kind,String title){return Bukkit.createInventory(new Menu(kind),27,color(title));}
     private void button(Inventory inv,int slot,Material m,String name,String... lore){ItemStack item=new ItemStack(m);var meta=item.getItemMeta();meta.setDisplayName(color(name));meta.setLore(Arrays.stream(lore).map(this::color).toList());item.setItemMeta(meta);inv.setItem(slot,item);}
@@ -211,7 +263,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     @EventHandler public void move(PlayerMoveEvent e){if(e instanceof PlayerTeleportEvent)return;Game g=gamesByPlayer.get(e.getPlayer().getUniqueId());if(g!=null&&e.getTo()!=null&&!g.arena.inside(e.getTo()))e.setTo(g.arena.spawn());else if(g==null&&e.getTo()!=null)lobbyMove(e);}
     @EventHandler(priority=EventPriority.LOWEST) public void beforeTeleport(PlayerTeleportEvent e){detachTravel(e.getPlayer());}
     @EventHandler public void teleport(PlayerTeleportEvent e){if(gamesByPlayer.containsKey(e.getPlayer().getUniqueId())&&!internalTeleport.contains(e.getPlayer().getUniqueId()))e.setCancelled(true);}
-    @EventHandler public void quit(PlayerQuitEvent e){UUID u=e.getPlayer().getUniqueId();standing.remove(u);corners.remove(u);leaveQueue(u);Game g=gamesByPlayer.get(u);if(g!=null)g.leave(u);}
+    @EventHandler public void quit(PlayerQuitEvent e){UUID u=e.getPlayer().getUniqueId();removeTag(lobbyTags.remove(u));tagResume.remove(u);standing.remove(u);corners.remove(u);leaveQueue(u);Game g=gamesByPlayer.get(u);if(g!=null)g.leave(u);}
     private boolean foreign(Entity e){return e.getWorld()==world&&!(e instanceof Player)&&!e.getPersistentDataContainer().has(entityKey,PersistentDataType.BYTE);}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void preventForeignSpawn(EntitySpawnEvent e){if(foreign(e.getEntity())||lobbyMob(e.getEntity()))e.setCancelled(true);}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void preventForeignCreature(CreatureSpawnEvent e){if(foreign(e.getEntity())||lobbyMob(e.getEntity()))e.setCancelled(true);}
@@ -239,7 +291,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         case "repetir" -> {if(g!=null&&g.results){g.replay.add(u);p.closeInventory();}}
         case "perfil" -> {p.sendMessage(color("&aSeed Coins: &f"+data.getInt(u+".seed-coins")));for(String d:DIFF)p.sendMessage(color("&e"+d+": &f"+data.getInt(u+".wins."+d)+" victorias"));}
         case "rendimiento" -> {if(!p.isOp()){tell(p,"denied");return true;}p.sendMessage(color("&aPartidas: &f"+games.size()+" &7| &aArenas libres: &f"+arenas.stream().filter(x->!x.busy).count()+" &7| &aMotor ms/tick: &f"+String.format(Locale.ROOT,"%.3f",engineNanos/1e6)));p.sendMessage(color("&aUnidades: &f"+games.stream().mapToInt(x->x.towers.size()).sum()+" &7| &aEnemigos: &f"+games.stream().mapToInt(x->x.enemies.size()).sum()));}
-        case "reload" -> {if(!p.isOp()){tell(p,"denied");return true;}reloadConfig();loadTags();loadLobby();for(Game game:games){for(TextDisplay tag:game.playerTags.values())removeTag(tag);game.playerTags.clear();for(Enemy enemy:game.enemies){removeTag(enemy.tag);enemy.tag=null;enemy.ensureTag();}for(Tower tower:game.towers){for(UUID id:game.members.keySet()){Player viewer=Bukkit.getPlayer(id);if(viewer!=null)viewer.hideEntity(this,tower.tag);}tower.refresh();}game.looked.clear();}p.sendMessage(color("&aConfiguración y nametags recargados."));}
+        case "reload" -> {if(!p.isOp()){tell(p,"denied");return true;}reloadConfig();clearLobbyTags();loadTags();loadLobby();for(Game game:games){for(TextDisplay tag:game.playerTags.values())removeTag(tag);game.playerTags.clear();for(Enemy enemy:game.enemies){removeTag(enemy.tag);enemy.tag=null;enemy.ensureTag();}for(Tower tower:game.towers){for(UUID id:game.members.keySet()){Player viewer=Bukkit.getPlayer(id);if(viewer!=null)viewer.hideEntity(this,tower.tag);}tower.refresh();}game.looked.clear();}p.sendMessage(color("&aConfiguración y nametags recargados."));}
         case "prueba" -> {if(!p.isOp()){tell(p,"denied");return true;}if(g==null){leaveQueue(u);start(List.of(p),a.length>1&&DIFF.contains(a[1])?a[1]:"facil",true);}}
         default -> p.sendMessage(color("&cSubcomando desconocido."));
     }return true;}

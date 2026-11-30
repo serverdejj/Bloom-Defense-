@@ -42,3 +42,6 @@ Nametags montados directamente, desmontaje previo a viajes de jugadores. Configu
 - lobby.yml guarda coordenadas; holograms.yml y lobby-menus.yml permiten personalización.
 - Arena sin entidades externas; lobby sin mobs naturales, conservando decoración y NPC virtuales.
 - Aún usa arena provisional; PARTY, mapas definitivos y votación de mapas pendientes.
+
+## 0.8.0
+Menú de modalidades de 45 slots, decoración y cabezas con skin del jugador por defecto; texture-url permite URL HTTPS de textures.minecraft.net por modalidad. Nametag montado del lobby configurable; colección y nivel aún no implementados, se muestran 0/200 y 1 como valores iniciales; Seed Coins se leen del saldo existente. Se migran los slots antiguos estándar y se conservan lobby.yml y configuraciones. No compilado localmente.

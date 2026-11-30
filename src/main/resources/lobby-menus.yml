@@ -12,30 +12,65 @@ messages:
   queue-left: '&cHas abandonado la sala.'
 modes:
   '1':
-    slot: 11
+    slot: 19
     material: PLAYER_HEAD
     name: '&a&lSOLO'
     lore:
-      - '&7Jugadores: &f{players}/{capacity}'
-      - '&aClic para jugar'
+    - '&8Modalidad de partida'
+    - ''
+    - '&7Jugadores: &f{players}/{capacity}'
+    - ''
+    - '&aClic para jugar'
+    amount: 1
+    texture-url: ''
   '2':
-    slot: 13
+    slot: 21
     material: PLAYER_HEAD
     name: '&b&lDUO'
     lore:
-      - '&7Jugadores: &f{players}/{capacity}'
-      - '&aClic para jugar'
+    - '&8Modalidad de partida'
+    - ''
+    - '&7Jugadores: &f{players}/{capacity}'
+    - ''
+    - '&aClic para jugar'
+    amount: 2
+    texture-url: ''
   '3':
-    slot: 15
+    slot: 23
     material: PLAYER_HEAD
     name: '&6&lTRIO'
     lore:
-      - '&7Jugadores: &f{players}/{capacity}'
-      - '&aClic para jugar'
+    - '&8Modalidad de partida'
+    - ''
+    - '&7Jugadores: &f{players}/{capacity}'
+    - ''
+    - '&aClic para jugar'
+    amount: 3
+    texture-url: ''
   '4':
-    slot: 17
+    slot: 25
     material: PLAYER_HEAD
     name: '&d&lSQUAD'
     lore:
-      - '&7Jugadores: &f{players}/{capacity}'
-      - '&aClic para jugar'
+    - '&8Modalidad de partida'
+    - ''
+    - '&7Jugadores: &f{players}/{capacity}'
+    - ''
+    - '&aClic para jugar'
+    amount: 4
+    texture-url: ''
+size: 45
+decoration:
+  enabled: true
+  name: ' '
+  border: GRAY_STAINED_GLASS_PANE
+  corners:
+    facil: LIME_STAINED_GLASS_PANE
+    normal: ORANGE_STAINED_GLASS_PANE
+    dificil: RED_STAINED_GLASS_PANE
+close:
+  slot: 40
+  material: BARRIER
+  name: '&cCerrar'
+  lore: []
+select-sound: minecraft:ui.button.click

@@ -42,3 +42,17 @@ plant:
     {rarity} &eLv. {level}/{max_level}
     {damage_line}
     &7Dueño: &f{owner}
+
+lobby:
+  enabled: true
+  passenger-height-offset: 0.2
+  remount-delay-ticks: 5
+  scale: 1.0
+  view-range: 1.0
+  shadow: true
+  background: false
+  format: |-
+    &#44DBB0Plantas: {plants}/{capacity}
+    &eSeed Coins: &6{coins}
+    &dNivel {level}
+    &7{player}
