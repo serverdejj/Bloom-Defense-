@@ -73,3 +73,6 @@ test:
   boss-name: Zombie gigante
   boss-health-multiplier: 5.0
   boss-scale-multiplier: 1.8
+
+lobby-world: spawn
+lobby-void-y: -32

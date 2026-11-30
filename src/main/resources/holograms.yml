@@ -1,0 +1,30 @@
+facil:
+  enabled: true
+  height: 2.0
+  scale: 1.0
+  view-range: 1.0
+  format: |-
+    &a&lFÁCIL
+    &f{waves} oleadas
+    &e{reward} Seed Coins
+    &7Entra para jugar
+normal:
+  enabled: true
+  height: 2.0
+  scale: 1.0
+  view-range: 1.0
+  format: |-
+    &6&lNORMAL
+    &f{waves} oleadas
+    &e{reward} Seed Coins
+    &7Entra para jugar
+dificil:
+  enabled: true
+  height: 2.0
+  scale: 1.0
+  view-range: 1.0
+  format: |-
+    &c&lDIFÍCIL
+    &f{waves} oleadas
+    &e{reward} Seed Coins
+    &7Entra para jugar

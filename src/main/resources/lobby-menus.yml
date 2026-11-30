@@ -1,0 +1,41 @@
+title: '&8Modalidad: {difficulty}'
+difficulty-names:
+  facil: '&aFÁCIL'
+  normal: '&6NORMAL'
+  dificil: '&cDIFÍCIL'
+messages:
+  spawn-saved: '&aSpawn guardado.'
+  wand-name: '&6Selector de plataformas'
+  select-first: '&cSelecciona dos esquinas en el lobby.'
+  corner: '&aPunto {number} guardado.'
+  platform-saved: '&aPlataforma {difficulty} guardada.'
+  queue-left: '&cHas abandonado la sala.'
+modes:
+  '1':
+    slot: 11
+    material: PLAYER_HEAD
+    name: '&a&lSOLO'
+    lore:
+      - '&7Jugadores: &f{players}/{capacity}'
+      - '&aClic para jugar'
+  '2':
+    slot: 13
+    material: PLAYER_HEAD
+    name: '&b&lDUO'
+    lore:
+      - '&7Jugadores: &f{players}/{capacity}'
+      - '&aClic para jugar'
+  '3':
+    slot: 15
+    material: PLAYER_HEAD
+    name: '&6&lTRIO'
+    lore:
+      - '&7Jugadores: &f{players}/{capacity}'
+      - '&aClic para jugar'
+  '4':
+    slot: 17
+    material: PLAYER_HEAD
+    name: '&d&lSQUAD'
+    lore:
+      - '&7Jugadores: &f{players}/{capacity}'
+      - '&aClic para jugar'

@@ -1,8 +1,8 @@
-# BloomDefense 0.6.0 — prototipo del motor
+# BloomDefense 0.7.0 — prototipo del motor y lobby
 BASTION MC · Purpur 1.21.11 · Java 21
 
 ## Compilar
-Sube el contenido de esta carpeta (incluida `.github`) a la raíz de un repositorio GitHub. Actions > Build BloomDefense > Run workflow. Descarga el artifact y extrae `BloomDefense-0.6.0.jar`. Alternativamente, con Maven y Java 21: `mvn clean package`. Copia el JAR de `target/` a `plugins/` y reinicia. No copies el ZIP de código a plugins.
+Sube el contenido de esta carpeta (incluida `.github`) a la raíz de un repositorio GitHub. Actions > Build BloomDefense > Run workflow. Descarga el artifact y extrae `BloomDefense-0.7.0.jar`. Alternativamente, con Maven y Java 21: `mvn clean package`. Copia el JAR de `target/` a `plugins/` y reinicia. No copies el ZIP de código a plugins.
 
 No se ha podido compilar aquí: no hay Maven ni acceso al repositorio de Paper desde el entorno. No se ha probado en Purpur ni en Bedrock. Usa un servidor de pruebas vacío, no producción. La restauración del inventario es en memoria; una caída abrupta podría perder el inventario de prueba. No lleves objetos valiosos. Haz copia de seguridad.
 
@@ -33,3 +33,12 @@ Nametags montados directamente, desmontaje previo a viajes de jugadores. Configu
 - Los votos repetidos no cuentan; el contador se anuncia al votar.
 - Textos nuevos en config.yml (se agregan por defecto al iniciar); `/bloom reload` recarga configuración y nametags.
 - Altura predeterminada de nametag del jugador: 0.2. Conserva los archivos existentes.
+
+## 0.7.0 — Lobby
+- /bloom setspawn, /spawn, /lobby.
+- /bloom plataforma wand: selecciona dos esquinas del suelo con clic izquierdo y derecho.
+- /bloom plataforma crear facil|normal|dificil; eliminar; lista.
+- Menú de modalidad al pisar cada plataforma; colas independientes por dificultad y capacidad. /salir abandona la cola.
+- lobby.yml guarda coordenadas; holograms.yml y lobby-menus.yml permiten personalización.
+- Arena sin entidades externas; lobby sin mobs naturales, conservando decoración y NPC virtuales.
+- Aún usa arena provisional; PARTY, mapas definitivos y votación de mapas pendientes.
