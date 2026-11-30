@@ -39,9 +39,10 @@ messages:
   not-in-game: '&cNo estás en una partida.'
 
 visuals:
-  enemy-scale: 0.40
+  enemy-scale: 0.30
   enemy-name: Zombie
   enemy-label-offset: 0.35
+  plant-damage-line: "&cDaño: &f{damage}"
   plant-label-offset: 0.40
   player-label-height: 2.40
   growth-per-level: 0.08

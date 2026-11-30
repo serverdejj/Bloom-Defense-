@@ -1,8 +1,8 @@
-# BloomDefense 0.3.0 — prototipo del motor
+# BloomDefense 0.4.0 — prototipo del motor
 BASTION MC · Purpur 1.21.11 · Java 21
 
 ## Compilar
-Sube el contenido de esta carpeta (incluida `.github`) a la raíz de un repositorio GitHub. Actions > Build BloomDefense > Run workflow. Descarga el artifact y extrae `BloomDefense-0.3.0.jar`. Alternativamente, con Maven y Java 21: `mvn clean package`. Copia el JAR de `target/` a `plugins/` y reinicia. No copies el ZIP de código a plugins.
+Sube el contenido de esta carpeta (incluida `.github`) a la raíz de un repositorio GitHub. Actions > Build BloomDefense > Run workflow. Descarga el artifact y extrae `BloomDefense-0.4.0.jar`. Alternativamente, con Maven y Java 21: `mvn clean package`. Copia el JAR de `target/` a `plugins/` y reinicia. No copies el ZIP de código a plugins.
 
 No se ha podido compilar aquí: no hay Maven ni acceso al repositorio de Paper desde el entorno. No se ha probado en Purpur ni en Bedrock. Usa un servidor de pruebas vacío, no producción. La restauración del inventario es en memoria; una caída abrupta podría perder el inventario de prueba. No lleves objetos valiosos. Haz copia de seguridad.
 
@@ -20,7 +20,7 @@ Prototipo: mundo y arenas reutilizables, colas por comando, dificultad progresiv
 ## Informe de errores
 Enviar latest.log, config.yml y versión exacta de Purpur; si falla la compilación, enviar el log de Actions. No usar /reload del servidor.
 
-## 0.3.0
+## 0.4.0
 - Etiquetas actualizadas cada tick, interpolación de un tick; formato y altura en `player-tag` (reemplaza la antigua altura `visuals.player-label-height`).
 - `/bloom prueba facil`: cinco oleadas y jefe final, sin progreso ni monedas permanentes.
 - Compilación con ruta de artefactos independiente de versión.
