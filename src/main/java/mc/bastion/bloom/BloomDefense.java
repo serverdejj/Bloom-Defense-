@@ -32,6 +32,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private World world;
     private YamlConfiguration lobbyData, holograms, lobbyMenus;
     private File lobbyFile;
+    private boolean lobbyWritable=true;
     private NamespacedKey wandKey;
     private final Map<UUID,Location[]> corners=new HashMap<>();
     private final Map<UUID,String> standing=new HashMap<>();
@@ -70,22 +71,68 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         Bukkit.getScheduler().runTaskTimer(this,this::step,1,1);
     }
     @Override public void onDisable(){for(Game g:new ArrayList<>(games))g.close();for(TextDisplay t:platformTags.values())t.remove();clearLobbyTags();saveData();}
-    private World lobbyWorld(){Location l=lobbyData==null?null:lobbyData.getLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.getWorld();World w=Bukkit.getWorld(getConfig().getString("lobby-world","spawn"));return w!=null?w:Bukkit.getWorlds().stream().filter(x->x!=world).findFirst().orElse(null);}
-    private Location lobbySpawn(Location fallback){Location l=lobbyData==null?null:lobbyData.getLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.clone();World w=lobbyWorld();return w==null?fallback:w.getSpawnLocation();}
+    private World lobbyWorld(){Location l=lobbyData==null?null:readLobbyLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.getWorld();World w=Bukkit.getWorld(getConfig().getString("lobby-world","spawn"));return w!=null?w:Bukkit.getWorlds().stream().filter(x->x!=world).findFirst().orElse(null);}
+    private Location lobbySpawn(Location fallback){Location l=lobbyData==null?null:readLobbyLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.clone();World w=lobbyWorld();return w==null?fallback:w.getSpawnLocation();}
     private boolean lobbyMob(Entity e){return e.getWorld()==lobbyWorld()&&e instanceof Mob&&!e.getPersistentDataContainer().has(entityKey,PersistentDataType.BYTE)&&!e.hasMetadata("NPC");}
     private void protectLobby(){World w=lobbyWorld();if(w==null)return;w.setGameRule(GameRule.DO_MOB_SPAWNING,false);w.setSpawnFlags(false,false);for(Entity e:w.getEntities())if(lobbyMob(e))e.remove();}
     private YamlConfiguration resourceYaml(String name){File f=new File(getDataFolder(),name);if(!f.exists())saveResource(name,false);YamlConfiguration y=YamlConfiguration.loadConfiguration(f);try(var in=getResource(name)){if(in!=null)y.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)));}catch(IOException ex){getLogger().warning(ex.toString());}return y;}
-    private void loadLobby(){wandKey=new NamespacedKey(this,"platform_wand");lobbyFile=new File(getDataFolder(),"lobby.yml");lobbyData=YamlConfiguration.loadConfiguration(lobbyFile);holograms=resourceYaml("holograms.yml");lobbyMenus=resourceYaml("lobby-menus.yml");migrateLobbyMenus();for(TextDisplay t:platformTags.values())t.remove();platformTags.clear();platforms.clear();standing.clear();for(String d:DIFF){Location a=lobbyData.getLocation("platforms."+d+".a"),b=lobbyData.getLocation("platforms."+d+".b");if(a!=null&&b!=null&&a.getWorld()!=null&&a.getWorld()==b.getWorld())platforms.put(d,new Platform(a,b));}protectLobby();refreshPlatforms();}
-    private void saveLobby(){try{lobbyData.save(lobbyFile);}catch(IOException ex){getLogger().warning(ex.toString());}}
+    private Location readLobbyLocation(String path){
+        if(lobbyData==null)return null;
+        Object value=lobbyData.get(path);
+        if(value instanceof Location old)return old.isWorldLoaded()?old.clone():null;
+        var section=lobbyData.getConfigurationSection(path);
+        if(section==null)return null;
+        String name=section.getString("world","");World w=Bukkit.getWorld(name);
+        if(w==null)return null;
+        if(!section.isDouble("x")&&!section.isInt("x")||!section.isDouble("y")&&!section.isInt("y")||!section.isDouble("z")&&!section.isInt("z"))return null;
+        double x=section.getDouble("x"),y=section.getDouble("y"),z=section.getDouble("z");
+        if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z))return null;
+        return new Location(w,x,y,z,(float)section.getDouble("yaw"),(float)section.getDouble("pitch"));
+    }
+    private void writeLobbyLocation(String path,Location l){
+        lobbyData.set(path,null);lobbyData.set(path+".world",l.getWorld().getName());
+        lobbyData.set(path+".x",l.getX());lobbyData.set(path+".y",l.getY());lobbyData.set(path+".z",l.getZ());
+        lobbyData.set(path+".yaw",(double)l.getYaw());lobbyData.set(path+".pitch",(double)l.getPitch());
+    }
+    private void loadLobby(){
+        wandKey=new NamespacedKey(this,"platform_wand");lobbyFile=new File(getDataFolder(),"lobby.yml");
+        holograms=resourceYaml("holograms.yml");lobbyMenus=resourceYaml("lobby-menus.yml");migrateLobbyMenus();
+        YamlConfiguration loaded=new YamlConfiguration();
+        try{if(lobbyFile.exists())loaded.load(lobbyFile);}catch(Exception ex){lobbyWritable=false;getLogger().severe("No se pudo leer lobby.yml; no se sobrescribira: "+ex);if(lobbyData==null)lobbyData=new YamlConfiguration();return;}
+        lobbyData=loaded;lobbyWritable=true;
+        for(TextDisplay t:platformTags.values())t.remove();platformTags.clear();platforms.clear();standing.clear();
+        restorePlatforms();
+        boolean legacy=false;for(String d:DIFF)for(String end:List.of("a","b")){String key="platforms."+d+"."+end;Location l=readLobbyLocation(key);if(l!=null&&lobbyData.get(key) instanceof Location){writeLobbyLocation(key,l);legacy=true;}}
+        Location oldSpawn=readLobbyLocation("spawn");if(oldSpawn!=null&&lobbyData.get("spawn") instanceof Location){writeLobbyLocation("spawn",oldSpawn);legacy=true;}if(legacy&&!saveLobby())getLogger().warning("Migracion de lobby pendiente; datos originales conservados si no se pudo escribir.");
+        protectLobby();refreshPlatforms();
+        getLogger().info("Plataformas recuperadas: "+platforms.size()+"/3 "+platforms.keySet());
+    }
+    private void restorePlatforms(){
+        if(lobbyData==null)return;
+        for(String d:DIFF){if(platforms.containsKey(d))continue;Location a=readLobbyLocation("platforms."+d+".a"),b=readLobbyLocation("platforms."+d+".b");
+            if(a!=null&&b!=null&&a.getWorld().getUID().equals(b.getWorld().getUID()))platforms.put(d,new Platform(a,b));
+        }
+    }
+    private boolean saveLobby(){
+        if(!lobbyWritable)return false;
+        try{
+            var target=lobbyFile.toPath();var temp=target.resolveSibling("lobby.yml.tmp");var backup=target.resolveSibling("lobby.yml.bak");
+            java.nio.file.Files.createDirectories(target.getParent());
+            lobbyData.save(temp.toFile());
+            if(java.nio.file.Files.exists(target))java.nio.file.Files.copy(target,backup,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            try{java.nio.file.Files.move(temp,target,java.nio.file.StandardCopyOption.REPLACE_EXISTING,java.nio.file.StandardCopyOption.ATOMIC_MOVE);}catch(java.nio.file.AtomicMoveNotSupportedException ex){java.nio.file.Files.move(temp,target,java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
+            return true;
+        }catch(IOException ex){getLogger().severe("No se pudo guardar lobby.yml: "+ex);return false;}
+    }
     private String lm(String key,String... kv){String v=lobbyMenus.getString("messages."+key,key);for(int i=0;i+1<kv.length;i+=2)v=v.replace("{"+kv[i]+"}",kv[i+1]);return color(v);}
     private String difficultyName(String d){return lobbyMenus.getString("difficulty-names."+d,d);}
     private record Platform(Location a,Location b){boolean contains(Location l){return l.getWorld()==a.getWorld()&&l.getBlockX()>=Math.min(a.getBlockX(),b.getBlockX())&&l.getBlockX()<=Math.max(a.getBlockX(),b.getBlockX())&&l.getBlockZ()>=Math.min(a.getBlockZ(),b.getBlockZ())&&l.getBlockZ()<=Math.max(a.getBlockZ(),b.getBlockZ())&&l.getY()>=Math.min(a.getBlockY(),b.getBlockY())&&l.getY()<Math.max(a.getBlockY(),b.getBlockY())+3;}Location center(){return new Location(a.getWorld(),(a.getBlockX()+b.getBlockX()+1)/2.0,Math.max(a.getBlockY(),b.getBlockY())+1,(a.getBlockZ()+b.getBlockZ()+1)/2.0);}}
     private void refreshPlatforms(){for(TextDisplay t:platformTags.values())t.remove();platformTags.clear();ensurePlatforms();}
     private void ensurePlatforms(){for(var entry:platforms.entrySet()){String d=entry.getKey();if(!holograms.getBoolean(d+".enabled",true))continue; TextDisplay existing=platformTags.get(d);if(existing!=null&&existing.isValid())continue;Location loc=entry.getValue().center().add(0,holograms.getDouble(d+".height",2),0);if(!loc.getWorld().isChunkLoaded(loc.getBlockX()>>4,loc.getBlockZ()>>4))continue;String text=holograms.getString(d+".format",d).replace("{waves}",""+cfg("difficulties."+d+".waves",20)).replace("{reward}",""+cfg("difficulties."+d+".seed-coins",150));TextDisplay t=loc.getWorld().spawn(loc,TextDisplay.class,e->{mark(e);e.setGravity(false);e.setBillboard(Display.Billboard.CENTER);e.setDefaultBackground(false);e.setBackgroundColor(Color.fromARGB(0,0,0,0));e.setShadowed(true);e.setText(color(text));float scale=(float)holograms.getDouble(d+".scale",1);var tr=e.getTransformation();tr.getScale().set(scale,scale,scale);e.setTransformation(tr);e.setViewRange((float)holograms.getDouble(d+".view-range",1));});platformTags.put(d,t);}}
     private Queue queue(String d,int n){return queues.stream().filter(q->q.capacity==n&&q.difficulty.equals(d)).findFirst().orElseThrow();}
-    private void platformCommand(Player p,String[] a){if(a.length<2){p.sendMessage("/bloom plataforma wand|crear|eliminar|lista");return;}switch(a[1]){case "wand"->{ItemStack i=new ItemStack(Material.GOLDEN_AXE);var meta=i.getItemMeta();meta.setDisplayName(lm("wand-name"));meta.getPersistentDataContainer().set(wandKey,PersistentDataType.BYTE,(byte)1);i.setItemMeta(meta);p.getInventory().addItem(i);}case "crear"->{if(a.length!=3||!DIFF.contains(a[2]))return;Location[] c=corners.get(p.getUniqueId());if(c==null||c[0]==null||c[1]==null||c[0].getWorld()!=c[1].getWorld()||c[0].getWorld()!=lobbyWorld()){p.sendMessage(lm("select-first"));return;}lobbyData.set("platforms."+a[2]+".a",c[0]);lobbyData.set("platforms."+a[2]+".b",c[1]);saveLobby();platforms.put(a[2],new Platform(c[0],c[1]));refreshPlatforms();p.sendMessage(lm("platform-saved","difficulty",a[2]));}case "eliminar"->{if(a.length!=3||!DIFF.contains(a[2]))return;platforms.remove(a[2]);lobbyData.set("platforms."+a[2],null);saveLobby();refreshPlatforms();}case "lista"->p.sendMessage(String.join(", ",platforms.keySet()));}}
+    private void platformCommand(Player p,String[] a){if(a.length<2){p.sendMessage("/bloom plataforma wand|crear|eliminar|lista");return;}switch(a[1]){case "wand"->{ItemStack i=new ItemStack(Material.GOLDEN_AXE);var meta=i.getItemMeta();meta.setDisplayName(lm("wand-name"));meta.getPersistentDataContainer().set(wandKey,PersistentDataType.BYTE,(byte)1);i.setItemMeta(meta);p.getInventory().addItem(i);}case "crear"->{if(a.length!=3||!DIFF.contains(a[2]))return;Location[] c=corners.get(p.getUniqueId());if(c==null||c[0]==null||c[1]==null||c[0].getWorld()!=c[1].getWorld()||c[0].getWorld()!=lobbyWorld()){p.sendMessage(lm("select-first"));return;}if(!lobbyWritable){p.sendMessage(lm("save-error"));return;}writeLobbyLocation("platforms."+a[2]+".a",c[0]);writeLobbyLocation("platforms."+a[2]+".b",c[1]);if(!saveLobby()){loadLobby();p.sendMessage(lm("save-error"));return;}platforms.put(a[2],new Platform(c[0],c[1]));refreshPlatforms();p.sendMessage(lm("platform-saved","difficulty",a[2]));}case "eliminar"->{if(a.length!=3||!DIFF.contains(a[2]))return;if(!lobbyWritable){p.sendMessage(lm("save-error"));return;}lobbyData.set("platforms."+a[2],null);if(!saveLobby()){loadLobby();p.sendMessage(lm("save-error"));return;}platforms.remove(a[2]);refreshPlatforms();}case "lista"->{p.sendMessage(color("&aPlataformas: &f"+platforms.size()+"/3"));for(String d:DIFF){Platform pl=platforms.get(d);p.sendMessage(color(pl==null?"&c"+d+": no registrada":"&a"+d+": &f"+pl.a().getWorld().getName()+" ["+pl.a().getBlockX()+", "+pl.a().getBlockY()+", "+pl.a().getBlockZ()+"] - ["+pl.b().getBlockX()+", "+pl.b().getBlockY()+", "+pl.b().getBlockZ()+"]"));}}}}
     private void selectCorner(PlayerInteractEvent e){Player p=e.getPlayer();ItemStack i=e.getItem();if(!p.isOp()||e.getHand()!=EquipmentSlot.HAND||i==null||!i.hasItemMeta()||!i.getItemMeta().getPersistentDataContainer().has(wandKey,PersistentDataType.BYTE)||e.getClickedBlock()==null)return;int n=switch(e.getAction()){case LEFT_CLICK_BLOCK->0;case RIGHT_CLICK_BLOCK->1;default->-1;};if(n<0)return;e.setCancelled(true);corners.computeIfAbsent(p.getUniqueId(),x->new Location[2])[n]=e.getClickedBlock().getLocation();p.sendMessage(lm("corner","number",""+(n+1)));}
-    private void lobbyMove(PlayerMoveEvent e){Player p=e.getPlayer();Location l=e.getTo();UUID u=p.getUniqueId();if(l.getWorld()==lobbyWorld()&&l.getY()<getConfig().getDouble("lobby-void-y",-32)){e.setTo(lobbySpawn(l));return;}if(e.getFrom().getWorld()==l.getWorld()&&e.getFrom().getBlockX()==l.getBlockX()&&e.getFrom().getBlockY()==l.getBlockY()&&e.getFrom().getBlockZ()==l.getBlockZ())return;String d=null;for(var entry:platforms.entrySet())if(entry.getValue().contains(l)){d=entry.getKey();break;}String before=standing.get(u);if(d==null){standing.remove(u);return;}standing.put(u,d);if(d.equals(before)||queued.containsKey(u))return;String chosen=d;Bukkit.getScheduler().runTask(this,()->{if(p.isOnline()&&chosen.equals(standing.get(u))&&!gamesByPlayer.containsKey(u)&&!queued.containsKey(u))openQueue(p,chosen);});}
+    private void lobbyMove(PlayerMoveEvent e){Player p=e.getPlayer();Location l=e.getTo();UUID u=p.getUniqueId();if(l.getWorld()==lobbyWorld()&&l.getY()<getConfig().getDouble("lobby-void-y",-32)){e.setTo(lobbySpawn(l));return;}if(e.getFrom().getWorld()==l.getWorld()&&e.getFrom().getX()==l.getX()&&e.getFrom().getY()==l.getY()&&e.getFrom().getZ()==l.getZ())return;String d=null;for(var entry:platforms.entrySet())if(entry.getValue().contains(l)){d=entry.getKey();break;}String before=standing.get(u);if(d==null){standing.remove(u);return;}standing.put(u,d);if(d.equals(before)||queued.containsKey(u))return;String chosen=d;Bukkit.getScheduler().runTask(this,()->{if(p.isOnline()&&chosen.equals(standing.get(u))&&!gamesByPlayer.containsKey(u)&&!queued.containsKey(u))openQueue(p,chosen);});}
     private int queueSize(){return Math.max(9,Math.min(54,9*((lobbyMenus.getInt("size",45)+8)/9)));}
     private int modeSlot(int n){return lobbyMenus.getInt("modes."+n+".slot",17+n*2);}
     private int closeSlot(){return lobbyMenus.getInt("close.slot",40);}
@@ -253,7 +300,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         void leave(UUID u){detach(u,true);if(members.isEmpty())close();else if(!results&&votes.size()>=needed()&&(wave==0||spawning==0&&wave<total))begin();}
         void close(){if(closed)return;closed=true;for(UUID u:new ArrayList<>(members.keySet()))detach(u,true);clean();base.removeAll();waves.removeAll();arena.release();games.remove(this);}
     }
-    private void step(){long start=System.nanoTime();tick++;if(tick%20==0)ensurePlatforms();if(tick%4==0)updateLobbyTags();for(Queue q:queues)q.update();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
+    private void step(){long start=System.nanoTime();tick++;if(tick%20==0){restorePlatforms();ensurePlatforms();}if(tick%4==0)updateLobbyTags();for(Queue q:queues)q.update();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
     private record Menu(String kind) implements InventoryHolder{public Inventory getInventory(){return null;}}
     private Inventory menu(String kind,String title){return Bukkit.createInventory(new Menu(kind),27,color(title));}
     private void button(Inventory inv,int slot,Material m,String name,String... lore){ItemStack item=new ItemStack(m);var meta=item.getItemMeta();meta.setDisplayName(color(name));meta.setLore(Arrays.stream(lore).map(this::color).toList());item.setItemMeta(meta);inv.setItem(slot,item);}
@@ -287,7 +334,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     }
     if(a.length==0){p.sendMessage(color("&a/bloom jugar <solo|duo|trio|squad> <facil|normal|dificil> &7| /bloom perfil"));return true;}
     switch(a[0].toLowerCase(Locale.ROOT)){
-        case "setspawn" -> {if(!p.isOp()||g!=null||p.getWorld()==world){tell(p,"denied");return true;}lobbyData.set("spawn",p.getLocation());saveLobby();protectLobby();p.sendMessage(lm("spawn-saved"));}
+        case "setspawn" -> {if(!p.isOp()||g!=null||p.getWorld()==world){tell(p,"denied");return true;}if(!lobbyWritable){p.sendMessage(lm("save-error"));return true;}writeLobbyLocation("spawn",p.getLocation());if(!saveLobby()){loadLobby();p.sendMessage(lm("save-error"));return true;}protectLobby();p.sendMessage(lm("spawn-saved"));}
         case "plataforma" -> {if(!p.isOp()){tell(p,"denied");return true;}platformCommand(p,a);}
         case "jugar" -> {if(g!=null||queued.containsKey(u)||a.length!=3||!DIFF.contains(a[2]))return true;int n=List.of("solo","duo","trio","squad").indexOf(a[1]);if(n>=0)queue(a[2],n+1).join(p,a[2]);}
         case "repetir" -> {if(g!=null&&g.results){g.replay.add(u);p.closeInventory();}}

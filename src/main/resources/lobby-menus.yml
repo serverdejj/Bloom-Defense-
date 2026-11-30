@@ -4,6 +4,7 @@ difficulty-names:
   normal: '&6NORMAL'
   dificil: '&cDIFÍCIL'
 messages:
+  save-error: "&cNo se pudo guardar el lobby. Revisa la consola."
   spawn-saved: '&aSpawn guardado.'
   wand-name: '&6Selector de plataformas'
   select-first: '&cSelecciona dos esquinas en el lobby.'
