@@ -109,6 +109,8 @@ menu:
   balance: '&eSaldo: {coins} SC'
   detail-title: '&8Recompensas: {box}'
   chance: '&fProbabilidad: {chance}%'
+  frame-material: GRAY_STAINED_GLASS_PANE
+  plant-rarity: '&7Rareza: {rarity}'
   empty-rarity: '&7Sin unidades disponibles'
   open: '&aAbrir 1: {price} SC'
   affordable: '&7Puedes abrir: {count}'
@@ -136,6 +138,7 @@ messages:
 physical:
   scale: 1.2
   hologram-height: 1.7
+  hologram-height-v2: 1.25
   view-range: 4
   particles: true
   hologram: '&e{price} SC
