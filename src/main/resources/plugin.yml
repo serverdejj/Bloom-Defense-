@@ -1,0 +1,15 @@
+name: BloomDefense
+version: 0.1.0
+main: mc.bastion.bloom.BloomDefense
+api-version: '1.21'
+author: BASTION MC
+commands:
+  bloom:
+    description: Bloom Defense
+  acceptar:
+    description: Votar para avanzar
+  salir:
+    description: Abandonar partida
+permissions:
+  bloom.admin:
+    default: op

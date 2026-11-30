@@ -1,0 +1,160 @@
+package mc.bastion.bloom;
+
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.boss.*;
+import org.bukkit.command.*;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.*;
+import org.bukkit.event.*;
+import org.bukkit.event.block.*;
+import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.*;
+import org.bukkit.event.player.*;
+import org.bukkit.generator.ChunkGenerator;
+import org.bukkit.inventory.*;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.Vector;
+import java.io.*;
+import java.util.*;
+import java.util.regex.*;
+
+public final class BloomDefense extends JavaPlugin implements Listener, TabExecutor {
+    private final Map<UUID, Game> gamesByPlayer = new HashMap<>();
+    private final List<Game> games = new ArrayList<>();
+    private final List<Arena> arenas = new ArrayList<>();
+    private final List<Queue> queues = new ArrayList<>();
+    private final Map<UUID, Queue> queued = new HashMap<>();
+    private final Map<UUID, Snapshot> snapshots = new HashMap<>();
+    private final Map<UUID, Tower> selected = new HashMap<>();
+    private final Set<UUID> internalTeleport = new HashSet<>();
+    private World world;
+    private NamespacedKey plantKey, entityKey;
+    private YamlConfiguration data;
+    private File dataFile;
+    private long tick, engineNanos;
+    private static final int Y=80, SIZE=30;
+    private static final List<String> DIFF=List.of("facil","normal","dificil");
+    @Override public void onEnable(){
+        saveDefaultConfig(); plantKey=new NamespacedKey(this,"plant"); entityKey=new NamespacedKey(this,"visual");
+        dataFile=new File(getDataFolder(),"players.yml"); data=YamlConfiguration.loadConfiguration(dataFile);
+        world=Bukkit.createWorld(new WorldCreator(getConfig().getString("world","bloom_prototype")).generator(new ChunkGenerator(){
+            @Override public boolean shouldGenerateNoise(){return false;}
+            @Override public boolean shouldGenerateSurface(){return false;}
+            @Override public boolean shouldGenerateBedrock(){return false;}
+            @Override public boolean shouldGenerateCaves(){return false;}
+            @Override public boolean shouldGenerateDecorations(){return false;}
+            @Override public boolean shouldGenerateMobs(){return false;}
+            @Override public boolean shouldGenerateStructures(){return false;}
+        }));
+        if(world==null){getServer().getPluginManager().disablePlugin(this);return;}
+        world.setGameRule(GameRule.DO_MOB_SPAWNING,false);world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE,false);world.setGameRule(GameRule.DO_WEATHER_CYCLE,false);world.setTime(6000);world.setDifficulty(Difficulty.PEACEFUL);
+        for(Entity e:world.getEntities()) if(e.getPersistentDataContainer().has(entityKey,PersistentDataType.BYTE))e.remove();
+        Bukkit.getPluginManager().registerEvents(this,this);
+        for(String c:List.of("bloom","acceptar","salir")){Objects.requireNonNull(getCommand(c)).setExecutor(this);getCommand(c).setTabCompleter(this);}
+        for(int n=1;n<=4;n++)queues.add(new Queue(n));
+        Bukkit.getScheduler().runTaskTimer(this,this::step,1,1);
+    }
+    @Override public void onDisable(){for(Game g:new ArrayList<>(games))g.close();saveData();}
+    private void saveData(){if(data==null)return;try{data.save(dataFile);}catch(IOException ex){getLogger().warning(ex.toString());}}
+    private int cfg(String k,int d){return getConfig().getInt(k,d);} private double num(String k,double d){return getConfig().getDouble(k,d);}
+    private String color(String s){Matcher m=Pattern.compile("&#([A-Fa-f0-9]{6})").matcher(s);StringBuffer b=new StringBuffer();while(m.find()){StringBuilder h=new StringBuilder("§x");for(char c:m.group(1).toCharArray())h.append('§').append(c);m.appendReplacement(b,Matcher.quoteReplacement(h.toString()));}m.appendTail(b);return ChatColor.translateAlternateColorCodes('&',b.toString());}
+    private String msg(String k,String... kv){String s=getConfig().getString("messages."+k,k);for(int i=0;i+1<kv.length;i+=2)s=s.replace("{"+kv[i]+"}",kv[i+1]);return color(s);}
+    private void action(Player p,String s){p.sendActionBar(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(s));}
+    private void tell(Player p,String k,String... kv){p.sendMessage(msg("prefix")+msg(k,kv));}
+    private boolean unlocked(UUID u,String diff){return diff.equals("facil")||data.getInt(u+".wins."+(diff.equals("normal")?"facil":"normal"))>0;}
+    private void tp(Player p,Location l){internalTeleport.add(p.getUniqueId());try{p.teleport(l);}finally{internalTeleport.remove(p.getUniqueId());}}
+    private record Snapshot(Location loc, ItemStack[] items, GameMode mode, boolean flight, boolean flying, int food, float saturation, float exhaustion, double health, int slot, int level, float exp){
+        Snapshot(Player p){this(p.getLocation(),p.getInventory().getContents(),p.getGameMode(),p.getAllowFlight(),p.isFlying(),p.getFoodLevel(),p.getSaturation(),p.getExhaustion(),p.getHealth(),p.getInventory().getHeldItemSlot(),p.getLevel(),p.getExp());}
+        void restore(Player p){p.getInventory().setContents(items);p.setGameMode(mode);p.setAllowFlight(flight);if(flight)p.setFlying(flying);p.setFoodLevel(food);p.setSaturation(saturation);p.setExhaustion(exhaustion);p.setHealth(Math.min(health,p.getMaxHealth()));p.getInventory().setHeldItemSlot(slot);p.setLevel(level);p.setExp(exp);}
+    }
+    private void leaveQueue(UUID u){Queue q=queued.remove(u);if(q!=null){q.members.remove(u);if(q.members.isEmpty()){q.diff=null;q.end=0;}}}
+    private final class Queue{
+        final int capacity;final LinkedHashSet<UUID> members=new LinkedHashSet<>();String diff;long end;
+        Queue(int n){capacity=n;}
+        void join(Player p,String d){UUID u=p.getUniqueId();if(gamesByPlayer.containsKey(u)||queued.get(u)==this)return;if(diff!=null&&!diff.equals(d)){p.sendMessage("Sala ocupada: "+diff);return;}if(!unlocked(u,d)){tell(p,"locked","player",p.getName(),"difficulty",d);return;}if(members.size()>=capacity){tell(p,"full");return;}leaveQueue(u);if(members.isEmpty()){diff=d;end=tick+20L*cfg("queue-seconds",15);}members.add(u);queued.put(u,this);if(members.size()==capacity)end=Math.min(end,tick+20L*cfg("full-queue-seconds",5));}
+        void update(){if(members.isEmpty())return;if(tick%20==0)for(UUID u:members){Player p=Bukkit.getPlayer(u);if(p!=null)action(p,color("&aBloom &7| &f"+diff+" &7| &e"+members.size()+"/"+capacity+" &7| &f"+Math.max(0,(end-tick+19)/20)+"s"));}if(tick>=end){List<Player> ps=members.stream().map(Bukkit::getPlayer).filter(Objects::nonNull).toList();String d=diff;for(UUID u:new ArrayList<>(members))leaveQueue(u);if(!ps.isEmpty())start(ps,d);}}
+    }
+    private final class Arena{
+        final int x,z;boolean busy;final List<Location> path=new ArrayList<>();final Set<Long> chunks=new HashSet<>();
+        Arena(int i){x=(i%16)*64;z=(i/16)*64;for(int a=0;a<SIZE;a++)for(int b=0;b<SIZE;b++)world.getBlockAt(x+a,Y,z+b).setType(Material.GRASS_BLOCK,false);
+            for(int a=2;a<=26;a++)point(a,4);for(int b=5;b<=14;b++)point(26,b);for(int a=25;a>=4;a--)point(a,14);for(int b=15;b<=24;b++)point(4,b);for(int a=5;a<=26;a++)point(a,24);
+            world.getBlockAt(x+27,Y+1,z+24).setType(Material.FLOWER_POT,false);world.getBlockAt(x+27,Y+2,z+24).setType(Material.AIR,false);
+        }
+        void point(int a,int b){world.getBlockAt(x+a,Y,z+b).setType(Material.DIRT_PATH,false);path.add(new Location(world,x+a+.5,Y+1,z+b+.5));}
+        Location spawn(){return new Location(world,x+15.5,Y+1,z+18.5);}
+        boolean inside(Location l){return l.getWorld()==world&&l.getX()>=x&&l.getX()<x+SIZE&&l.getZ()>=z&&l.getZ()<z+SIZE&&l.getY()>=Y&&l.getY()<Y+15;}
+        void hold(){busy=true;for(int a=x>>4;a<=(x+SIZE-1)>>4;a++)for(int b=z>>4;b<=(z+SIZE-1)>>4;b++){world.addPluginChunkTicket(a,b,BloomDefense.this);chunks.add(((long)a<<32)|(b&0xffffffffL));}}
+        void release(){busy=false;for(long k:chunks)world.removePluginChunkTicket((int)(k>>32),(int)k,BloomDefense.this);chunks.clear();}
+    }
+    private Arena acquire(){for(Arena a:arenas)if(!a.busy){a.hold();return a;}Arena a=new Arena(arenas.size());arenas.add(a);a.hold();return a;}
+    private void start(List<Player> ps,String diff){Game g=new Game(acquire(),diff);games.add(g);for(Player p:ps){UUID u=p.getUniqueId();snapshots.put(u,new Snapshot(p));gamesByPlayer.put(u,g);g.members.put(u,cfg("starting-money",500));p.setGameMode(GameMode.ADVENTURE);p.setFlying(false);p.setAllowFlight(false);p.setFoodLevel(20);p.getInventory().clear();g.kit(p);tp(p,g.arena.spawn());g.base.addPlayer(p);g.waves.addPlayer(p);}g.prepare();}
+    private ArmorStand visual(Location l,Material material,String label){ArmorStand a=world.spawn(l,ArmorStand.class,e->{e.setGravity(false);e.setInvulnerable(true);e.setPersistent(false);e.setMarker(true);e.setSmall(true);e.setVisible(false);e.setCustomName(color(label));e.setCustomNameVisible(true);e.getEquipment().setHelmet(new ItemStack(material));e.getPersistentDataContainer().set(entityKey,PersistentDataType.BYTE,(byte)1);});return a;}
+    private final class Enemy{final ArmorStand display;final double max;double hp,progress;final int wave;Enemy(Game g,double h,int w){max=hp=h;wave=w;display=visual(g.arena.path.getFirst(),Material.ZOMBIE_HEAD,"&a"+(int)hp+" HP");}void remove(){display.remove();}}
+    private final class Tower{final UUID owner;final String type;final Location loc;final ArmorStand display;int level=1,invested,kills;double damage;long next;Tower(UUID u,String type,Location l){owner=u;this.type=type;loc=l;invested=cost();Material mat=Material.matchMaterial(getConfig().getString("plants."+type+".material","SUNFLOWER"));display=visual(l,mat==null?Material.SUNFLOWER:mat,"&a"+type+" &7Lv. 1");}String key(String k){return "plants."+type+"."+k;}int cost(){return cfg(key("cost"),100);}int upgrade(){return cfg(key("upgrade-cost"),100)*level;}void remove(){display.remove();}}
+    private final class Game{
+        final Arena arena;final String diff;final int total;final LinkedHashMap<UUID,Integer> members=new LinkedHashMap<>();final List<Tower> towers=new ArrayList<>();final List<Enemy> enemies=new ArrayList<>();final Set<UUID> votes=new HashSet<>(), replay=new HashSet<>();final Map<Integer,Integer> pending=new HashMap<>();final Set<Integer> rewarded=new HashSet<>();final BossBar base=Bukkit.createBossBar("Base",BarColor.GREEN,BarStyle.SOLID),waves=Bukkit.createBossBar("Oleada",BarColor.YELLOW,BarStyle.SOLID);int wave,completed;double hp,maxHp,scale;long end,nextSpawn;boolean results,won,closed;int spawning;
+        Game(Arena a,String d){arena=a;diff=d;total=cfg("difficulties."+d+".waves",20);}
+        void kit(Player p){int slot=0;var section=getConfig().getConfigurationSection("plants");if(section==null)return;for(String type:section.getKeys(false)){if(slot>=7)break;Material m=Material.matchMaterial(getConfig().getString("plants."+type+".material","SUNFLOWER"));ItemStack item=new ItemStack(m==null?Material.SUNFLOWER:m);var meta=item.getItemMeta();meta.setDisplayName(color("&a"+type));meta.getPersistentDataContainer().set(plantKey,PersistentDataType.STRING,type);item.setItemMeta(meta);p.getInventory().setItem(slot++,item);}}
+        void prepare(){wave=completed=spawning=0;results=won=false;votes.clear();replay.clear();pending.clear();rewarded.clear();maxHp=hp=cfg("base-health",100);List<Double> factors=getConfig().getDoubleList("scaling");scale=factors.size()>=members.size()?factors.get(members.size()-1):1;end=tick+20L*cfg("preparation-seconds",20);bars();for(UUID u:members.keySet()){Player p=Bukkit.getPlayer(u);if(p!=null)tell(p,"preparation","seconds",""+cfg("preparation-seconds",20));}}
+        void bars(){base.setTitle(color("&aBASE: "+(int)Math.ceil(hp)+"/"+(int)maxHp+" HP"));base.setProgress(Math.max(0,Math.min(1,hp/maxHp)));waves.setTitle(color("&eOLEADA "+wave+"/"+total));waves.setProgress(Math.max(0,Math.min(1,(double)wave/total)));}
+        void begin(){if(wave>=total||results)return;wave++;votes.clear();spawning=4+wave*2;pending.put(wave,spawning);nextSpawn=tick;bars();}
+        int needed(){return members.size()/2+1;}
+        void vote(UUID u){if(results||!members.containsKey(u)||wave>=total||wave>0&&spawning>0)return;votes.add(u);for(UUID id:members.keySet()){Player p=Bukkit.getPlayer(id);if(p!=null)tell(p,"vote","votes",""+votes.size(),"required",""+needed());}if(votes.size()>=needed())begin();}
+        void credit(UUID u,int amount){members.computeIfPresent(u,(k,v)->(int)Math.min(Integer.MAX_VALUE,(long)v+Math.max(0,amount)));}
+        void resolve(Enemy e){e.remove();pending.computeIfPresent(e.wave,(k,v)->v-1);}
+        void update(){if(closed)return;if(results){if(tick%20==0)for(UUID u:members.keySet()){Player p=Bukkit.getPlayer(u);if(p!=null)action(p,msg("results","seconds",""+Math.max(0,(end-tick+19)/20)));}if(tick>=end)restartOrClose();return;}
+            if(wave==0){if(tick>=end)begin();}else{
+                if(spawning>0&&tick>=nextSpawn){double h=(35+wave*15)*scale*num("difficulties."+diff+".health-factor",1);if(wave==total&&spawning==1)h*=10;enemies.add(new Enemy(this,h,wave));spawning--;nextSpawn=tick+Math.max(1,cfg("spawn-interval-ticks",20));if(spawning==0&&wave<total)for(UUID u:members.keySet()){Player p=Bukkit.getPlayer(u);if(p!=null)tell(p,"skip");}}
+                if(tick%2==0){Iterator<Enemy> it=enemies.iterator();while(it.hasNext()){Enemy e=it.next();e.progress+=num("enemy-speed",2)/10.0;if(e.progress>=arena.path.size()-1){hp=Math.max(0,hp-e.hp);resolve(e);it.remove();bars();if(hp<=0){finish(false);return;}continue;}int i=(int)e.progress;double f=e.progress-i;Location l=arena.path.get(i).clone();Vector dir=arena.path.get(i+1).toVector().subtract(l.toVector());l.add(dir.clone().multiply(f));l.setDirection(dir);e.display.teleport(l);}}
+                for(Tower t:towers){if(tick<t.next)continue;Enemy target=null;double best=Double.MAX_VALUE,r=num(t.key("range"),5);for(Enemy e:enemies){double d=e.display.getLocation().distanceSquared(t.loc);if(d<=r*r&&d<best){best=d;target=e;}}if(target==null)continue;t.next=tick+Math.max(1,cfg(t.key("interval-ticks"),20));double hit=Math.min(target.hp,num(t.key("damage"),15)*(1+.5*(t.level-1)));target.hp-=hit;t.damage+=hit;credit(t.owner,(int)Math.floor(hit*num("money-per-damage",1)));Location look=t.loc.clone();look.setDirection(target.display.getLocation().toVector().subtract(look.toVector()));t.display.teleport(look);if(target.hp<=0){t.kills++;credit(t.owner,cfg("kill-reward",10));resolve(target);enemies.remove(target);}else target.display.setCustomName(color((target.hp/target.max>.5?"&a":"&c")+(int)Math.ceil(target.hp)+" HP"));}
+                for(var entry:pending.entrySet())if(entry.getValue()==0&&rewarded.add(entry.getKey())){completed++;for(UUID u:members.keySet())credit(u,75+entry.getKey()*25);}
+                if(spawning==0&&enemies.isEmpty()){if(wave==total){finish(true);return;}begin();}
+            }
+            if(tick%20==0)for(var e:members.entrySet()){Player p=Bukkit.getPlayer(e.getKey());if(p!=null)action(p,msg("money","money",""+e.getValue(),"plants",""+towers.stream().filter(t->t.owner.equals(e.getKey())).count()));}
+        }
+        void place(Player p,Block b,String type){UUID u=p.getUniqueId();Location l=b.getLocation().add(.5,1,.5);if(results||!arena.inside(l)||b.getY()!=Y||b.getType()!=Material.GRASS_BLOCK||towers.stream().anyMatch(t->t.loc.distanceSquared(l)<.5)||arena.path.stream().noneMatch(q->q.distanceSquared(l)<=Math.pow(num("placement-distance",5),2))){tell(p,"invalid");return;}if(towers.stream().filter(t->t.owner.equals(u)).count()>=cfg("max-plants",20)||towers.stream().filter(t->t.owner.equals(u)&&t.type.equals(type)).count()>=cfg("plants."+type+".limit",10)){tell(p,"limit");return;}int cost=cfg("plants."+type+".cost",100);if(members.get(u)<cost){tell(p,"funds");return;}members.put(u,members.get(u)-cost);towers.add(new Tower(u,type,l));}
+        void finish(boolean win){results=true;won=win;end=tick+20L*cfg("results-seconds",15);for(Enemy e:enemies)e.remove();enemies.clear();for(UUID u:members.keySet()){String k=u+".wins."+diff;if(win)data.set(k,data.getInt(k)+1);String coins=u+".seed-coins";int reward=cfg("difficulties."+diff+".seed-coins",150);if(!win)reward=(int)Math.floor(reward*.5*completed/total);data.set(coins,data.getInt(coins)+reward);Player p=Bukkit.getPlayer(u);if(p!=null){p.sendTitle(msg(win?"victory":"defeat"),color("&a+"+reward+" Seed Coins"),10,60,10);openResults(p);}}saveData();}
+        void clean(){for(Tower t:towers)t.remove();for(Enemy e:enemies)e.remove();towers.clear();enemies.clear();}
+        void restartOrClose(){for(UUID u:new ArrayList<>(members.keySet()))if(!replay.contains(u))detach(u,true);if(members.isEmpty()){close();return;}clean();for(UUID u:members.keySet()){members.put(u,cfg("starting-money",500));Player p=Bukkit.getPlayer(u);if(p!=null){p.closeInventory();tp(p,arena.spawn());}}prepare();}
+        void detach(UUID u,boolean restore){if(!members.containsKey(u))return;members.remove(u);gamesByPlayer.remove(u);selected.remove(u);votes.remove(u);replay.remove(u);towers.removeIf(t->{if(!t.owner.equals(u))return false;t.remove();return true;});Player p=Bukkit.getPlayer(u);Snapshot s=snapshots.remove(u);if(p!=null){base.removePlayer(p);waves.removePlayer(p);p.closeInventory();if(restore&&s!=null){s.restore(p);tp(p,s.loc());}}}
+        void leave(UUID u){detach(u,true);if(members.isEmpty())close();else if(!results&&votes.size()>=needed()&&(wave==0||spawning==0&&wave<total))begin();}
+        void close(){if(closed)return;closed=true;for(UUID u:new ArrayList<>(members.keySet()))detach(u,true);clean();base.removeAll();waves.removeAll();arena.release();games.remove(this);}
+    }
+    private void step(){long start=System.nanoTime();tick++;for(Queue q:queues)q.update();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
+    private record Menu(String kind) implements InventoryHolder{public Inventory getInventory(){return null;}}
+    private Inventory menu(String kind,String title){return Bukkit.createInventory(new Menu(kind),27,color(title));}
+    private void button(Inventory inv,int slot,Material m,String name,String... lore){ItemStack item=new ItemStack(m);var meta=item.getItemMeta();meta.setDisplayName(color(name));meta.setLore(Arrays.stream(lore).map(this::color).toList());item.setItemMeta(meta);inv.setItem(slot,item);}
+    private void openResults(Player p){Inventory i=menu("results","&aResultados");button(i,11,Material.LIME_WOOL,"&aJUGAR DE NUEVO");button(i,15,Material.RED_WOOL,"&cVOLVER AL LOBBY");p.openInventory(i);}
+    private void openTower(Player p,Tower t){selected.put(p.getUniqueId(),t);Inventory i=menu("tower","&a"+t.type+" - Nivel "+t.level);button(i,13,Material.PAPER,"&eEstadísticas","&7Daño total: "+(int)t.damage,"&7Eliminados: "+t.kills,"&7Invertido: $"+t.invested);if(t.owner.equals(p.getUniqueId())){button(i,11,Material.EMERALD,"&aMejorar: $"+t.upgrade());button(i,15,Material.REDSTONE,"&cVender: $"+(int)(t.invested*num("sell-refund",.5)));}p.openInventory(i);}
+    @EventHandler public void click(InventoryClickEvent e){if(!(e.getWhoClicked() instanceof Player p))return;Game g=gamesByPlayer.get(p.getUniqueId());if(g==null)return;e.setCancelled(true);if(!(e.getView().getTopInventory().getHolder() instanceof Menu m)||e.getRawSlot()<0||e.getRawSlot()>=27)return;UUID u=p.getUniqueId();int slot=e.getRawSlot();if(m.kind.equals("results")&&g.results){if(slot==11){g.replay.add(u);p.closeInventory();p.sendMessage(color("&aRevancha seleccionada."));}if(slot==15)g.leave(u);return;}if(m.kind.equals("leave")){if(slot==11)g.leave(u);if(slot==15)p.closeInventory();return;}Tower t=selected.get(u);if(g.results||t==null||!g.towers.contains(t)||!t.owner.equals(u))return;if(m.kind.equals("tower")){if(slot==11&&t.level<cfg(t.key("max-level"),5)){int cost=t.upgrade();if(g.members.get(u)<cost){tell(p,"funds");return;}g.members.put(u,g.members.get(u)-cost);t.invested+=cost;t.level++;t.display.setCustomName(color("&a"+t.type+" &7Lv. "+t.level));openTower(p,t);}if(slot==15){Inventory i=menu("sell","&cConfirmar venta");button(i,11,Material.LIME_WOOL,"&aVENDER");button(i,15,Material.RED_WOOL,"&cCANCELAR");p.openInventory(i);}}else if(m.kind.equals("sell")){if(slot==11){g.credit(u,(int)(t.invested*num("sell-refund",.5)));t.remove();g.towers.remove(t);selected.remove(u);p.closeInventory();}if(slot==15)openTower(p,t);}}
+    @EventHandler public void drag(InventoryDragEvent e){if(gamesByPlayer.containsKey(e.getWhoClicked().getUniqueId()))e.setCancelled(true);}
+    @EventHandler public void interact(PlayerInteractEvent e){Game g=gamesByPlayer.get(e.getPlayer().getUniqueId());if(g==null)return;e.setCancelled(true);if(e.getHand()!=EquipmentSlot.HAND||e.getClickedBlock()==null||e.getAction()!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK||g.results)return;Block b=e.getClickedBlock();Location l=b.getLocation().add(.5,1,.5);for(Tower t:g.towers)if(t.loc.getWorld()==l.getWorld()&&t.loc.distanceSquared(l)<.5){openTower(e.getPlayer(),t);return;}ItemStack item=e.getItem();if(item==null||!item.hasItemMeta())return;String type=item.getItemMeta().getPersistentDataContainer().get(plantKey,PersistentDataType.STRING);if(type!=null&&getConfig().isConfigurationSection("plants."+type))g.place(e.getPlayer(),b,type);}
+    @EventHandler public void move(PlayerMoveEvent e){if(e instanceof PlayerTeleportEvent)return;Game g=gamesByPlayer.get(e.getPlayer().getUniqueId());if(g!=null&&e.getTo()!=null&&!g.arena.inside(e.getTo()))e.setTo(g.arena.spawn());}
+    @EventHandler public void teleport(PlayerTeleportEvent e){if(gamesByPlayer.containsKey(e.getPlayer().getUniqueId())&&!internalTeleport.contains(e.getPlayer().getUniqueId()))e.setCancelled(true);}
+    @EventHandler public void quit(PlayerQuitEvent e){UUID u=e.getPlayer().getUniqueId();leaveQueue(u);Game g=gamesByPlayer.get(u);if(g!=null)g.leave(u);}
+    @EventHandler public void damage(EntityDamageEvent e){if(e.getEntity().getWorld()==world)e.setCancelled(true);}
+    @EventHandler public void damageBy(EntityDamageByEntityEvent e){if(e.getDamager() instanceof Player p&&gamesByPlayer.containsKey(p.getUniqueId()))e.setCancelled(true);}
+    @EventHandler public void food(FoodLevelChangeEvent e){if(gamesByPlayer.containsKey(e.getEntity().getUniqueId()))e.setCancelled(true);}
+    @EventHandler public void breakBlock(BlockBreakEvent e){if(e.getBlock().getWorld()==world)e.setCancelled(true);}
+    @EventHandler public void placeBlock(BlockPlaceEvent e){if(e.getBlock().getWorld()==world)e.setCancelled(true);}
+    @EventHandler public void drop(PlayerDropItemEvent e){if(gamesByPlayer.containsKey(e.getPlayer().getUniqueId()))e.setCancelled(true);}
+    @EventHandler public void pickup(EntityPickupItemEvent e){if(gamesByPlayer.containsKey(e.getEntity().getUniqueId()))e.setCancelled(true);}
+    @EventHandler public void swap(PlayerSwapHandItemsEvent e){if(gamesByPlayer.containsKey(e.getPlayer().getUniqueId()))e.setCancelled(true);}
+    @EventHandler public void cmd(PlayerCommandPreprocessEvent e){if(!gamesByPlayer.containsKey(e.getPlayer().getUniqueId()))return;String root=e.getMessage().split(" ")[0].toLowerCase(Locale.ROOT);if(!Set.of("/bloom","/acceptar","/salir").contains(root)){e.setCancelled(true);e.getPlayer().sendMessage(color("&cUtiliza /salir para abandonar."));}}
+    @Override public boolean onCommand(CommandSender s,Command command,String alias,String[] a){if(!(s instanceof Player p)){s.sendMessage("Comando para jugadores.");return true;}UUID u=p.getUniqueId();Game g=gamesByPlayer.get(u);switch(command.getName()){
+        case "acceptar" -> {if(g!=null)g.vote(u);else tell(p,"not-in-game");return true;}
+        case "salir" -> {if(g==null){leaveQueue(u);return true;}if(g.results){g.leave(u);return true;}Inventory i=menu("leave","&c¿Abandonar partida?");button(i,11,Material.RED_WOOL,"&cABANDONAR");button(i,15,Material.LIME_WOOL,"&aCANCELAR");p.openInventory(i);return true;}
+    }
+    if(a.length==0){p.sendMessage(color("&a/bloom jugar <solo|duo|trio|squad> <facil|normal|dificil> &7| /bloom perfil"));return true;}
+    switch(a[0].toLowerCase(Locale.ROOT)){
+        case "jugar" -> {if(g!=null||a.length!=3||!DIFF.contains(a[2]))return true;int n=List.of("solo","duo","trio","squad").indexOf(a[1]);if(n>=0)queues.get(n).join(p,a[2]);}
+        case "repetir" -> {if(g!=null&&g.results){g.replay.add(u);p.closeInventory();}}
+        case "perfil" -> {p.sendMessage(color("&aSeed Coins: &f"+data.getInt(u+".seed-coins")));for(String d:DIFF)p.sendMessage(color("&e"+d+": &f"+data.getInt(u+".wins."+d)+" victorias"));}
+        case "rendimiento" -> {if(!p.isOp()){tell(p,"denied");return true;}p.sendMessage(color("&aPartidas: &f"+games.size()+" &7| &aArenas libres: &f"+arenas.stream().filter(x->!x.busy).count()+" &7| &aMotor ms/tick: &f"+String.format(Locale.ROOT,"%.3f",engineNanos/1e6)));p.sendMessage(color("&aUnidades: &f"+games.stream().mapToInt(x->x.towers.size()).sum()+" &7| &aEnemigos: &f"+games.stream().mapToInt(x->x.enemies.size()).sum()));}
+        case "prueba" -> {if(!p.isOp()){tell(p,"denied");return true;}if(g==null){leaveQueue(u);start(List.of(p),a.length>1&&DIFF.contains(a[1])?a[1]:"facil");}}
+        default -> p.sendMessage(color("&cSubcomando desconocido."));
+    }return true;}
+    @Override public List<String> onTabComplete(CommandSender s,Command c,String alias,String[] a){if(!c.getName().equals("bloom"))return List.of();List<String> opts=List.of();if(a.length==1){opts=new ArrayList<>(List.of("jugar","perfil","repetir"));if(s.isOp()){opts.add("prueba");opts.add("rendimiento");}}else if(a.length==2&&a[0].equals("jugar"))opts=List.of("solo","duo","trio","squad");else if(a.length==3&&a[0].equals("jugar")||a.length==2&&a[0].equals("prueba")&&s.isOp())opts=DIFF;String prefix=a[a.length-1].toLowerCase(Locale.ROOT);return opts.stream().filter(x->x.startsWith(prefix)).toList();}
+}

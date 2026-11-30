@@ -1,0 +1,39 @@
+world: bloom_prototype
+preparation-seconds: 20
+queue-seconds: 15
+full-queue-seconds: 5
+results-seconds: 15
+starting-money: 500
+base-health: 100
+max-plants: 20
+placement-distance: 5
+sell-refund: 0.5
+money-per-damage: 1.0
+kill-reward: 10
+spawn-interval-ticks: 20
+enemy-speed: 2.0
+scaling: [1.0, 1.5, 2.0, 2.5]
+difficulties:
+  facil: {waves: 20, health-factor: 1.0, seed-coins: 150}
+  normal: {waves: 25, health-factor: 1.5, seed-coins: 250}
+  dificil: {waves: 30, health-factor: 2.0, seed-coins: 500}
+plants:
+  girasol: {material: SUNFLOWER, cost: 100, damage: 15, range: 5.0, interval-ticks: 20, limit: 10, max-level: 5, upgrade-cost: 100}
+  cactus: {material: CACTUS, cost: 200, damage: 35, range: 7.0, interval-ticks: 30, limit: 6, max-level: 5, upgrade-cost: 150}
+  hongo: {material: RED_MUSHROOM, cost: 150, damage: 20, range: 6.0, interval-ticks: 25, limit: 8, max-level: 5, upgrade-cost: 120}
+messages:
+  prefix: '&#A9E665&lBLOOM DEFENSE &8» &r'
+  preparation: '&aTienes {seconds} segundos para prepararte. &e/acceptar &7para iniciar antes.'
+  vote: '&eVotos: {votes}/{required}'
+  skip: '&e/acceptar &7para adelantar la oleada.'
+  money: '&6Dinero $: &f{money} &8| &aUnidades: {plants}'
+  denied: '&cNo tienes permiso.'
+  locked: '&cEl jugador {player} no cumple con los requisitos para jugar en dificultad {difficulty}.'
+  full: '&cEsta partida está llena.'
+  invalid: '&cNo puedes colocar una unidad aquí.'
+  funds: '&cNo tienes suficiente dinero.'
+  limit: '&cHas alcanzado el límite de unidades.'
+  victory: '&a&l¡VICTORIA!'
+  defeat: '&c&l¡DERROTA!'
+  results: '&eRegresando en {seconds}s. &7/bloom repetir &8| &7/salir'
+  not-in-game: '&cNo estás en una partida.'
