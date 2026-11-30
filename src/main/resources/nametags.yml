@@ -2,7 +2,7 @@
 player:
   enabled: true
   # Traslacion vertical RELATIVA al asiento, no altura desde el suelo.
-  passenger-height-offset: -0.90
+  passenger-height-offset: 0.2
   remount-delay-ticks: 5
   scale: 1.0
   view-range: 1.0
@@ -24,14 +24,14 @@ enemy:
     medium: '&e'
     low: '&6'
     critical: '&c'
-  bar-symbol: '▮'
+  bar-symbol: ▮
   format: |-
     &f{name}
     {color}❤ {hp}/{max_hp} HP
     {bar}
 plant:
   enabled: true
-  height-offset: 0.40
+  height-offset: 0.4
   scale: 1.0
   view-range: 1.0
   shadow: true
