@@ -47,3 +47,19 @@ visuals:
   growth-per-level: 0.08
   damage-label-ticks: 16
   max-damage-labels: 80
+  enemy-tag-view-range: 1.0
+
+player-tag:
+  height: 2.15
+  scale: 1.0
+  view-range: 1.0
+  format: |-
+    &#44DBB0Plantas: {plants}/7
+    &#98ED85Dinero: $ &#70D65D{money}
+    &7{player}
+
+test:
+  waves: 5
+  boss-name: Zombie gigante
+  boss-health-multiplier: 5.0
+  boss-scale-multiplier: 1.8
