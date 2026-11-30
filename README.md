@@ -48,3 +48,6 @@ Menú de modalidades de 45 slots, decoración y cabezas con skin del jugador por
 
 ## 0.8.3
 Persistencia de lobby con coordenadas explícitas, migración de Location, copia lobby.yml.bak y escritura temporal. /bloom plataforma lista muestra coordenadas. No sustituir lobby.yml.
+
+## 0.10.0 experimental
+El Ventas, cactus, hongo, flor_hielo y regador. Modelos vanilla provisionales. El Ventas usa un barril y frutas decorativas y un aldeano miniatura; camina por la arena plana, no hay navegación general de obstáculos ni animaciones 3D definitivas. El Regador usa partículas de agua. Perfil GUI y estadísticas desde esta versión. Las cajas siguen pendientes. Se convierten los girasoles de prueba de la colección en ventas, manteniendo cantidades y variantes. No se modifica lobby.yml ni nametags.yml. Sin compilación o prueba de servidor en este entorno.
