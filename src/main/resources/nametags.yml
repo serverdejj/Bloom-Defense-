@@ -51,6 +51,11 @@ lobby:
   view-range: 1.0
   shadow: true
   background: false
+  equipment-icons:
+    enabled: true
+    scale: 0.30
+    spacing: 0.38
+    height-offset: 1.25
   format: |-
     &#44DBB0Plantas: {plants}/{capacity}
     &eSeed Coins: &6{coins}

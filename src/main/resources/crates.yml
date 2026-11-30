@@ -136,6 +136,17 @@ messages:
   reward: '&aHas obtenido: {plant}'
   location-saved: '&aCaja actualizada.'
 physical:
+  bold-name: true
+  aura:
+    enabled: true
+    radius: 0.65
+    points: 16
+    particle-size: 0.7
+    colors:
+      comun: E9C65B
+      encantada: B96AFF
+      mistica: 45DCE8
+      evento: FFA83D
   scale: 1.2
   hologram-height: 1.7
   hologram-height-v2: 1.25
