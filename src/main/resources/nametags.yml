@@ -32,8 +32,8 @@ enemy:
 plant:
   enabled: true
   height-offset: 0.4
-  scale: 1.0
-  view-range: 1.0
+  scale: 0.65
+  view-range: 3.5
   shadow: true
   background: false
   damage-line: '&cDaño: &f{damage}'

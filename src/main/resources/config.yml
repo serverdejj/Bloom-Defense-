@@ -80,6 +80,8 @@ messages:
   not-in-game: '&cNo estás en una partida.'
 
 visuals:
+  unit-view-range: 3.5
+  ice-coating: true
   enemy-scale: 0.30
   enemy-name: Zombie
   enemy-label-offset: 0.35
@@ -101,6 +103,7 @@ player-tag:
     &7{player}
 
 test:
+  ventas-delivery-seconds: 10
   waves: 5
   boss-name: Zombie gigante
   boss-health-multiplier: 5.0

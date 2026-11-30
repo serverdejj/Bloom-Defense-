@@ -51,3 +51,6 @@ Persistencia de lobby con coordenadas explícitas, migración de Location, copia
 
 ## 0.10.0 experimental
 El Ventas, cactus, hongo, flor_hielo y regador. Modelos vanilla provisionales. El Ventas usa un barril y frutas decorativas y un aldeano miniatura; camina por la arena plana, no hay navegación general de obstáculos ni animaciones 3D definitivas. El Regador usa partículas de agua. Perfil GUI y estadísticas desde esta versión. Las cajas siguen pendientes. Se convierten los girasoles de prueba de la colección en ventas, manteniendo cantidades y variantes. No se modifica lobby.yml ni nametags.yml. Sin compilación o prueba de servidor en este entorno.
+
+## 0.10.1
+Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volver al puesto; interacción de aldeanos cancelada; agua animada e hielo adherido provisional. Colección real empieza vacía: usar /bloom planta give para pruebas. No sustituir YAML existentes. Compilar y probar en Purpur.
