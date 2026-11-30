@@ -22,6 +22,7 @@ plants:
   ventas:
     name: El Ventas
     material: BARREL
+    icon-texture-url: https://textures.minecraft.net/texture/54c64b0bd73dab028943871b56036aa3e9b6a9090e5e31080d9fe3db859318ba
     rarity: '&7COMÚN'
     cost: 150
     damage: 0
@@ -40,6 +41,8 @@ plants:
   regador:
     name: El Regador
     material: WATER_BUCKET
+    icon-texture-url: https://textures.minecraft.net/texture/c7e575cff11014a5acadf33ee488568cc89e43193511ca74efc83eebb76f4
+    walk-speed: 3.0
     rarity: '&5ÉPICO'
     cost: 750
     damage: 0
@@ -104,6 +107,7 @@ player-tag:
 
 test:
   ventas-delivery-seconds: 10
+  regador-delivery-seconds: 10
   waves: 5
   boss-name: Zombie gigante
   boss-health-multiplier: 5.0

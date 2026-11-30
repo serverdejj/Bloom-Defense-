@@ -54,3 +54,9 @@ El Ventas, cactus, hongo, flor_hielo y regador. Modelos vanilla provisionales. E
 
 ## 0.10.1
 Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volver al puesto; interacción de aldeanos cancelada; agua animada e hielo adherido provisional. Colección real empieza vacía: usar /bloom planta give para pruebas. No sustituir YAML existentes. Compilar y probar en Purpur.
+
+## 0.10.2
+- Regador colocable en cualquier césped válido de la arena; camina hacia la base dañada, riega con partículas y cura gradualmente sin sonido, y vuelve a su posición. Intervalo de prueba de 10 s después de regresar. No muestra círculo de alcance. Movimiento directo provisional para mapas planos.
+- Iconos de cabeza de aldeano para Ventas y Regador, configurables con icon-texture-url. Referencias: https://minecraft-heads.com/custom-heads/head/70578-villager-farmer y https://headdb.org/details/72addbc1-e43e-3b0f-82a8-d89255e3509a .
+- La visibilidad del aldeano real depende también del cliente y del tracking del servidor; no se altera spigot.yml automáticamente. Si desaparece, probar distancia de entidades del cliente al 200% y revisar world-settings.bloom_prototype.entity-tracking-range en spigot.yml.
+- Sin cambios en el sonido de Ventas ni en los datos guardados.
