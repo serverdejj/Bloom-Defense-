@@ -24,3 +24,6 @@ Enviar latest.log, config.yml y versión exacta de Purpur; si falla la compilaci
 - Etiquetas actualizadas cada tick, interpolación de un tick; formato y altura en `player-tag` (reemplaza la antigua altura `visuals.player-label-height`).
 - `/bloom prueba facil`: cinco oleadas y jefe final, sin progreso ni monedas permanentes.
 - Compilación con ruta de artefactos independiente de versión.
+
+## 0.5.0
+Nametags montados directamente, desmontaje previo a viajes de jugadores. Configuración independiente `plugins/BloomDefense/nametags.yml`; `/bloom reload` recarga solamente nametags. Prueba primero entrada, salida, revancha y movimiento de enemigos. No requiere BastionMCNameTangs.

@@ -1,0 +1,44 @@
+# Colores legacy & y HEX &#RRGGBB. /bloom reload recarga este archivo.
+player:
+  enabled: true
+  # Traslacion vertical RELATIVA al asiento, no altura desde el suelo.
+  passenger-height-offset: -0.90
+  remount-delay-ticks: 5
+  scale: 1.0
+  view-range: 1.0
+  shadow: true
+  background: false
+  format: |-
+    &#44DBB0Plantas: {plants}/7
+    &#98ED85Dinero: $ &#70D65D{money}
+    &7{player}
+enemy:
+  enabled: true
+  passenger-height-offset: 0.05
+  scale: 0.75
+  view-range: 1.0
+  shadow: true
+  background: false
+  colors:
+    high: '&a'
+    medium: '&e'
+    low: '&6'
+    critical: '&c'
+  bar-symbol: '▮'
+  format: |-
+    &f{name}
+    {color}❤ {hp}/{max_hp} HP
+    {bar}
+plant:
+  enabled: true
+  height-offset: 0.40
+  scale: 1.0
+  view-range: 1.0
+  shadow: true
+  background: false
+  damage-line: '&cDaño: &f{damage}'
+  format: |-
+    &a{name}
+    {rarity} &eLv. {level}/{max_level}
+    {damage_line}
+    &7Dueño: &f{owner}
