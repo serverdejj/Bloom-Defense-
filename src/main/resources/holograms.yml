@@ -2,7 +2,7 @@ facil:
   enabled: true
   height: 2.0
   scale: 1.0
-  view-range: 1.0
+  view-range: 3.5
   format: |-
     &a&lFÁCIL
     &f{waves} oleadas
@@ -12,7 +12,7 @@ normal:
   enabled: true
   height: 2.0
   scale: 1.0
-  view-range: 1.0
+  view-range: 3.5
   format: |-
     &6&lNORMAL
     &f{waves} oleadas
@@ -22,7 +22,7 @@ dificil:
   enabled: true
   height: 2.0
   scale: 1.0
-  view-range: 1.0
+  view-range: 3.5
   format: |-
     &c&lDIFÍCIL
     &f{waves} oleadas
