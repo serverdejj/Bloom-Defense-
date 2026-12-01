@@ -15,9 +15,9 @@ spawn-interval-ticks: 20
 enemy-speed: 2.0
 scaling: [1.0, 1.5, 2.0, 2.5]
 difficulties:
-  facil: {waves: 20, health-factor: 1.0, seed-coins: 150}
-  normal: {waves: 25, health-factor: 1.5, seed-coins: 250}
-  dificil: {waves: 30, health-factor: 2.0, seed-coins: 500}
+  facil: {waves: 20, health-factor: 1.0, count-factor: 1.0, seed-coins: 150}
+  normal: {waves: 25, health-factor: 1.5, count-factor: 1.5, seed-coins: 250}
+  dificil: {waves: 30, health-factor: 2.0, count-factor: 2.0, seed-coins: 500}
 plants:
   ventas:
     name: El Ventas
@@ -118,3 +118,10 @@ test:
 
 lobby-world: spawn
 lobby-void-y: -32
+
+enemies:
+  normal: {name: Zombie, from-wave: 1, weight: 50, health: 1.0, speed: 1.0}
+  runner: {name: Zombie rápido, from-wave: 3, weight: 20, health: 0.65, speed: 1.8}
+  saboteur: {name: Zombie saboteador, from-wave: 5, weight: 15, health: 0.9, speed: 0.8, radius: 2.0, seconds: 5}
+  jockey: {name: Chicken Jockey, from-wave: 10, weight: 15, health: 0.25, speed: 3.0}
+  mage: {name: Mago Sanador, from-wave: 15, weight: 12, health: 0.85, speed: 0.75, radius: 2.0, heal-fraction: 0.05}

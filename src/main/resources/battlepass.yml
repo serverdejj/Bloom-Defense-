@@ -1,0 +1,239 @@
+# Cambia season únicamente al publicar una nueva temporada.
+season: s1
+premium-sales-enabled: false
+tebex-url: ''
+secret-chance: 25
+xp:
+  start: 250
+  increment: 25
+  levels: {}
+  match:
+    facil: {wave: 20, win: 100}
+    normal: {wave: 25, win: 200}
+    dificil: {wave: 30, win: 350}
+text:
+  title: '&a&lBLOOM PASS'
+  progress: '&aNivel {level}/100'
+  free: '&aGRATUITO'
+  premium: '&6PREMIUM'
+  claimed: '&7Reclamado'
+  claim: '&aClic para reclamar'
+  locked: '&cBloqueado'
+  previous: '&eAnterior'
+  next: '&eSiguiente'
+  buy: '&6Comprar Premium'
+  titles: '&eMis títulos'
+  sales-disabled: '&ePremium próximamente.'
+  inventory-full: '&cInventario lleno.'
+  collection-full: '&cColección llena.'
+  invalid-box: '&cCaja inválida o ya utilizada.'
+  box-unavailable: '&eCaja aún sin recompensas configuradas.'
+  cosmetic-box: "&6Caja cosmética: {title}"
+  secret-box: "&dCaja secreta"
+  box-use: '&aClic derecho para abrir'
+  xp-gain: '&aBloom Pass: +{xp} XP'
+# Recompensas gratuitas: monedas salvo cada diez niveles.
+free:
+  1: {coins: 22}
+  2: {coins: 24}
+  3: {coins: 26}
+  4: {coins: 28}
+  5: {coins: 30}
+  6: {coins: 32}
+  7: {coins: 34}
+  8: {coins: 36}
+  9: {coins: 38}
+  10: {box: comun}
+  11: {coins: 42}
+  12: {coins: 44}
+  13: {coins: 46}
+  14: {coins: 48}
+  15: {coins: 50}
+  16: {coins: 52}
+  17: {coins: 54}
+  18: {coins: 56}
+  19: {coins: 58}
+  20: {box: comun}
+  21: {coins: 62}
+  22: {coins: 64}
+  23: {coins: 66}
+  24: {coins: 68}
+  25: {coins: 70}
+  26: {coins: 72}
+  27: {coins: 74}
+  28: {coins: 76}
+  29: {coins: 78}
+  30: {box: comun}
+  31: {coins: 82}
+  32: {coins: 84}
+  33: {coins: 86}
+  34: {coins: 88}
+  35: {coins: 90}
+  36: {coins: 92}
+  37: {coins: 94}
+  38: {coins: 96}
+  39: {coins: 98}
+  40: {box: encantada}
+  41: {coins: 102}
+  42: {coins: 104}
+  43: {coins: 106}
+  44: {coins: 108}
+  45: {coins: 110}
+  46: {coins: 112}
+  47: {coins: 114}
+  48: {coins: 116}
+  49: {coins: 118}
+  50: {box: encantada}
+  51: {coins: 122}
+  52: {coins: 124}
+  53: {coins: 126}
+  54: {coins: 128}
+  55: {coins: 130}
+  56: {coins: 132}
+  57: {coins: 134}
+  58: {coins: 136}
+  59: {coins: 138}
+  60: {box: encantada}
+  61: {coins: 142}
+  62: {coins: 144}
+  63: {coins: 146}
+  64: {coins: 148}
+  65: {coins: 150}
+  66: {coins: 152}
+  67: {coins: 154}
+  68: {coins: 156}
+  69: {coins: 158}
+  70: {box: mistica}
+  71: {coins: 162}
+  72: {coins: 164}
+  73: {coins: 166}
+  74: {coins: 168}
+  75: {coins: 170}
+  76: {coins: 172}
+  77: {coins: 174}
+  78: {coins: 176}
+  79: {coins: 178}
+  80: {box: mistica}
+  81: {coins: 182}
+  82: {coins: 184}
+  83: {coins: 186}
+  84: {coins: 188}
+  85: {coins: 190}
+  86: {coins: 192}
+  87: {coins: 194}
+  88: {coins: 196}
+  89: {coins: 198}
+  90: {box: mistica}
+  91: {coins: 202}
+  92: {coins: 204}
+  93: {coins: 206}
+  94: {coins: 208}
+  95: {coins: 210}
+  96: {coins: 212}
+  97: {coins: 214}
+  98: {coins: 216}
+  99: {coins: 218}
+  100: {box: secret}
+# Cosméticos garantizados provisionales: títulos equipables, sin ventajas.
+# Cada 5 niveles entrega un ítem de caja con ese título fijo.
+premium:
+  1: {title: '&6Bloom &7#1', box: false}
+  2: {title: '&6Bloom &7#2', box: false}
+  3: {title: '&6Bloom &7#3', box: false}
+  4: {title: '&6Bloom &7#4', box: false}
+  5: {title: '&6Bloom &7#5', box: true}
+  6: {title: '&6Bloom &7#6', box: false}
+  7: {title: '&6Bloom &7#7', box: false}
+  8: {title: '&6Bloom &7#8', box: false}
+  9: {title: '&6Bloom &7#9', box: false}
+  10: {title: '&6Bloom &7#10', box: true}
+  11: {title: '&6Bloom &7#11', box: false}
+  12: {title: '&6Bloom &7#12', box: false}
+  13: {title: '&6Bloom &7#13', box: false}
+  14: {title: '&6Bloom &7#14', box: false}
+  15: {title: '&6Bloom &7#15', box: true}
+  16: {title: '&6Bloom &7#16', box: false}
+  17: {title: '&6Bloom &7#17', box: false}
+  18: {title: '&6Bloom &7#18', box: false}
+  19: {title: '&6Bloom &7#19', box: false}
+  20: {title: '&6Bloom &7#20', box: true}
+  21: {title: '&6Bloom &7#21', box: false}
+  22: {title: '&6Bloom &7#22', box: false}
+  23: {title: '&6Bloom &7#23', box: false}
+  24: {title: '&6Bloom &7#24', box: false}
+  25: {title: '&6Bloom &7#25', box: true}
+  26: {title: '&6Bloom &7#26', box: false}
+  27: {title: '&6Bloom &7#27', box: false}
+  28: {title: '&6Bloom &7#28', box: false}
+  29: {title: '&6Bloom &7#29', box: false}
+  30: {title: '&6Bloom &7#30', box: true}
+  31: {title: '&6Bloom &7#31', box: false}
+  32: {title: '&6Bloom &7#32', box: false}
+  33: {title: '&6Bloom &7#33', box: false}
+  34: {title: '&6Bloom &7#34', box: false}
+  35: {title: '&6Bloom &7#35', box: true}
+  36: {title: '&6Bloom &7#36', box: false}
+  37: {title: '&6Bloom &7#37', box: false}
+  38: {title: '&6Bloom &7#38', box: false}
+  39: {title: '&6Bloom &7#39', box: false}
+  40: {title: '&6Bloom &7#40', box: true}
+  41: {title: '&6Bloom &7#41', box: false}
+  42: {title: '&6Bloom &7#42', box: false}
+  43: {title: '&6Bloom &7#43', box: false}
+  44: {title: '&6Bloom &7#44', box: false}
+  45: {title: '&6Bloom &7#45', box: true}
+  46: {title: '&6Bloom &7#46', box: false}
+  47: {title: '&6Bloom &7#47', box: false}
+  48: {title: '&6Bloom &7#48', box: false}
+  49: {title: '&6Bloom &7#49', box: false}
+  50: {title: '&6Bloom &7#50', box: true}
+  51: {title: '&6Bloom &7#51', box: false}
+  52: {title: '&6Bloom &7#52', box: false}
+  53: {title: '&6Bloom &7#53', box: false}
+  54: {title: '&6Bloom &7#54', box: false}
+  55: {title: '&6Bloom &7#55', box: true}
+  56: {title: '&6Bloom &7#56', box: false}
+  57: {title: '&6Bloom &7#57', box: false}
+  58: {title: '&6Bloom &7#58', box: false}
+  59: {title: '&6Bloom &7#59', box: false}
+  60: {title: '&6Bloom &7#60', box: true}
+  61: {title: '&6Bloom &7#61', box: false}
+  62: {title: '&6Bloom &7#62', box: false}
+  63: {title: '&6Bloom &7#63', box: false}
+  64: {title: '&6Bloom &7#64', box: false}
+  65: {title: '&6Bloom &7#65', box: true}
+  66: {title: '&6Bloom &7#66', box: false}
+  67: {title: '&6Bloom &7#67', box: false}
+  68: {title: '&6Bloom &7#68', box: false}
+  69: {title: '&6Bloom &7#69', box: false}
+  70: {title: '&6Bloom &7#70', box: true}
+  71: {title: '&6Bloom &7#71', box: false}
+  72: {title: '&6Bloom &7#72', box: false}
+  73: {title: '&6Bloom &7#73', box: false}
+  74: {title: '&6Bloom &7#74', box: false}
+  75: {title: '&6Bloom &7#75', box: true}
+  76: {title: '&6Bloom &7#76', box: false}
+  77: {title: '&6Bloom &7#77', box: false}
+  78: {title: '&6Bloom &7#78', box: false}
+  79: {title: '&6Bloom &7#79', box: false}
+  80: {title: '&6Bloom &7#80', box: true}
+  81: {title: '&6Bloom &7#81', box: false}
+  82: {title: '&6Bloom &7#82', box: false}
+  83: {title: '&6Bloom &7#83', box: false}
+  84: {title: '&6Bloom &7#84', box: false}
+  85: {title: '&6Bloom &7#85', box: true}
+  86: {title: '&6Bloom &7#86', box: false}
+  87: {title: '&6Bloom &7#87', box: false}
+  88: {title: '&6Bloom &7#88', box: false}
+  89: {title: '&6Bloom &7#89', box: false}
+  90: {title: '&6Bloom &7#90', box: true}
+  91: {title: '&6Bloom &7#91', box: false}
+  92: {title: '&6Bloom &7#92', box: false}
+  93: {title: '&6Bloom &7#93', box: false}
+  94: {title: '&6Bloom &7#94', box: false}
+  95: {title: '&6Bloom &7#95', box: true}
+  96: {title: '&6Bloom &7#96', box: false}
+  97: {title: '&6Bloom &7#97', box: false}
+  98: {title: '&6Bloom &7#98', box: false}
+  99: {title: '&6Bloom &7#99', box: false}
+  100: {title: '&6Bloom &7#100', box: true}

@@ -2,13 +2,14 @@ enabled: true
 defaults:
   movement: FLYING
   speed: 0.25
-  height: 1.4
+  height: 0.7
   follow-distance: 2.0
   teleport-distance: 12.0
-  scale: 0.65
+  tag-scale: 0.55
+  tag-height: 0.85
 units:
-  ventas: {movement: WALKING, speed: 1.0}
-  regador: {movement: WALKING, speed: 1.0}
+  ventas: {movement: WALKING, speed: 1.0, scale: 0.20, tag-height: 0.65}
+  regador: {movement: WALKING, speed: 1.0, scale: 0.20, tag-height: 0.65}
   cactus: {movement: FLYING}
   cactus_evolucionado: {movement: FLYING}
   hongo: {movement: FLYING}
@@ -18,3 +19,7 @@ text:
   active: '&aClic derecho: retirar mascota'
   selected: '&aMascota: {plant}'
   removed: '&7Mascota retirada.'
+
+  tag: "&a{name}\n{rarity}\n&e{chance}"
+  unavailable-chance: "&7No disponible en caja común"
+  star: " &e★"
