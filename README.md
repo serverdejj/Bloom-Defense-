@@ -76,3 +76,9 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Cactus Evolucionado: 10 Cactus normales por ahora. No aparece en cajas. Estadísticas y precios provisionales, configurables en `config.yml` y `trading.yml`. Las últimas copias equipadas quedan reservadas; desequipar para vender/evolucionar todas.
 - Colección: un icono por variante, contador visual hasta 99 y cantidad completa en nombre/lore para 100–200; equipamiento muestra una unidad. Se conserva la capacidad existente y los datos de jugadores.
 - Actualización: detener servidor, respaldar `plugins/BloomDefense`, reemplazar únicamente el JAR compilado. `trading.yml` se crea automáticamente; la nueva planta se añade a la configuración sin reemplazar valores existentes.
+
+### 0.13.0
+- Cofre de cajas desactivado por defecto; migración única del hotbar y retirada de ítems marcados antiguos. `/cajas` sigue disponible.
+- Evolución: selección directa en un clic, sin paso intermedio.
+- Mascotas: clic derecho en `/plantas`, repetir para retirar. Una por jugador, guardada en players.yml, solo en lobby. Clic derecho en equipamiento conserva favoritos.
+- `pets.yml`: movimiento WALKING/FLYING, escala, distancia, altura y velocidad por unidad. Las terrestres usan navegación de aldeano; las voladoras usan ItemDisplay. Apariencias provisionales; comprobar navegación y visibilidad en servidor Java/Bedrock.

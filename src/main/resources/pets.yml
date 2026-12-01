@@ -1,0 +1,20 @@
+enabled: true
+defaults:
+  movement: FLYING
+  speed: 0.25
+  height: 1.4
+  follow-distance: 2.0
+  teleport-distance: 12.0
+  scale: 0.65
+units:
+  ventas: {movement: WALKING, speed: 1.0}
+  regador: {movement: WALKING, speed: 1.0}
+  cactus: {movement: FLYING}
+  cactus_evolucionado: {movement: FLYING}
+  hongo: {movement: FLYING}
+  flor_hielo: {movement: FLYING}
+text:
+  select: '&eClic derecho: usar como mascota'
+  active: '&aClic derecho: retirar mascota'
+  selected: '&aMascota: {plant}'
+  removed: '&7Mascota retirada.'

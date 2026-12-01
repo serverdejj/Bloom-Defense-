@@ -16,6 +16,7 @@ evolutions:
 titles:
   sale: '&aVenta de plantas'
   select: '&aEvolución de plantas'
+  select-direct: '&7Selecciona una planta abajo'
   deposit: '&aAgregar unidades'
 decoration:
   frame: BLUE_STAINED_GLASS_PANE
@@ -45,7 +46,8 @@ text:
   selected: '&aSeleccionadas: {n}'
   clicks: '&7Izq +1 | Der -1 | Shift +/−10'
   total: '&eTotal: {n} SC'
-  select: '&7Selecciona abajo y pulsa aquí'
+  select: '&7Selecciona una planta abajo'
+  select-direct: '&7Selecciona una planta abajo'
   change: '&7Selecciona otra planta para cambiar'
   required: '&7Requiere: {n}'
   preview: '&aClic para evolucionar'

@@ -3,4 +3,4 @@ items:
   equipamiento: {enabled: true, slot: 1, material: BOOK, name: '&bEquipamiento', lore: ['&7Clic derecho para abrir']}
   perfil: {enabled: true, slot: 6, material: COMPASS, name: '&eMi perfil', lore: ['&7Clic derecho para abrir']}
   enciclopedia: {enabled: true, slot: 8, material: NETHER_STAR, name: '&dEnciclopedia', lore: ['&7Clic derecho para abrir']}
-  cajas: {enabled: true, slot: 4, material: CHEST, name: '&6Cajas de plantas', lore: ['&7Clic derecho para abrir']}
+  cajas: {enabled: false, slot: 4, material: CHEST, name: '&6Cajas de plantas', lore: ['&7Clic derecho para abrir']}
