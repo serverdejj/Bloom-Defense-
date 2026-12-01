@@ -57,6 +57,7 @@ plants:
     heal-seconds: [30, 25, 25, 20, 15]
     heal-amount: [2, 3, 5, 7, 10]
   cactus: {name: Cactus, material: CACTUS, cost: 200, damage: 35, range: 7.0, interval-ticks: 30, limit: 6, max-level: 5, upgrade-cost: 150}
+  cactus_evolucionado: {name: Cactus Evolucionado, material: CACTUS, rarity: "&aEVOLUCIONADO", cost: 300, damage: 55, range: 8.0, interval-ticks: 25, limit: 6, max-level: 5, upgrade-cost: 200}
   hongo: {name: Hongo explosivo, material: RED_MUSHROOM, rarity: '&aPOCO COMÚN', cost: 350, damage: 20, range: 6.0, interval-ticks: 25, limit: 8, max-level: 5, upgrade-cost: 120}
 messages:
   prefix: '&#A9E665&lBLOOM DEFENSE &8» &r'

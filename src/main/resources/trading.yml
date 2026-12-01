@@ -1,0 +1,60 @@
+# Precios y estadísticas provisionales para pruebas.
+sale:
+  default-price: 10
+  prices:
+    cactus: 10
+    ventas: 10
+    hongo: 10
+    flor_hielo: 10
+    regador: 10
+    cactus_evolucionado: 10
+evolutions:
+  cactus:
+    cactus_evolucionado:
+      required: 10
+# Añadir otras cadenas aquí; cada destino debe existir en config.yml > plants.
+titles:
+  sale: '&aVenta de plantas'
+  select: '&aEvolución de plantas'
+  deposit: '&aAgregar unidades'
+decoration:
+  frame: BLUE_STAINED_GLASS_PANE
+  plants:
+    default: GRAY_STAINED_GLASS_PANE
+    cactus: LIME_STAINED_GLASS_PANE
+    cactus_evolucionado: GREEN_STAINED_GLASS_PANE
+    ventas: YELLOW_STAINED_GLASS_PANE
+    hongo: PURPLE_STAINED_GLASS_PANE
+    flor_hielo: LIGHT_BLUE_STAINED_GLASS_PANE
+    regador: BLUE_STAINED_GLASS_PANE
+buttons:
+  accept: {material: LIME_WOOL, name: '&aACEPTAR'}
+  locked: {material: GRAY_DYE, name: '&7Bloqueado'}
+  cancel: {material: RED_WOOL, name: '&cCANCELAR'}
+  summary: {material: PAPER, name: '&eResumen de venta'}
+  clear: {material: BUCKET, name: '&eVaciar selección'}
+  previous: {material: ARROW, name: '&eAnterior'}
+  next: {material: ARROW, name: '&eSiguiente'}
+  back: {material: ARROW, name: '&eVolver'}
+  deposit: {material: HOPPER, name: '&aColoca una planta'}
+  picked: {material: PAPER, name: '&ePlanta seleccionada'}
+  all: {material: HOPPER, name: '&aAgregar necesarias'}
+text:
+  owned: '&7Disponibles: {n}'
+  price: '&ePrecio: {n} SC'
+  selected: '&aSeleccionadas: {n}'
+  clicks: '&7Izq +1 | Der -1 | Shift +/−10'
+  total: '&eTotal: {n} SC'
+  select: '&7Selecciona abajo y pulsa aquí'
+  change: '&7Selecciona otra planta para cambiar'
+  required: '&7Requiere: {n}'
+  preview: '&aClic para evolucionar'
+  choose: '&7Clic para seleccionar'
+  progress: '&eDepositadas: {have}/{need}'
+  result: '&aResultado de evolución'
+messages:
+  invalid: '&cOperación inválida o unidades equipadas.'
+  save-error: '&cNo se pudo guardar.'
+  sold: '&aVenta completada: +{n} SC'
+  evolved: '&aHas obtenido {plant}'
+success-sound: entity.player.levelup

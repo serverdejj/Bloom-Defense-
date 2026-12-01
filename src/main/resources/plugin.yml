@@ -1,5 +1,5 @@
 name: BloomDefense
-version: 0.11.4
+version: 0.12.0
 main: mc.bastion.bloom.BloomDefense
 api-version: '1.21'
 author: BASTION MC
@@ -25,6 +25,12 @@ commands:
     description: Perfil
   enciclopedia:
     description: Enciclopedia
+  venta:
+    aliases: [vender]
+    description: Venta de plantas
+  evolucion:
+    aliases: [evolucionar]
+    description: Evolución de plantas
 permissions:
   bloom.admin:
     default: op

@@ -68,3 +68,11 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - `/bloom coins give|remove|set <jugador conectado> <cantidad>`, `/bloom coins balance <jugador conectado>` (OP o consola).
 - Abrir 1 o 10; las recompensas se guardan antes de la animación. Si no hay caja física cerca, se muestra directamente el resumen.
 - Las rarezas sin plantas disponibles se excluyen de las tiradas hasta que se agreguen unidades. Los porcentajes del resultado son por planta y por tirada.
+
+## 0.12.0 — Venta y evolución
+
+- `/venta` (`/vender`): clic izquierdo añade una unidad a la selección, derecho retira una, Shift añade/retira diez. El papel de la derecha muestra el desglose y total. El botón verde confirma; cerrar o cancelar descarta la selección.
+- `/evolucion` (`/evolucionar`): selecciona una planta en la fila inferior y pulsa el espacio central; elige una evolución a la derecha. En el segundo menú agrega unidades con clics o con el botón de tolva. El resultado aparece a la derecha y ACEPTAR se habilita al completar la cantidad. Las selecciones son virtuales: no se depositan ítems reales ni se consumen unidades hasta confirmar.
+- Cactus Evolucionado: 10 Cactus normales por ahora. No aparece en cajas. Estadísticas y precios provisionales, configurables en `config.yml` y `trading.yml`. Las últimas copias equipadas quedan reservadas; desequipar para vender/evolucionar todas.
+- Colección: un icono por variante, contador visual hasta 99 y cantidad completa en nombre/lore para 100–200; equipamiento muestra una unidad. Se conserva la capacidad existente y los datos de jugadores.
+- Actualización: detener servidor, respaldar `plugins/BloomDefense`, reemplazar únicamente el JAR compilado. `trading.yml` se crea automáticamente; la nueva planta se añade a la configuración sin reemplazar valores existentes.
