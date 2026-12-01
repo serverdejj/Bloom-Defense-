@@ -15,9 +15,9 @@ spawn-interval-ticks: 20
 enemy-speed: 2.0
 scaling: [1.0, 1.5, 2.0, 2.5]
 difficulties:
-  facil: {waves: 20, health-factor: 1.0, count-factor: 1.0, seed-coins: 150}
-  normal: {waves: 25, health-factor: 1.5, count-factor: 1.5, seed-coins: 250}
-  dificil: {waves: 30, health-factor: 2.0, count-factor: 2.0, seed-coins: 500}
+  facil: {waves: 20, health-factor: 1.0, count-factor: 1.0, speed-factor: 1.0, base-damage-factor: 1.0, ability-interval-ticks: 20, seed-coins: 150}
+  normal: {waves: 25, health-factor: 1.5, count-factor: 1.5, speed-factor: 1.2, base-damage-factor: 1.5, ability-interval-ticks: 16, seed-coins: 250}
+  dificil: {waves: 30, health-factor: 2.5, count-factor: 2.0, speed-factor: 1.4, base-damage-factor: 2.0, ability-interval-ticks: 12, seed-coins: 500}
 plants:
   ventas:
     name: El Ventas
@@ -120,8 +120,27 @@ lobby-world: spawn
 lobby-void-y: -32
 
 enemies:
-  normal: {name: Zombie, from-wave: 1, weight: 50, health: 1.0, speed: 1.0}
-  runner: {name: Zombie rápido, from-wave: 3, weight: 20, health: 0.65, speed: 1.8}
-  saboteur: {name: Zombie saboteador, from-wave: 5, weight: 15, health: 0.9, speed: 0.8, radius: 2.0, seconds: 5}
-  jockey: {name: Chicken Jockey, from-wave: 10, weight: 15, health: 0.25, speed: 3.0}
-  mage: {name: Mago Sanador, from-wave: 15, weight: 12, health: 0.85, speed: 0.75, radius: 2.0, heal-fraction: 0.05}
+  ability-visual: {enabled: true, max-active: 32, flight-ticks: 8}
+  normal: {name: Zombie, from-wave: 1, weight: 35, health: 1.0, speed: 1.15}
+  runner: {name: Zombie rápido, from-wave: 3, weight: 30, health: 0.65, speed: 2.25}
+  saboteur: {name: Zombie saboteador, from-wave: 5, weight: 22, health: 0.9, speed: 0.92, radius: 2.0, seconds: 5}
+  jockey: {name: Chicken Jockey, from-wave: 10, weight: 22, health: 0.25, speed: 3.6}
+  mage: {name: Mago Sanador, from-wave: 15, weight: 15, health: 0.85, speed: 0.86, with-saboteur: true, radius: 2.0, heal-fraction: 0.05}
+
+unit-menu:
+  hotbar-name: '{color}&l{name} &8┃ &6&l${cost}'
+  title: '&a{name} &8┃ &fNv. {level}/{max}'
+  separator: '&8&m--------------------'
+  stats: '&e&l✦ ESTADÍSTICAS'
+  attack: '&c⚔ Daño por ataque: &f{value}'
+  damage: '&6✦ Daño total: &f{value}'
+  kills: '&b☠ Eliminados: &f{value}'
+  generated: '&a⛃ Generado: &f${value}'
+  deliveries: '&b➜ Entregas: &f{value}'
+  healed: '&a♥ Vida restaurada: &f{value}'
+  invested: '&e⛃ Invertido: &f${value}'
+  max-level: '&a&l✔ NIVEL MÁXIMO'
+  max-lore: '&e{level}/{max} &7— Máximo potencial'
+  upgrade: '&a&l⬆ Mejorar &8┃ &6${cost}'
+  upgrade-lore: '&7Nivel &f{level} &8➜ &a{next}'
+  sell: '&c&lVender &8┃ &6${cost}'

@@ -91,3 +91,11 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Reclamar una caja cierra el menú y entrega un ítem vinculado al jugador con token de un solo uso. Clic derecho en lobby para abrirlo, con una animación provisional de caja, bolsa y recompensa. Los títulos se equipan en el botón de títulos del pase. Los títulos obtenidos y cajas pendientes permanecen al cambiar de temporada.
 - Admin OP/consola: `/bloompass setlevel <jugador> <nivel>`, `/bloompass xp add <jugador> <cantidad>`, `/bloompass premium give <jugador>`, `/bloompass premium remove <jugador>`, `/bloompass reload`. `/bloompass recover <jugador>` repone los tokens pendientes que no se encuentren en el inventario (usar solo si se perdieron; una copia anterior del mismo token no puede entregar una segunda recompensa).
 - No borrar `players.yml` ni configuraciones existentes. Hacer copia de seguridad antes de instalar. Los valores nuevos tienen defaults; se conserva la configuración anterior salvo migraciones de nombres/escala predeterminados. Modelos, poses, apertura con tapa animada y cosméticos definitivos quedan para la fase de texturas.
+
+### 0.15.0
+- Seguidores con movimiento controlado por el plugin y nametag actualizado cada tick; altura y escala configurables. Los aldeanos ya no usan IA vanilla.
+- Bloom Pass: siete niveles por página, premium arriba (morado), gratuito abajo (verde), flechas laterales y cabeza con progreso. Conserva la temporada y las recompensas.
+- Hotbar de partida: nombre y precio real de colocación; estadísticas por función y nivel máximo sin precio de mejora. `config.yml` → `unit-menu`.
+- Balance: velocidades y pesos de aparición ajustados, magos acompañados de saboteadores, multiplicadores por dificultad y animaciones de pociones visuales sin efectos vanilla.
+- Las migraciones actualizan únicamente valores anteriores reconocidos y agregan defaults. Conserva `players.yml` y las configuraciones. Haz una copia de seguridad antes de actualizar.
+- Pruebas pendientes: compilación Maven/Paper y validación dentro de Minecraft Java/Bedrock.
