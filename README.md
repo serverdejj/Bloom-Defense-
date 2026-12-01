@@ -99,3 +99,9 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Balance: velocidades y pesos de aparición ajustados, magos acompañados de saboteadores, multiplicadores por dificultad y animaciones de pociones visuales sin efectos vanilla.
 - Las migraciones actualizan únicamente valores anteriores reconocidos y agregan defaults. Conserva `players.yml` y las configuraciones. Haz una copia de seguridad antes de actualizar.
 - Pruebas pendientes: compilación Maven/Paper y validación dentro de Minecraft Java/Bedrock.
+
+## 0.16.0
+- Seguidores humanos con nametag montado.
+- Pase: glow reclamable, Bloom Coins cosméticas sin uso, compra slot 8 y títulos slot 45.
+- Hotbar con precio verde y lore; contadores de espera de apoyo y nametags bajos.
+- Daño de base verificado por posición y entidad válida, registro en consola y tope configurable por enemigo.

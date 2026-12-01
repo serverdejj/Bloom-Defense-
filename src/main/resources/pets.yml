@@ -5,6 +5,7 @@ defaults:
   height: 0.7
   follow-distance: 2.0
   teleport-distance: 12.0
+  mounted-tag-offset: 0.08
   tag-scale: 0.55
   tag-height: 0.48
 units:

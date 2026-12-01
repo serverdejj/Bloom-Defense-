@@ -31,11 +31,14 @@ enemy:
     {bar}
 plant:
   enabled: true
-  height-offset: 0.4
+  height-offset: 0.18
   scale: 0.65
   view-range: 3.5
   shadow: true
   background: false
+  timer-line: "{color}⌛ {seconds}s"
+  delivery-line: "&a⌛ 0s &7• &aEn camino"
+  disabled-line: "&c✖ Desactivado"
   damage-line: '&cDaño: &f{damage}'
   format: |-
     &a{name}

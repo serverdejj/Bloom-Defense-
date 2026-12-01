@@ -92,7 +92,7 @@ visuals:
   enemy-name: Zombie
   enemy-label-offset: 0.35
   plant-damage-line: "&cDaño: &f{damage}"
-  plant-label-offset: 0.40
+  plant-label-offset: 0.18
   player-label-height: 2.40
   growth-per-level: 0.08
   damage-label-ticks: 16
@@ -120,18 +120,24 @@ lobby-world: spawn
 lobby-void-y: -32
 
 enemies:
+  log-base-damage: true
+  failed-move-limit: 100
+  boss: {base-damage: 50}
   ability-visual: {enabled: true, max-active: 32, flight-ticks: 8}
-  normal: {name: Zombie, from-wave: 1, weight: 35, health: 1.0, speed: 1.15}
-  runner: {name: Zombie rápido, from-wave: 3, weight: 30, health: 0.65, speed: 2.25}
-  saboteur: {name: Zombie saboteador, from-wave: 5, weight: 22, health: 0.9, speed: 0.92, radius: 2.0, seconds: 5}
-  jockey: {name: Chicken Jockey, from-wave: 10, weight: 22, health: 0.25, speed: 3.6}
-  mage: {name: Mago Sanador, from-wave: 15, weight: 15, health: 0.85, speed: 0.86, with-saboteur: true, radius: 2.0, heal-fraction: 0.05}
+  normal: {base-damage: 10, name: Zombie, from-wave: 1, weight: 35, health: 1.0, speed: 1.15}
+  runner: {base-damage: 10, name: Zombie rápido, from-wave: 3, weight: 30, health: 0.65, speed: 2.25}
+  saboteur: {base-damage: 10, name: Zombie saboteador, from-wave: 5, weight: 22, health: 0.9, speed: 0.92, radius: 2.0, seconds: 5}
+  jockey: {base-damage: 10, name: Chicken Jockey, from-wave: 10, weight: 22, health: 0.25, speed: 3.6}
+  mage: {base-damage: 10, name: Mago Sanador, from-wave: 15, weight: 15, health: 0.85, speed: 0.86, with-saboteur: true, radius: 2.0, heal-fraction: 0.05}
 
 unit-menu:
-  hotbar-name: '{color}&l{name} &8┃ &6&l${cost}'
+  initial-level: "&e✦ Nivel inicial: &f{value}"
+  placement-limit: "&b◆ Límite por partida: &f{value}"
+  place-hint: "&eClic derecho para colocar"
+  hotbar-name: '{color}{name} &8┃ &a${cost}'
   title: '&a{name} &8┃ &fNv. {level}/{max}'
   separator: '&8&m--------------------'
-  stats: '&e&l✦ ESTADÍSTICAS'
+  stats: '&e✦ ESTADÍSTICAS'
   attack: '&c⚔ Daño por ataque: &f{value}'
   damage: '&6✦ Daño total: &f{value}'
   kills: '&b☠ Eliminados: &f{value}'
@@ -139,8 +145,8 @@ unit-menu:
   deliveries: '&b➜ Entregas: &f{value}'
   healed: '&a♥ Vida restaurada: &f{value}'
   invested: '&e⛃ Invertido: &f${value}'
-  max-level: '&a&l✔ NIVEL MÁXIMO'
+  max-level: '&a✔ NIVEL MÁXIMO'
   max-lore: '&e{level}/{max} &7— Máximo potencial'
-  upgrade: '&a&l⬆ Mejorar &8┃ &6${cost}'
+  upgrade: '&a⬆ Mejorar &8┃ &6${cost}'
   upgrade-lore: '&7Nivel &f{level} &8➜ &a{next}'
-  sell: '&c&lVender &8┃ &6${cost}'
+  sell: '&cVender &8┃ &6${cost}'
