@@ -35,7 +35,7 @@ plant:
   unit-height-offsets:
     ventas: 0.65
     regador: 0.75
-  scale: 0.65
+  scale: 0.49
   view-range: 3.5
   shadow: true
   background: false

@@ -152,3 +152,17 @@ unit-menu:
   upgrade: '&a⬆ Mejorar &8┃ &6${cost}'
   upgrade-lore: '&7Nivel &f{level} &8➜ &a{next}'
   sell: '&cVender &8┃ &6${cost}'
+
+results-delay-seconds: 5
+vote-divider: '&8&m-------------------------------------'
+audio:
+  attack-min-interval-ticks: 4
+  unit-attack: {enabled: true, sound: entity.arrow.shoot, volume: 0.12}
+  enemy-attack: {enabled: true, sound: entity.zombie.attack_wooden_door, volume: 0.14}
+  victory: {enabled: true, sound: entity.player.levelup, volume: 0.45}
+  defeat: {enabled: true, sound: entity.ender_dragon.growl, volume: 0.45}
+  pass-claim: {enabled: true, sound: entity.experience_orb.pickup, volume: 0.45}
+  pass-locked: {enabled: true, sound: block.note_block.bass, volume: 0.4}
+  pass-already: {enabled: true, sound: block.note_block.bass, volume: 0.35}
+  lobby-music: {enabled: true, sound: music.overworld.meadow, volume: 0.12, interval-seconds: 240}
+  game-music: {enabled: true, sound: music.game, volume: 0.12, interval-seconds: 240}

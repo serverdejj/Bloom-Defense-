@@ -112,3 +112,9 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Nivel 100: caja secreta premium garantizada y gratuita al 25%. Configurar primero `pools.secreta` en crates.yml con unidades existentes; sin ellas la caja no se consume.
 - Configuración de alturas individuales en `nametags.yml`, escalado de enemigos por jugador y cooldowns individuales en `config.yml`.
 - La actualización migra los valores de balance y los mensajes predeterminados sin borrar players.yml ni los datos de mapas.
+
+## 0.18.0
+- Premium boxes now award units; previously unconsumed cosmetic tokens open unit boxes. Secret pool must be configured before secret boxes can open.
+- Configurable audio, vote separator, five-second result delay, smaller plant labels, reduced targeting scans.
+- OP creative lobby: `/bloom bloque` copies the targeted block state. Right-click a solid adjacent block to place a noncolliding persistent display; left-click its interaction entity to remove it. Doors are placed one half at a time. Test on Java and Bedrock before production.
+- `/bloom rendimiento` reports plugin engine time and entity counts; no capacity guarantee without a multiplayer load test.
