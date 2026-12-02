@@ -14,10 +14,12 @@ kill-reward: 10
 spawn-interval-ticks: 20
 enemy-speed: 2.0
 scaling: [1.0, 1.5, 2.0, 2.5]
+multiplayer:
+  enemy-count-per-extra-player: 0.35
 difficulties:
-  facil: {waves: 20, health-factor: 1.0, count-factor: 1.0, speed-factor: 1.0, base-damage-factor: 1.0, ability-interval-ticks: 20, seed-coins: 150}
-  normal: {waves: 25, health-factor: 1.5, count-factor: 1.5, speed-factor: 1.2, base-damage-factor: 1.5, ability-interval-ticks: 16, seed-coins: 250}
-  dificil: {waves: 30, health-factor: 2.5, count-factor: 2.0, speed-factor: 1.4, base-damage-factor: 2.0, ability-interval-ticks: 12, seed-coins: 500}
+  facil: {waves: 20, health-factor: 2.0, boss-extra-factor: 2.0, count-factor: 1.0, speed-factor: 1.0, base-damage-factor: 1.0, ability-interval-ticks: 20, seed-coins: 150}
+  normal: {waves: 25, health-factor: 3.0, boss-extra-factor: 2.0, count-factor: 1.5, speed-factor: 1.2, base-damage-factor: 1.5, ability-interval-ticks: 16, seed-coins: 250}
+  dificil: {waves: 30, health-factor: 5.0, boss-extra-factor: 2.0, count-factor: 2.0, speed-factor: 1.4, base-damage-factor: 2.0, ability-interval-ticks: 12, seed-coins: 500}
 plants:
   ventas:
     name: El Ventas
@@ -61,14 +63,14 @@ plants:
   hongo: {name: Hongo explosivo, material: RED_MUSHROOM, rarity: '&aPOCO COMÚN', cost: 350, damage: 20, range: 6.0, interval-ticks: 25, limit: 8, max-level: 5, upgrade-cost: 120}
 messages:
   prefix: '&#A9E665&lBLOOM DEFENSE &8» &r'
-  preparation: '&aTienes {seconds} segundos para prepararte. &e/acceptar &7para iniciar antes.'
-  vote-preparation: '&aTienes {seconds} segundos para prepararte.'
-  vote-skip: '&f¿Deseas adelantar la siguiente oleada?'
-  vote-start-button: '&a&l[ INICIAR PARTIDA ]'
-  vote-skip-button: '&a&l[ ACEPTAR ]'
-  vote-counter: ' &eVotos: {votes}/{required}'
+  preparation: '&e✦ Preparación &8┃ &fTienes &a{seconds}s &fpara colocar tus unidades. &e/acceptar &7para iniciar antes.'
+  vote-preparation: '&e✦ Preparación &8┃ &fTienes &a{seconds}s &fpara colocar tus unidades.'
+  vote-skip: '&e✦ Siguiente oleada &8┃ &f¿Listos para continuar?'
+  vote-start-button: '&a&l[ ▶ INICIAR PARTIDA ]'
+  vote-skip-button: '&a&l[ ▶ SIGUIENTE OLEADA ]'
+  vote-counter: ' &8┃ &7Votos: &a{votes}&7/&f{required}'
   vote-hover: '&eHaz clic para votar.'
-  vote-help: '&7También puedes votar con &e/accept'
+  vote-help: '&8➜ &7Haz clic arriba o escribe &e/accept'
   vote-duplicate: '&eYa has votado.'
   vote-unavailable: '&cEsta votación ya no está disponible.'
   vote: '&eVotos: {votes}/{required}'
@@ -126,9 +128,9 @@ enemies:
   ability-visual: {enabled: true, max-active: 32, flight-ticks: 8}
   normal: {base-damage: 10, name: Zombie, from-wave: 1, weight: 35, health: 1.0, speed: 1.15}
   runner: {base-damage: 10, name: Zombie rápido, from-wave: 3, weight: 30, health: 0.65, speed: 2.25}
-  saboteur: {base-damage: 10, name: Zombie saboteador, from-wave: 5, weight: 22, health: 0.9, speed: 0.92, radius: 2.0, seconds: 5}
+  saboteur: {base-damage: 10, name: Zombie saboteador, from-wave: 5, weight: 22, health: 0.9, speed: 0.92, radius: 3.0, seconds: 5, cooldown-seconds: 10}
   jockey: {base-damage: 10, name: Chicken Jockey, from-wave: 10, weight: 22, health: 0.25, speed: 3.6}
-  mage: {base-damage: 10, name: Mago Sanador, from-wave: 15, weight: 15, health: 0.85, speed: 0.86, with-saboteur: true, radius: 2.0, heal-fraction: 0.05}
+  mage: {base-damage: 10, name: Mago Sanador, from-wave: 15, weight: 15, health: 0.85, speed: 0.86, with-saboteur: true, radius: 2.0, heal-fraction: 0.05, cooldown-seconds: 5}
 
 unit-menu:
   initial-level: "&e✦ Nivel inicial: &f{value}"

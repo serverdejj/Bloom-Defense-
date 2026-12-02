@@ -31,7 +31,10 @@ enemy:
     {bar}
 plant:
   enabled: true
-  height-offset: 0.18
+  height-offset: -0.12
+  unit-height-offsets:
+    ventas: 0.65
+    regador: 0.75
   scale: 0.65
   view-range: 3.5
   shadow: true

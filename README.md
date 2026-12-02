@@ -105,3 +105,10 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Pase: glow reclamable, Bloom Coins cosméticas sin uso, compra slot 8 y títulos slot 45.
 - Hotbar con precio verde y lore; contadores de espera de apoyo y nametags bajos.
 - Daño de base verificado por posición y entidad válida, registro en consola y tope configurable por enemigo.
+
+## 0.17.0
+- Perfil abrevia estadísticas; pase reclamado usa tinte gris con brillo.
+- `/bloompass setlevel <jugador> <nivel>` y `/bloompass premium give <jugador>` (OP/consola).
+- Nivel 100: caja secreta premium garantizada y gratuita al 25%. Configurar primero `pools.secreta` en crates.yml con unidades existentes; sin ellas la caja no se consume.
+- Configuración de alturas individuales en `nametags.yml`, escalado de enemigos por jugador y cooldowns individuales en `config.yml`.
+- La actualización migra los valores de balance y los mensajes predeterminados sin borrar players.yml ni los datos de mapas.

@@ -31,6 +31,7 @@ text:
   invalid-box: '&cCaja inválida o ya utilizada.'
   box-unavailable: '&eCaja aún sin recompensas configuradas.'
   cosmetic-box: "&6Caja cosmética: {title}"
+  secret-probability: "&dProbabilidad de planta secreta: &f{chance}%"
   secret-box: "&dCaja secreta"
   box-use: '&aClic derecho para abrir'
   xp-gain: '&aBloom Pass: +{xp} XP'
@@ -239,4 +240,4 @@ premium:
   97: {coins: 428, box: false}
   98: {coins: 432, box: false}
   99: {coins: 436, box: false}
-  100: {title: '&6Bloom &7#100', box: true}
+  100: {box: true, reward: secret_premium}
