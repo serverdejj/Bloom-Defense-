@@ -118,3 +118,8 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Configurable audio, vote separator, five-second result delay, smaller plant labels, reduced targeting scans.
 - OP creative lobby: `/bloom bloque` copies the targeted block state. Right-click a solid adjacent block to place a noncolliding persistent display; left-click its interaction entity to remove it. Doors are placed one half at a time. Test on Java and Bedrock before production.
 - `/bloom rendimiento` reports plugin engine time and entity counts; no capacity guarantee without a multiplayer load test.
+
+## 0.19.0
+- Escala individual Ventas 0.36; contador gris de sabotaje para todas las unidades.
+- Enemigos no jefes: factores por oleada de origen 6–10 1.2, 11–15 1.5, 16+ 2.0 (no acumulativos).
+- Audio individual de habilidades exitosas, limitado por partida.

@@ -155,7 +155,14 @@ unit-menu:
 
 results-delay-seconds: 5
 vote-divider: '&8&m-------------------------------------'
+wave-scaling:
+  after-5: {health: 1.2, speed: 1.2}
+  after-10: {health: 1.5, speed: 1.5}
+  after-15: {health: 2.0, speed: 2.0}
 audio:
+  ability-min-interval-ticks: 8
+  saboteur-ability: {enabled: true, sound: block.note_block.bass, volume: 0.13}
+  healer-ability: {enabled: true, sound: entity.experience_orb.pickup, volume: 0.13}
   attack-min-interval-ticks: 4
   unit-attack: {enabled: true, sound: entity.arrow.shoot, volume: 0.12}
   enemy-attack: {enabled: true, sound: entity.zombie.attack_wooden_door, volume: 0.14}
