@@ -157,3 +157,8 @@ physical:
     &aClic derecho
 
     &7Rotación: {time}'
+
+# Reduce la probabilidad individual de comunes y raras descubiertas.
+duplicate-reduction:
+  enabled: true
+  owned-multiplier: 0.6666666666666666

@@ -1,12 +1,12 @@
 name: BloomDefense
-version: 0.21.0
+version: 0.22.0
 main: mc.bastion.bloom.BloomDefense
 api-version: '1.21'
 author: BASTION MC
 softdepend: [PlaceholderAPI]
 commands:
   bloom:
-    description: Bloom Defense
+    description: Battle Park
   acceptar:
     aliases: [accept]
     description: Votar para avanzar
@@ -35,9 +35,9 @@ commands:
     description: Evolución de plantas
   pase:
     aliases: [battlepass]
-    description: Bloom Pass
+    description: Battle Park Pass
   bloompass:
-    description: Administración de Bloom Pass
+    description: Administración de Battle Park Pass
     permission: bloom.admin
 permissions:
   bloom.admin:

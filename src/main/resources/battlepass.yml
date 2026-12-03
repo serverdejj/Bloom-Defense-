@@ -13,7 +13,7 @@ xp:
     normal: {wave: 25, win: 200}
     dificil: {wave: 30, win: 350}
 text:
-  title: '&a&lBLOOM PASS'
+  title: '&a&lBATTLE PARK PASS'
   premium-currency: 'Bloom Coins'
   progress: '&aNivel {level}/100'
   free: '&aGRATUITO'
@@ -36,7 +36,7 @@ text:
   secret-probability: "&dProbabilidad de planta secreta: &f{chance}%"
   secret-box: "&dCaja secreta"
   box-use: '&aClic derecho para abrir'
-  xp-gain: '&aBloom Pass: +{xp} XP'
+  xp-gain: '&aBattle Park Pass: +{xp} XP'
 # Recompensas gratuitas: monedas salvo cada diez niveles.
 free:
   1: {coins: 22}

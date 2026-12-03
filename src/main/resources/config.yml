@@ -3,23 +3,51 @@ preparation-seconds: 20
 queue-seconds: 15
 full-queue-seconds: 5
 results-seconds: 15
-starting-money: 500
+starting-money: 600
 new-player-seed-coins: 300
 base-health: 100
 max-plants: 20
 placement-distance: 5
 sell-refund: 0.5
-money-per-damage: 1.0
+money-per-damage: 0.2
 kill-reward: 10
 spawn-interval-ticks: 20
 enemy-speed: 2.0
-scaling: [1.0, 1.5, 2.0, 2.5]
+scaling:
+- 1.0
+- 1.5
+- 2.0
+- 2.5
 multiplayer:
   enemy-count-per-extra-player: 0.35
 difficulties:
-  facil: {waves: 20, health-factor: 2.0, boss-extra-factor: 2.0, count-factor: 1.0, speed-factor: 1.0, base-damage-factor: 1.0, ability-interval-ticks: 20, seed-coins: 150}
-  normal: {waves: 25, health-factor: 3.0, boss-extra-factor: 2.0, count-factor: 1.5, speed-factor: 1.2, base-damage-factor: 1.5, ability-interval-ticks: 16, seed-coins: 250}
-  dificil: {waves: 30, health-factor: 5.0, boss-extra-factor: 2.0, count-factor: 2.0, speed-factor: 1.4, base-damage-factor: 2.0, ability-interval-ticks: 12, seed-coins: 500}
+  facil:
+    waves: 20
+    health-factor: 2.0
+    boss-extra-factor: 2.0
+    count-factor: 1.0
+    speed-factor: 1.0
+    base-damage-factor: 1.0
+    ability-interval-ticks: 20
+    seed-coins: 150
+  normal:
+    waves: 25
+    health-factor: 3.0
+    boss-extra-factor: 2.0
+    count-factor: 1.5
+    speed-factor: 1.2
+    base-damage-factor: 1.5
+    ability-interval-ticks: 16
+    seed-coins: 250
+  dificil:
+    waves: 30
+    health-factor: 5.0
+    boss-extra-factor: 2.0
+    count-factor: 2.0
+    speed-factor: 1.4
+    base-damage-factor: 2.0
+    ability-interval-ticks: 12
+    seed-coins: 500
 plants:
   ventas:
     name: El Ventas
@@ -32,14 +60,36 @@ plants:
     limit: 1
     max-level: 5
     upgrade-cost: 100
-    visual-scale: 0.20
+    visual-scale: 0.2
     min-route-distance: 3.0
-    delivery-seconds: [180, 165, 150, 135, 120]
-    delivery-money: [300, 400, 500, 650, 800]
+    delivery-seconds:
+    - 30
+    - 30
+    - 30
+    - 30
+    - 30
+    delivery-money:
+    - 300
+    - 350
+    - 400
+    - 450
+    - 500
     walk-speed: 2.0
     run-speed: 4.0
     sprint-speed: 7.0
-  flor_hielo: {name: Flor de hielo, material: BLUE_ORCHID, rarity: '&bRARA', cost: 450, damage: 25, range: 6.0, interval-ticks: 30, limit: 6, max-level: 5, upgrade-cost: 180, slow-ticks: 40, slow-factor: 0.65}
+  flor_hielo:
+    name: Flor de hielo
+    material: BLUE_ORCHID
+    rarity: '&bRARA'
+    cost: 450
+    damage: 25
+    range: 6.0
+    interval-ticks: 30
+    limit: 6
+    max-level: 5
+    upgrade-cost: 180
+    slow-ticks: 40
+    slow-factor: 0.65
   regador:
     fountain-enabled: true
     fountain-scale: 0.28
@@ -55,15 +105,55 @@ plants:
     limit: 1
     max-level: 5
     upgrade-cost: 200
-    visual-scale: 0.20
-    heal-seconds: [30, 25, 25, 20, 15]
-    heal-amount: [2, 3, 5, 7, 10]
-  cactus: {name: Cactus, material: CACTUS, cost: 200, damage: 35, range: 7.0, interval-ticks: 30, limit: 6, max-level: 5, upgrade-cost: 150}
-  cactus_evolucionado: {name: Cactus Evolucionado, material: CACTUS, rarity: "&aEVOLUCIONADO", cost: 300, damage: 55, range: 8.0, interval-ticks: 25, limit: 6, max-level: 5, upgrade-cost: 200}
-  hongo: {name: Hongo explosivo, material: RED_MUSHROOM, rarity: '&aPOCO COMÚN', cost: 350, damage: 20, range: 6.0, interval-ticks: 25, limit: 8, max-level: 5, upgrade-cost: 120}
+    visual-scale: 0.2
+    heal-seconds:
+    - 30
+    - 25
+    - 25
+    - 20
+    - 15
+    heal-amount:
+    - 2
+    - 3
+    - 5
+    - 7
+    - 10
+  cactus:
+    name: Cactus
+    material: CACTUS
+    cost: 200
+    damage: 35
+    range: 7.0
+    interval-ticks: 30
+    limit: 6
+    max-level: 5
+    upgrade-cost: 150
+  cactus_evolucionado:
+    name: Cactus Evolucionado
+    material: CACTUS
+    rarity: '&aEVOLUCIONADO'
+    cost: 300
+    damage: 55
+    range: 8.0
+    interval-ticks: 25
+    limit: 6
+    max-level: 5
+    upgrade-cost: 200
+  hongo:
+    name: Hongo explosivo
+    material: RED_MUSHROOM
+    rarity: '&aPOCO COMÚN'
+    cost: 350
+    damage: 20
+    range: 6.0
+    interval-ticks: 25
+    limit: 8
+    max-level: 5
+    upgrade-cost: 120
 messages:
-  prefix: '&#A9E665&lBLOOM DEFENSE &8» &r'
-  preparation: '&e✦ Preparación &8┃ &fTienes &a{seconds}s &fpara colocar tus unidades. &e/acceptar &7para iniciar antes.'
+  prefix: '&#A9E665&lBATTLE PARK &8» &r'
+  preparation: '&e✦ Preparación &8┃ &fTienes &a{seconds}s &fpara colocar tus unidades.
+    &e/acceptar &7para iniciar antes.'
   vote-preparation: '&e✦ Preparación'
   vote-skip: '&e✦ Siguiente oleada'
   vote-start-button: '&a&l[ ▶ INICIAR PARTIDA ]'
@@ -80,7 +170,8 @@ messages:
   skip: '&e/acceptar &7para adelantar la oleada.'
   money: '&6Dinero $: &f{money} &8| &aUnidades: {plants}'
   denied: '&cNo tienes permiso.'
-  locked: '&cEl jugador {player} no cumple con los requisitos para jugar en dificultad {difficulty}.'
+  locked: '&cEl jugador {player} no cumple con los requisitos para jugar en dificultad
+    {difficulty}.'
   full: '&cEsta partida está llena.'
   invalid: '&cNo puedes colocar una unidad aquí.'
   funds: '&cNo tienes suficiente dinero.'
@@ -93,16 +184,18 @@ messages:
 visuals:
   unit-view-range: 3.5
   ice-coating: true
-  enemy-scale: 0.30
+  enemy-scale: 0.3
   enemy-name: Zombie
   enemy-label-offset: 0.35
-  plant-damage-line: "&cDaño: &f{damage}"
+  plant-damage-line: '&cDaño: &f{damage}'
   plant-label-offset: 0.18
-  player-label-height: 2.40
+  player-label-height: 2.4
   growth-per-level: 0.08
   damage-label-ticks: 16
   max-damage-labels: 80
   enemy-tag-view-range: 1.0
+  scale-migrated-v04: true
+  fountain-size-migrated-v104: true
 
 player-tag:
   height: 2.15
@@ -112,7 +205,6 @@ player-tag:
     &#44DBB0Plantas: {plants}/7
     &#98ED85Dinero: $ &#70D65D{money}
     &7{player}
-
 test:
   ventas-delivery-seconds: 10
   regador-delivery-seconds: 10
@@ -127,18 +219,59 @@ lobby-void-y: -32
 enemies:
   log-base-damage: true
   failed-move-limit: 100
-  boss: {base-damage: 50}
-  ability-visual: {enabled: true, max-active: 32, flight-ticks: 8}
-  normal: {base-damage: 10, name: Zombie, from-wave: 1, weight: 35, health: 1.0, speed: 1.15}
-  runner: {base-damage: 10, name: Zombie rápido, from-wave: 3, weight: 30, health: 0.65, speed: 2.25}
-  saboteur: {base-damage: 10, name: Zombie saboteador, from-wave: 5, weight: 22, health: 0.9, speed: 0.92, radius: 3.0, seconds: 5, cooldown-seconds: 10}
-  jockey: {base-damage: 10, name: Chicken Jockey, from-wave: 10, weight: 22, health: 0.25, speed: 3.6}
-  mage: {base-damage: 10, name: Mago Sanador, from-wave: 15, weight: 15, health: 0.85, speed: 0.86, with-saboteur: true, radius: 2.0, heal-fraction: 0.05, cooldown-seconds: 5}
+  boss:
+    base-damage: 50
+  ability-visual:
+    enabled: true
+    max-active: 32
+    flight-ticks: 8
+  normal:
+    base-damage: 10
+    name: Zombie
+    from-wave: 1
+    weight: 35
+    health: 1.0
+    speed: 1.15
+  runner:
+    base-damage: 10
+    name: Zombie rápido
+    from-wave: 3
+    weight: 30
+    health: 0.65
+    speed: 2.25
+  saboteur:
+    base-damage: 10
+    name: Zombie saboteador
+    from-wave: 5
+    weight: 22
+    health: 0.9
+    speed: 0.92
+    radius: 3.0
+    seconds: 5
+    cooldown-seconds: 10
+  jockey:
+    base-damage: 10
+    name: Chicken Jockey
+    from-wave: 10
+    weight: 22
+    health: 0.25
+    speed: 3.6
+  mage:
+    base-damage: 10
+    name: Mago Sanador
+    from-wave: 15
+    weight: 15
+    health: 0.85
+    speed: 0.86
+    with-saboteur: true
+    radius: 2.0
+    heal-fraction: 0.05
+    cooldown-seconds: 5
 
 unit-menu:
-  initial-level: "&e✦ Nivel inicial: &f{value}"
-  placement-limit: "&b◆ Límite por partida: &f{value}"
-  place-hint: "&eClic derecho para colocar"
+  initial-level: '&e✦ Nivel inicial: &f{value}'
+  placement-limit: '&b◆ Límite por partida: &f{value}'
+  place-hint: '&eClic derecho para colocar'
   hotbar-name: '{color}{name} &8┃ &a${cost}'
   title: '&a{name} &8┃ &fNv. {level}/{max}'
   separator: '&8&m--------------------'
@@ -159,20 +292,72 @@ unit-menu:
 results-delay-seconds: 5
 vote-divider: '&8&m-------------------------------------'
 wave-scaling:
-  after-5: {health: 1.2, speed: 1.2}
-  after-10: {health: 1.5, speed: 1.5}
-  after-15: {health: 2.0, speed: 2.0}
+  after-5:
+    health: 1.2
+    speed: 1.2
+  after-10:
+    health: 1.5
+    speed: 1.5
+  after-15:
+    health: 2.0
+    speed: 2.0
 audio:
   ability-min-interval-ticks: 8
-  saboteur-ability: {enabled: true, sound: block.note_block.bass, volume: 0.13}
-  healer-ability: {enabled: true, sound: entity.experience_orb.pickup, volume: 0.13}
+  saboteur-ability:
+    enabled: true
+    sound: block.note_block.bass
+    volume: 0.13
+  healer-ability:
+    enabled: true
+    sound: entity.experience_orb.pickup
+    volume: 0.13
   attack-min-interval-ticks: 4
-  unit-attack: {enabled: true, sound: entity.arrow.shoot, volume: 0.12}
-  enemy-attack: {enabled: true, sound: entity.zombie.attack_wooden_door, volume: 0.14}
-  victory: {enabled: true, sound: entity.player.levelup, volume: 0.45}
-  defeat: {enabled: true, sound: entity.ender_dragon.growl, volume: 0.45}
-  pass-claim: {enabled: true, sound: entity.experience_orb.pickup, volume: 0.45}
-  pass-locked: {enabled: true, sound: block.note_block.bass, volume: 0.4}
-  pass-already: {enabled: true, sound: block.note_block.bass, volume: 0.35}
-  lobby-music: {enabled: true, sound: music.overworld.meadow, volume: 0.12, interval-seconds: 240}
-  game-music: {enabled: true, sound: music.game, volume: 0.12, interval-seconds: 240}
+  unit-attack:
+    enabled: true
+    sound: entity.arrow.shoot
+    volume: 0.12
+  enemy-attack:
+    enabled: true
+    sound: entity.zombie.attack_wooden_door
+    volume: 0.14
+  victory:
+    enabled: true
+    sound: entity.player.levelup
+    volume: 0.45
+  defeat:
+    enabled: true
+    sound: entity.ender_dragon.growl
+    volume: 0.45
+  pass-claim:
+    enabled: true
+    sound: entity.experience_orb.pickup
+    volume: 0.45
+  pass-locked:
+    enabled: true
+    sound: block.note_block.bass
+    volume: 0.4
+  pass-already:
+    enabled: true
+    sound: block.note_block.bass
+    volume: 0.35
+  lobby-music:
+    enabled: true
+    sound: music.overworld.meadow
+    volume: 0.12
+    interval-seconds: 240
+  game-music:
+    enabled: true
+    sound: music.game
+    volume: 0.12
+    interval-seconds: 240
+migration:
+  balance-v015: true
+  ui-v016: true
+  balance-v017: true
+  vote-v017: true
+  vote-v020: true
+units-v010-migrated: true
+
+new-player-units: [cactus, ventas, hongo]
+new-player-auto-equip: true
+migration-battle-park-v022: true
