@@ -379,8 +379,8 @@ visual-pack:
   reward-height: 1.1
   posed-npcs:
     enabled: true
-    mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.5}
-    witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.5}
+    mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.5, label-height: 2.25, yaw-offset: 180}
+    witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.5, label-height: 2.25, yaw-offset: 180}
   npc-props:
     enabled: true
     world: spawn
