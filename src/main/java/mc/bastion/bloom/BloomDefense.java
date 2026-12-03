@@ -428,7 +428,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
             for(int i=0;i<count;i++){double angle=tick*num(key+"speed",.045)+i*2*Math.PI/count;double x=Math.cos(angle),z=Math.sin(angle),m=Math.max(Math.abs(x),Math.abs(z));Location at=c.clone().add(rx*x/m,num(key+"height",.18)+.12*Math.sin(angle*3+tick*.1),rz*z/m);w.spawnParticle(Particle.DUST,at,1,0,0,0,0,new Particle.DustOptions(tint,size));}
         }
     }
-    private void step(){long start=System.nanoTime();tick++;if(tick%20==0)ambient();if(tick%20==0){restorePlatforms();ensurePlatforms();ensureCrates();ensureVisualProps();ensurePosedNpcs();}if(tick%4==0)updateLobbyTags();updatePets();if(tick%20==0)for(Player p:Bukkit.getOnlinePlayers())if(inLobby(p))giveHotbar(p);for(Queue q:queues)q.update();waitingParticles();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
+    private void step(){long start=System.nanoTime();tick++;if(tick%20==0)ambient();if(tick%20==0){restorePlatforms();ensurePlatforms();ensureCrates();ensureVisualProps();ensurePosedNpcs();}if(tick%4==0){updateLobbyTags();animatePosedNpcs();}updatePets();if(tick%20==0)for(Player p:Bukkit.getOnlinePlayers())if(inLobby(p))giveHotbar(p);for(Queue q:queues)q.update();waitingParticles();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
 
     private String mt(String key,String fallback){return mastery.getString(key,fallback);}
     private String masteryKey(UUID u,String unit){return u+".mastery."+unit;}
@@ -621,8 +621,43 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private final Map<String,ItemDisplay> visualProps=new HashMap<>();
     private final Map<String,List<Entity>> posedNpcs=new HashMap<>();
     private void clearVisualProps(){for(ItemDisplay d:visualProps.values())d.remove();visualProps.clear();for(List<Entity> list:posedNpcs.values())list.forEach(Entity::remove);posedNpcs.clear();}
-    private void ensureVisualProps(){if(!getConfig().getBoolean("visual-pack.enabled",true)||!getConfig().getBoolean("visual-pack.npc-props.enabled",true)){clearVisualProps();return;}World w=Bukkit.getWorld(getConfig().getString("visual-pack.npc-props.world","spawn"));if(w==null)return;for(String id:List.of("cauldron","roulette")){String k="visual-pack.npc-props."+id+".";Location at=new Location(w,num(k+"x",-24.45),num(k+"y",59.65),num(k+"z",id.equals("cauldron")?22.75:26.2),(float)num(k+"yaw",-90),0);if(!w.isChunkLoaded(at.getBlockX()>>4,at.getBlockZ()>>4))continue;ItemDisplay d=visualProps.get(id);if(d==null||!d.isValid()){d=crateItem(at,visualModel(new ItemStack(id.equals("cauldron")?Material.CAULDRON:Material.CLOCK),id),(float)num(k+"model-scale",1.65),null);d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);visualProps.put(id,d);}w.spawnParticle(Particle.DUST,at.clone().add(0,.6,0),5,.25,.2,.25,0,new Particle.DustOptions(Color.fromRGB(183,91,255),.8f));}}
-    private void ensurePosedNpcs(){if(!getConfig().getBoolean("visual-pack.enabled",true)||!getConfig().getBoolean("visual-pack.posed-npcs.enabled",false)){for(List<Entity> list:posedNpcs.values())list.forEach(Entity::remove);posedNpcs.clear();return;}World w=Bukkit.getWorld(getConfig().getString("visual-pack.npc-props.world","spawn"));if(w==null)return;for(String id:List.of("mage","witch")){String k="visual-pack.posed-npcs."+id+".";Location at=new Location(w,num(k+"x",-24.47),num(k+"y",59),num(k+"z",id.equals("mage")?21.52:27.47),(float)num(k+"yaw",-90),0);if(!w.isChunkLoaded(at.getBlockX()>>4,at.getBlockZ()>>4))continue;List<Entity> list=posedNpcs.get(id);if(list!=null&&list.stream().allMatch(Entity::isValid))continue;if(list!=null)list.forEach(Entity::remove);float scale=(float)num(k+"model-scale",1.25);Location modelAt=at.clone().add(0,.5*scale,0);modelAt.setYaw(at.getYaw()+(float)num(k+"model-yaw-offset",0));ItemDisplay body=crateItem(modelAt,visualModel(new ItemStack(Material.PAPER),"npc_"+id),scale,null);body.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);body.setBrightness(new Display.Brightness(15,15));Interaction hit=w.spawn(at,Interaction.class,e->{mark(e);e.setInteractionWidth(scale);e.setInteractionHeight(scale*2);});TextDisplay label=crateText(at.clone().add(0,num(k+"model-label-height",2.85),0),getConfig().getString(k+"label",id.equals("mage")?"&d&lMAESTRÍA\n&eClic para evolucionar":"&5&lSACRIFICIO\n&ePrueba tu suerte"),null);posedNpcs.put(id,List.of(body,hit,label));}}
+    private void ensureVisualProps(){if(!getConfig().getBoolean("visual-pack.enabled",true)||!getConfig().getBoolean("visual-pack.npc-props.enabled",true)){clearVisualProps();return;}World w=Bukkit.getWorld(getConfig().getString("visual-pack.npc-props.world","spawn"));if(w==null)return;for(String id:List.of("cauldron","roulette")){String k="visual-pack.npc-props."+id+".";Location at=new Location(w,num(k+"x",-24.45),num(k+"y",59.65),num(k+"z",id.equals("cauldron")?22.75:26.2),(float)num(k+"yaw",-90),0);if(!w.isChunkLoaded(at.getBlockX()>>4,at.getBlockZ()>>4))continue;ItemDisplay d=visualProps.get(id);if(d==null||!d.isValid()){d=crateItem(at,visualModel(new ItemStack(id.equals("cauldron")?Material.CAULDRON:Material.CLOCK),id.equals("roulette")?"roulette_stand":id),(float)num(k+"model-scale",1.65),null);d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);visualProps.put(id,d);}if(id.equals("roulette")){ItemDisplay disc=visualProps.get("roulette_disc");float sc=(float)num(k+"model-scale",1.65);if(disc==null||!disc.isValid()){disc=crateItem(at.clone().add(0,11*sc/16f,0),visualModel(new ItemStack(Material.CLOCK),"roulette_disc"),sc,null);disc.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);disc.setBillboard(Display.Billboard.FIXED);visualProps.put("roulette_disc",disc);}}w.spawnParticle(Particle.DUST,at.clone().add(0,.6,0),5,.25,.2,.25,0,new Particle.DustOptions(Color.fromRGB(183,91,255),.8f));}}
+    private static final String[] NPC_PARTS={"head","torso","right_arm","left_arm","right_leg","left_leg"};
+    private static final float[][] NPC_PIVOTS={{0,24,0},{0,24,0},{-6,24,0},{6,24,0},{-2,12,0},{2,12,0}};
+    private void ensurePosedNpcs(){
+        if(!getConfig().getBoolean("visual-pack.enabled",true)||!getConfig().getBoolean("visual-pack.posed-npcs.enabled",false)){for(List<Entity> list:posedNpcs.values())list.forEach(Entity::remove);posedNpcs.clear();return;}
+        World w=Bukkit.getWorld(getConfig().getString("visual-pack.npc-props.world","spawn"));if(w==null)return;
+        for(String id:List.of("mage","witch")){
+            String k="visual-pack.posed-npcs."+id+"."; Location at=new Location(w,num(k+"x",-24.47),num(k+"y",59),num(k+"z",id.equals("mage")?21.52:27.47),(float)num(k+"yaw",-90),0);
+            if(!w.isChunkLoaded(at.getBlockX()>>4,at.getBlockZ()>>4))continue;
+            List<Entity> list=posedNpcs.get(id);if(list!=null&&list.stream().allMatch(Entity::isValid))continue;if(list!=null)list.forEach(Entity::remove);
+            float scale=(float)num(k+"model-scale",1.25); Location modelAt=at.clone();modelAt.setYaw(at.getYaw()+(float)num(k+"model-yaw-offset",0));
+            list=new ArrayList<>();
+            for(String part:NPC_PARTS){ItemDisplay d=crateItem(modelAt,visualModel(new ItemStack(Material.PAPER),"npc_"+id+"_"+part),scale,null);d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);d.setBillboard(Display.Billboard.FIXED);d.setBrightness(new Display.Brightness(15,15));list.add(d);}
+            Interaction hit=w.spawn(at,Interaction.class,e->{mark(e);e.setInteractionWidth(scale*1.3f);e.setInteractionHeight(scale*2);});list.add(hit);
+            list.add(crateText(at.clone().add(0,num(k+"model-label-height",2.85),0),getConfig().getString(k+"label",id.equals("mage")?"&d&lMAESTRÍA\n&eClic para evolucionar":"&5&lSACRIFICIO\n&ePrueba tu suerte"),null));
+            posedNpcs.put(id,list);poseNpc(id,list,false);
+        }
+    }
+    private void poseNpc(String id,List<Entity> list,boolean interpolate){
+        if(list.size()!=8||list.stream().anyMatch(e->!e.isValid()))return;
+        String k="visual-pack.posed-npcs."+id+"."; float scale=(float)num(k+"model-scale",1.25);
+        boolean moving=getConfig().getBoolean("visual-pack.posed-npcs.animation.enabled",true);
+        double t=tick*.05*num("visual-pack.posed-npcs.animation.speed",1.0); float wave=moving?(float)Math.sin(t*1.6):0; float breath=moving?(float)Math.sin(t*1.1):0;
+        for(int i=0;i<NPC_PARTS.length;i++){
+            ItemDisplay d=(ItemDisplay)list.get(i);float[] pivot=NPC_PIVOTS[i];float x=-pivot[0]*scale/16f,y=pivot[1]*scale/16f,z=0;
+            float rx=0,ry=0,rz=0;
+            if(i==0){ry=(id.equals("mage")?-.12f:.12f)+wave*.12f;rx=breath*.04f;y+=breath*.008f;}
+            if(i==1){ry=breath*.025f;}
+            if(i==2){rx=id.equals("mage")?-.65f:-.23f;rz=-.48f+wave*.10f;}
+            if(i==3){rx=id.equals("witch")?-.85f:-.24f;rz=.72f+wave*.13f;}
+            if(i==4){rx=.09f;rz=-.06f;}
+            if(i==5){rx=-.09f;rz=.06f;}
+            var tr=d.getTransformation();tr.getTranslation().set(x,y,z);tr.getScale().set(scale,scale,scale);tr.getLeftRotation().identity().rotateXYZ(rx,ry,rz);tr.getRightRotation().identity();
+            d.setInterpolationDelay(0);d.setInterpolationDuration(interpolate?4:0);d.setTransformation(tr);
+        }
+    }
+    private void animatePosedNpcs(){for(var entry:posedNpcs.entrySet())poseNpc(entry.getKey(),entry.getValue(),true);ItemDisplay disc=visualProps.get("roulette_disc");if(disc!=null&&disc.isValid()){var tr=disc.getTransformation();float angle=getConfig().getBoolean("visual-pack.npc-props.roulette.spin-enabled",true)?(float)(tick*num("visual-pack.npc-props.roulette.spin-speed",.012)% (Math.PI*2)):0;tr.getLeftRotation().identity().rotateZ(angle);disc.setInterpolationDelay(0);disc.setInterpolationDuration(4);disc.setTransformation(tr);}}
     @EventHandler public void posedNpcInteract(PlayerInteractEntityEvent e){for(var entry:posedNpcs.entrySet()){if(!entry.getValue().contains(e.getRightClicked()))continue;e.setCancelled(true);if(e.getHand()!=EquipmentSlot.HAND)return;Player p=e.getPlayer();if(entry.getKey().equals("mage"))openMastery(p,0);else openSacrifice(p,new ProgressMenu("sacrifice",0));return;}}
     private void crateAura(String id,Location l){
         String hex=crates.getString("physical.aura.colors."+id,"E9C65B");
@@ -712,7 +747,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         case "perfil" -> {if(inLobby(p))openProfile(p);}
         case "cajas" -> {if(inLobby(p))openCrates(p);}
         case "rendimiento" -> {if(!p.isOp()){tell(p,"denied");return true;}p.sendMessage(color("&aPartidas: &f"+games.size()+" &7| &aArenas libres: &f"+arenas.stream().filter(x->!x.busy).count()+" &7| &aMotor ms/tick: &f"+String.format(Locale.ROOT,"%.3f",engineNanos/1e6)));p.sendMessage(color("&aUnidades: &f"+games.stream().mapToInt(x->x.towers.size()).sum()+" &7| &aEnemigos: &f"+games.stream().mapToInt(x->x.enemies.size()).sum()));}
-        case "reload" -> {if(!p.isOp()){tell(p,"denied");return true;}reloadConfig();mastery=loadExtra("mastery.yml");pass=loadExtra("battlepass.yml");ensureEvolutionUnit();loadCollectionConfig();clearCrateVisuals();loadCrateLocations();clearLobbyTags();loadTags();loadLobby();for(Game game:games){for(TextDisplay tag:game.playerTags.values())removeTag(tag);game.playerTags.clear();for(Enemy enemy:game.enemies){removeTag(enemy.tag);enemy.tag=null;enemy.ensureTag();}for(Tower tower:game.towers){tower.tag.setVisibleByDefault(tags.getBoolean("plant.enabled",true));tower.refresh();}game.looked.clear();}p.sendMessage(color("&aConfiguración y nametags recargados."));}
+        case "reload" -> {if(!p.isOp()){tell(p,"denied");return true;}reloadConfig();clearVisualProps();mastery=loadExtra("mastery.yml");pass=loadExtra("battlepass.yml");ensureEvolutionUnit();loadCollectionConfig();clearCrateVisuals();loadCrateLocations();clearLobbyTags();loadTags();loadLobby();for(Game game:games){for(TextDisplay tag:game.playerTags.values())removeTag(tag);game.playerTags.clear();for(Enemy enemy:game.enemies){removeTag(enemy.tag);enemy.tag=null;enemy.ensureTag();}for(Tower tower:game.towers){tower.tag.setVisibleByDefault(tags.getBoolean("plant.enabled",true));tower.refresh();}game.looked.clear();}p.sendMessage(color("&aConfiguración y nametags recargados."));}
         case "prueba" -> {if(!p.isOp()){tell(p,"denied");return true;}if(g==null&&!crateOpening.contains(u)){leaveQueue(u);start(List.of(p),a.length>1&&DIFF.contains(a[1])?a[1]:"facil",true);}}
         default -> p.sendMessage(color("&cSubcomando desconocido."));
     }return true;}

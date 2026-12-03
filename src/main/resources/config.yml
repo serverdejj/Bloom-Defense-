@@ -388,10 +388,11 @@ visual-pack:
     colors: {facil: "77FF44", normal: "FFAA22", dificil: "FF4444"}
   posed-npcs:
     enabled: true
+    animation: {enabled: true, speed: 1.0}
     mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.5, label-height: 2.25, yaw-offset: 180, model-yaw-offset: 0, model-scale: 1.25, model-label-height: 2.85}
     witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.5, label-height: 2.25, yaw-offset: 180, model-yaw-offset: 0, model-scale: 1.25, model-label-height: 2.85}
   npc-props:
     enabled: true
     world: spawn
     cauldron: {x: -24.45, y: 59.65, z: 22.75, yaw: -90, scale: 1.25, model-scale: 1.65}
-    roulette: {x: -24.45, y: 59.65, z: 26.2, yaw: -90, scale: 1.25, model-scale: 1.65}
+    roulette: {x: -24.45, y: 59.65, z: 26.2, yaw: -90, scale: 1.25, model-scale: 1.65, spin-enabled: true, spin-speed: 0.012}
