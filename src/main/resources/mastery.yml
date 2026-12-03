@@ -1,27 +1,67 @@
-# Battle Park: estadísticas nuevas, independientes de las estadísticas históricas.
 requirements:
-  comun: {kills: 25000, damage: 10000000, wins: 100}
-  poco_comun: {kills: 25000, damage: 10000000, wins: 100}
-  rara: {kills: 35000, damage: 20000000, wins: 150}
-  epica: {kills: 50000, damage: 35000000, wins: 200}
-  legendaria: {kills: 75000, damage: 50000000, wins: 250}
-  mitica: {kills: 100000, damage: 75000000, wins: 350}
-  secreta: {kills: 150000, damage: 100000000, wins: 500}
-  ventas: {generated: 10000000, deliveries: 25000, wins: 100}
-  regador: {healed: 100000, deliveries: 25000, wins: 200}
-# Añade destinos existentes en config.yml > plants. Los valores individuales
-# sustituyen los requisitos de la rareza; 0 desactiva ese requisito.
+  comun:
+    kills: 25000
+    damage: 10000000
+    wins: 100
+  poco_comun:
+    kills: 25000
+    damage: 10000000
+    wins: 100
+  rara:
+    kills: 35000
+    damage: 20000000
+    wins: 150
+  epica:
+    kills: 50000
+    damage: 35000000
+    wins: 200
+  legendaria:
+    kills: 75000
+    damage: 50000000
+    wins: 250
+  mitica:
+    kills: 100000
+    damage: 75000000
+    wins: 350
+  secreta:
+    kills: 150000
+    damage: 100000000
+    wins: 500
+  ventas:
+    generated: 10000000
+    deliveries: 25000
+    wins: 100
+  regador:
+    healed: 100000
+    deliveries: 25000
+    wins: 200
 evolutions:
   cactus:
-    cactus_evolucionado: {kills: 25000, damage: 10000000, wins: 100}
+    cactus_evolucionado:
+      kills: 25000
+      damage: 10000000
+      wins: 100
 sacrifice:
-  comun: {cost: 100, chance: 50, target: rara}
-  rara: {cost: 80, chance: 40, target: epica}
-  epica: {cost: 60, chance: 30, target: legendaria}
-  legendaria: {cost: 50, chance: 20, target: mitica}
-  mitica: {cost: 50, chance: 15, target: secreta}
-# Las recompensas se leen de crates.yml > pools (sin rotación de caja).
-# Si el destino no tiene unidades válidas, no se permite sacrificar.
+  comun:
+    cost: 100
+    chance: 50
+    target: rara
+  rara:
+    cost: 80
+    chance: 40
+    target: epica
+  epica:
+    cost: 60
+    chance: 30
+    target: legendaria
+  legendaria:
+    cost: 50
+    chance: 20
+    target: mitica
+  mitica:
+    cost: 50
+    chance: 15
+    target: secreta
 metrics:
   kills: '&c☠ Eliminaciones:'
   damage: '&6⚔ Daño:'
@@ -36,7 +76,35 @@ titles:
   animation: '&8Probando suerte...'
   confirm: '&8Confirmar sacrificio'
 slots:
-  units: [10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34,37,38,39,40,41,42,43]
+  units:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
   previous: 45
   next: 53
   back: 46
@@ -79,6 +147,17 @@ messages:
   claimed: '&aEvolución desbloqueada: {unit}'
   won: '&aHas obtenido {unit}'
   lost: '&cEl sacrificio ha fallado.'
+  result-win: '&a¡HAS GANADO!
+
+    &f{unit}
+
+    {rarity} &8┃ &e{chance}%'
+  result-loss: '&c¡NO HAS TENIDO SUERTE!
+
+    &7Probabilidad de éxito: &e{chance}%'
+  chat-win: '&d✦ SACRIFICIO &8» &a¡Ganaste! &f{unit} &8┃ {rarity} &8┃ &e{chance}%'
+  chat-loss: '&d✦ SACRIFICIO &8» &cNo tuviste suerte. &7Unidades consumidas. Éxito:
+    &e{chance}%'
 animation:
   wheel-ticks: 100
   max-distance: 12

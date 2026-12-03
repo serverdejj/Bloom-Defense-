@@ -1,9 +1,39 @@
 items:
-  plantas: {enabled: true, slot: 0, material: SUNFLOWER, name: '&aColección de Unidades', lore: ['&7Clic derecho para abrir']}
-  equipamiento: {enabled: true, slot: 1, material: BOOK, name: '&bEquipamiento', lore: ['&7Clic derecho para abrir']}
-  perfil: {enabled: true, slot: 6, material: CLOCK, name: '&eMi perfil', lore: ['&7Clic derecho para abrir']}
-  enciclopedia: {enabled: true, slot: 8, material: NETHER_STAR, name: '&dEnciclopedia', lore: ['&7Clic derecho para abrir']}
-  cajas: {enabled: false, slot: 4, material: CHEST, name: '&6Cajas de plantas', lore: ['&7Clic derecho para abrir']}
-
+  plantas:
+    enabled: true
+    slot: 0
+    material: SUNFLOWER
+    name: '&aColección de Unidades'
+    lore:
+    - '&7Clic derecho para abrir'
+  equipamiento:
+    enabled: true
+    slot: 1
+    material: BOOK
+    name: '&bEquipamiento'
+    lore:
+    - '&7Clic derecho para abrir'
+  perfil:
+    enabled: true
+    slot: 6
+    material: CLOCK
+    name: '&eMi perfil'
+    lore:
+    - '&7Clic derecho para abrir'
+  enciclopedia:
+    enabled: true
+    slot: 8
+    material: NETHER_STAR
+    name: '&dEnciclopedia'
+    lore:
+    - '&7Clic derecho para abrir'
+  cajas:
+    enabled: false
+    slot: 4
+    material: CHEST
+    name: '&6Cajas de plantas'
+    lore:
+    - '&7Clic derecho para abrir'
 effects:
-  enabled: true
+  enabled: false
+  hand-particles: false
