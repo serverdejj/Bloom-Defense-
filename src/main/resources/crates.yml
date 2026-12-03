@@ -148,6 +148,7 @@ physical:
       mistica: 45DCE8
       evento: FFA83D
   scale: 1.2
+  detail-scale: 1.25
   hologram-height: 1.7
   hologram-height-v2: 1.25
   view-range: 4
