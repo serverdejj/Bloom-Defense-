@@ -11,7 +11,7 @@ final class BloomPlaceholders extends PlaceholderExpansion {
     static void hook(BloomDefense plugin){
         BloomPlaceholders expansion=new BloomPlaceholders(plugin);
         expansion.refresh();
-        if(expansion.register()) Bukkit.getScheduler().runTaskTimer(plugin,expansion::refresh,1,20);
+        if(expansion.register()) Bukkit.getScheduler().runTaskTimer(plugin,expansion::refresh,1,10);
         else plugin.getLogger().warning("No se pudo registrar la expansion bloom.");
     }
     private void refresh(){Map<UUID,Map<String,String>> next=new HashMap<>(); for(Player p:Bukkit.getOnlinePlayers())next.put(p.getUniqueId(),plugin.tabValues(p)); snapshot=Map.copyOf(next);}
