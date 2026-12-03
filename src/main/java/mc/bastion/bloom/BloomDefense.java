@@ -81,8 +81,22 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         for(String c:List.of("bloom","acceptar","salir","spawn","lobby","plantas","equipamiento","perfil","enciclopedia","cajas","venta","evolucion","pase","bloompass")){Objects.requireNonNull(getCommand(c)).setExecutor(this);getCommand(c).setTabCompleter(this);}
         for(String d:DIFF)for(int n=1;n<=4;n++)queues.add(new Queue(n,d));
         Bukkit.getScheduler().runTaskTimer(this,this::step,1,1);
+        if(Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) BloomPlaceholders.hook(this);
     }
     @Override public void onDisable(){for(Game g:new ArrayList<>(games))g.close();for(TextDisplay t:platformTags.values())t.remove();clearLobbyTags();clearCrateVisuals();clearPets();saveData();}
+    Map<String,String> tabValues(Player p){
+        UUID u=p.getUniqueId(); Map<String,String> v=new HashMap<>();
+        v.put("level", ""+data.getInt(u+".level",1));
+        v.put("coins",compact(coins(u))); v.put("collection",collectionCount(u)+"/"+capacity(u));
+        v.put("wins",compact((long)data.getInt(u+".wins.facil")+data.getInt(u+".wins.normal")+data.getInt(u+".wins.dificil")));
+        v.put("kills",compact(data.getInt(u+".kills"))); v.put("pass_level",""+passLevel(u));
+        v.put("pass_type",color(data.getBoolean(pp(u)+".premium")?"&dPremium":"&aNormal"));
+        String title=data.getString(u+".pass-title","");
+        title=title.replaceAll("(?i)[&§]o","");
+        v.put("title",title.isBlank()?"":color(" &8┃ &r"+title+"&r"));
+        v.put("title_label",title.isBlank()?color("&7Sin título"):color(title));
+        return Map.copyOf(v);
+    }
     private World lobbyWorld(){Location l=lobbyData==null?null:readLobbyLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.getWorld();World w=Bukkit.getWorld(getConfig().getString("lobby-world","spawn"));return w!=null?w:Bukkit.getWorlds().stream().filter(x->x!=world).findFirst().orElse(null);}
     private Location lobbySpawn(Location fallback){Location l=lobbyData==null?null:readLobbyLocation("spawn");if(l!=null&&l.getWorld()!=null)return l.clone();World w=lobbyWorld();return w==null?fallback:w.getSpawnLocation();}
     private boolean lobbyMob(Entity e){return e.getWorld()==lobbyWorld()&&e instanceof Mob&&!e.getPersistentDataContainer().has(entityKey,PersistentDataType.BYTE)&&!e.hasMetadata("NPC");}
