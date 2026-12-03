@@ -367,17 +367,20 @@ visual-pack:
   enabled: true
   graphic-holograms: true
   portal-scale: 1.35
-  countdown-height: 1.25
+  countdown-height: 2.4
   countdown-scale: 2.0
   countdown-text: "&e&l{seconds}s &7({players}/{capacity})"
   countdown-subtitle: "&eIniciando en &f{seconds}s"
   crate-label-scale: 1.25
+  crate-label-offset: 0.45
+  pouch-scale: 0.45
+  reward-scale: 0.50
   reward-forward: 1.45
   reward-height: 1.1
   posed-npcs:
     enabled: true
-    mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.12}
-    witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.12}
+    mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.5}
+    witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.5}
   npc-props:
     enabled: true
     world: spawn
