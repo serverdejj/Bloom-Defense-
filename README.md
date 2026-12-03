@@ -123,3 +123,8 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Escala individual Ventas 0.36; contador gris de sabotaje para todas las unidades.
 - Enemigos no jefes: factores por oleada de origen 6–10 1.2, 11–15 1.5, 16+ 2.0 (no acumulativos).
 - Audio individual de habilidades exitosas, limitado por partida.
+
+## 0.20.0
+- Votaciones en varias líneas, confirmación individual y progreso para compañeros.
+- Dinero abreviado en actionbar y nametags de partida; Seed Coins abreviadas en nametag de lobby.
+- Escala de plantas 0.40; conserva ajustes personalizados diferentes.

@@ -37,7 +37,7 @@ plant:
     regador: 0.75
   unit-scales:
     ventas: 0.36
-  scale: 0.49
+  scale: 0.40
   view-range: 3.5
   shadow: true
   background: false
