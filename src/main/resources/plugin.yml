@@ -1,5 +1,5 @@
 name: BloomDefense
-version: 0.22.0
+version: 0.23.0
 main: mc.bastion.bloom.BloomDefense
 api-version: '1.21'
 author: BASTION MC
@@ -33,6 +33,10 @@ commands:
   evolucion:
     aliases: [evolucionar]
     description: Evolución de plantas
+  maestria:
+    description: Maestría de unidades
+  sacrificar:
+    description: Probar suerte
   pase:
     aliases: [battlepass]
     description: Battle Park Pass

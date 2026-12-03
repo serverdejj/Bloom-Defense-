@@ -128,3 +128,10 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - Votaciones en varias líneas, confirmación individual y progreso para compañeros.
 - Dinero abreviado en actionbar y nametags de partida; Seed Coins abreviadas en nametag de lobby.
 - Escala de plantas 0.40; conserva ajustes personalizados diferentes.
+
+## Battle Park 0.23.0 — Maestría y sacrificios
+
+- `/maestria` (también `/evolucion`): progreso persistente por unidad/variante, desde cero, sin importar estadísticas históricas. Se cuentan daño efectivo, bajas, entregas, dinero generado y HP aportados; una victoria por tipo colocado en una partida ganada. No se cuentan partidas de prueba. Las evoluciones se reclaman manualmente una sola vez por destino y conservan el original. Se requiere espacio en la colección.
+- `/sacrificar`: seleccionar rareza, combinar copias excedentes (izquierdo +1, derecho -1, shift ±10), confirmar y ver animación de 5 segundos por defecto. Una copia de cada variante queda protegida. El resultado y el consumo se guardan antes de la animación; cerrar la GUI no cancela la operación. El premio es aleatorio de la lista completa de la rareza destino en `crates.yml`, no de la rotación actual. Las opciones sin recompensas válidas se bloquean.
+- `mastery.yml` se crea automáticamente; incluye requisitos, costes, probabilidades, destinos, elementos GUI y sonidos. Actualmente solo Cactus tiene evolución configurada; se pueden añadir otras cuando existan en `config.yml`. No borrar `players.yml` ni la carpeta del plugin. Los requisitos de Poco común utilizan el mismo valor que Común por defecto.
+- Compilar mediante el workflow existente de GitHub Actions (Java 21). Probar ambos menús, reclamación, reinicio, partidas normales y de prueba, y sacrificios antes de producción.
