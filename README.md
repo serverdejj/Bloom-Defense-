@@ -135,3 +135,10 @@ Nametags visibles, escala .65 y rango 3.5; entrega de prueba cada 10s tras volve
 - `/sacrificar`: seleccionar rareza, combinar copias excedentes (izquierdo +1, derecho -1, shift ±10), confirmar y ver animación de 5 segundos por defecto. Una copia de cada variante queda protegida. El resultado y el consumo se guardan antes de la animación; cerrar la GUI no cancela la operación. El premio es aleatorio de la lista completa de la rareza destino en `crates.yml`, no de la rotación actual. Las opciones sin recompensas válidas se bloquean.
 - `mastery.yml` se crea automáticamente; incluye requisitos, costes, probabilidades, destinos, elementos GUI y sonidos. Actualmente solo Cactus tiene evolución configurada; se pueden añadir otras cuando existan en `config.yml`. No borrar `players.yml` ni la carpeta del plugin. Los requisitos de Poco común utilizan el mismo valor que Común por defecto.
 - Compilar mediante el workflow existente de GitHub Actions (Java 21). Probar ambos menús, reclamación, reinicio, partidas normales y de prueba, y sacrificios antes de producción.
+
+### 0.23.7
+- Nuevos modelos NPC externos: aplicar el parche de recursos Java sobre el paquete existente. Los IDs internos mage (Maestría) y witch (Sacrificio) se conservan.
+- Orientación, escala y altura de hologramas configurables con las nuevas claves model-*; se mantienen coordenadas y datos anteriores.
+- Caja del pase: orientación horizontal hacia el jugador con compensación configurable.
+- Partículas de cola por dificultad, configurables y sin entidades persistentes.
+- Requiere compilar con Maven/Java 21 y probar en Purpur. No borrar configuraciones existentes.
