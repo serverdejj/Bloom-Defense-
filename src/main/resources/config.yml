@@ -361,3 +361,7 @@ units-v010-migrated: true
 new-player-units: [cactus, ventas, hongo]
 new-player-auto-equip: true
 migration-battle-park-v022: true
+
+# Activar solo cuando los jugadores tengan el resource pack Java.
+visual-pack:
+  enabled: false
