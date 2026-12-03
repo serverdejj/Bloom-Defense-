@@ -364,4 +364,9 @@ migration-battle-park-v022: true
 
 # Activar solo cuando los jugadores tengan el resource pack Java.
 visual-pack:
-  enabled: false
+  enabled: true
+  npc-props:
+    enabled: true
+    world: spawn
+    cauldron: {x: -24.45, y: 59.65, z: 22.75, yaw: -90, scale: 1.25}
+    roulette: {x: -24.45, y: 59.65, z: 26.2, yaw: -90, scale: 1.25}

@@ -4,27 +4,30 @@ facil:
   scale: 1.0
   view-range: 3.5
   format: |-
-    &a&lFÁCIL
-    &f{waves} oleadas
-    &e{reward} Seed Coins
-    &7Entra para jugar
+    &#67E68C&l✦ FÁCIL ✦
+    &7────────────
+    &f⚔ {waves} oleadas
+    &#FFD95A✦ {reward} Seed Coins
+    &aEntra para jugar
 normal:
   enabled: true
   height: 2.0
   scale: 1.0
   view-range: 3.5
   format: |-
-    &6&lNORMAL
-    &f{waves} oleadas
-    &e{reward} Seed Coins
-    &7Entra para jugar
+    &#FFC267&l✦ NORMAL ✦
+    &7────────────
+    &f⚔ {waves} oleadas
+    &#FFD95A✦ {reward} Seed Coins
+    &aEntra para jugar
 dificil:
   enabled: true
   height: 2.0
   scale: 1.0
   view-range: 3.5
   format: |-
-    &c&lDIFÍCIL
-    &f{waves} oleadas
-    &e{reward} Seed Coins
-    &7Entra para jugar
+    &#FF666D&l✦ DIFÍCIL ✦
+    &7────────────
+    &f⚔ {waves} oleadas
+    &#FFD95A✦ {reward} Seed Coins
+    &aEntra para jugar
