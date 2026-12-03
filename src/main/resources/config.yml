@@ -366,8 +366,16 @@ migration-battle-park-v022: true
 visual-pack:
   enabled: true
   graphic-holograms: true
+  portal-scale: 1.35
+  countdown-height: 1.25
+  countdown-scale: 2.0
+  countdown-text: "&e&l{seconds}s &7({players}/{capacity})"
+  countdown-subtitle: "&eIniciando en &f{seconds}s"
+  crate-label-scale: 1.25
+  reward-forward: 1.45
+  reward-height: 1.1
   posed-npcs:
-    enabled: false
+    enabled: true
     mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.12}
     witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.12}
   npc-props:
