@@ -747,7 +747,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
         UUID u=p.getUniqueId();crateOpening.add(u);
         Vector forward=p.getLocation().getDirection().setY(0);if(forward.lengthSquared()<.01)forward=new Vector(0,0,1);forward.normalize();
         Location at=p.getLocation().add(forward.clone().multiply(2.5)).add(0,.6,0);
-        at.setDirection(forward.clone().multiply(-1));at.setPitch(0);at.setYaw(at.getYaw()+(float)num("visual-pack.pass-box-yaw-offset",180));
+        at.setDirection(forward.clone().multiply(-1));at.setPitch(0);at.setYaw(at.getYaw()+(float)num("visual-pack.pass-box-facing-offset",0));
         Location front=at.clone().subtract(forward.clone().multiply(.65)).add(0,.6,0);
         List<Entity> es=new ArrayList<>();openingVisuals.put(u,es);
         ItemDisplay crate=crateItem(at,visualModel(new ItemStack(Material.CHEST),crateModel(box)+"_closed"),1,p);es.add(crate);

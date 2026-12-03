@@ -377,7 +377,7 @@ visual-pack:
   reward-scale: 0.50
   reward-forward: 1.45
   reward-height: 1.1
-  pass-box-yaw-offset: 180
+  pass-box-facing-offset: 0
   waiting-particles:
     enabled: true
     interval-ticks: 4
