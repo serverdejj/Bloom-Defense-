@@ -365,6 +365,11 @@ migration-battle-park-v022: true
 # Activar solo cuando los jugadores tengan el resource pack Java.
 visual-pack:
   enabled: true
+  graphic-holograms: true
+  posed-npcs:
+    enabled: false
+    mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.12}
+    witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.12}
   npc-props:
     enabled: true
     world: spawn
