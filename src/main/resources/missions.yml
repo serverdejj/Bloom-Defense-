@@ -68,3 +68,7 @@ objectives:
     weekly-target: 10
     daily-reward: 60
     weekly-reward: 400
+
+board-top: 2.7
+board-line-spacing: 0.19
+board-text-scale: 0.65
