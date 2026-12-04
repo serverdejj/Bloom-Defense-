@@ -396,3 +396,25 @@ visual-pack:
     world: spawn
     cauldron: {x: -24.45, y: 59.65, z: 22.75, yaw: -90, scale: 1.25, model-scale: 1.65}
     roulette: {x: -24.45, y: 59.65, z: 26.2, yaw: -90, scale: 1.25, model-scale: 1.65, spin-enabled: true, spin-speed: 0.012}
+
+# Unidades 3D - Battle Park 0.25.0
+units-3d:
+  enabled: true
+  initial-height: 0.60
+  max-height: 1.0
+  attack-animation-ticks: 8
+  preview:
+    enabled: true
+    distance: 6
+  cactus:
+    range: 2.0
+    range-per-level: 1.0
+  cactus_evolucionado:
+    range: 2.0
+    range-per-level: 1.0
+  flor_hielo:
+    range: 2.0
+    range-per-level: 1.0
+  hongo:
+    range: 2.0
+    range-per-level: 1.0
