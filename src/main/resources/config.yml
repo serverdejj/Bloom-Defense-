@@ -434,3 +434,9 @@ base-skins:
     tierra: {name: '&7Mini casa de tierra', rarity: '&7COMÚN', weight: 65}
     jardin: {name: '&bMini jardín', rarity: '&bRARA', weight: 30}
     castillo: {name: '&5Mini castillo', rarity: '&5ÉPICA', weight: 5}
+
+results-menu:
+  victory: "&a✦ ¡VICTORIA!"
+  defeat: "&c✦ DERROTA"
+  replay: "&a▶ Jugar de nuevo"
+  lobby: "&cVolver al lobby"
