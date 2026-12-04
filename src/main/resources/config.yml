@@ -418,3 +418,15 @@ units-3d:
   hongo:
     range: 3.0
     range-per-level: 1.0
+
+# Skins cosméticas: no alteran la vida ni las estadísticas de la base.
+base-skins:
+  enabled: true
+  price: 1000
+  scale: 1.2
+  title-crate: '&6Caja de skins de base'
+  title-select: '&aSkins de base'
+  skins:
+    tierra: {name: '&7Mini casa de tierra', rarity: '&7COMÚN', weight: 65}
+    jardin: {name: '&bMini jardín', rarity: '&bRARA', weight: 30}
+    castillo: {name: '&5Mini castillo', rarity: '&5ÉPICA', weight: 5}

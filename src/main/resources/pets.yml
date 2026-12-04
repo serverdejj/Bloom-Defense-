@@ -11,10 +11,10 @@ defaults:
 units:
   ventas: {movement: WALKING, speed: 0.24, scale: 0.40, tag-height: 0.95}
   regador: {movement: WALKING, speed: 0.24, scale: 0.40, tag-height: 0.95}
-  cactus: {movement: FLYING}
-  cactus_evolucionado: {movement: FLYING}
-  hongo: {movement: FLYING}
-  flor_hielo: {movement: FLYING}
+  cactus: {movement: WALKING}
+  cactus_evolucionado: {movement: WALKING}
+  hongo: {movement: WALKING}
+  flor_hielo: {movement: WALKING}
 text:
   select: '&eClic derecho: usar como mascota'
   active: '&aClic derecho: retirar mascota'
