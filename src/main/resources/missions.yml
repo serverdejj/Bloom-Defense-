@@ -1,0 +1,70 @@
+enabled: true
+daily-count: 5
+weekly-count: 5
+daily-hours: 24
+weekly-hours: 168
+board-height: 1.5
+title: '&6Misiones'
+daily-title: '&eMisiones diarias'
+weekly-title: '&dMisiones semanales'
+claim: '&aClic para reclamar'
+claimed: '&7Reclamada'
+incomplete: '&cEn progreso'
+reward-message: '&6✦ &aMisión reclamada: &e+{reward} Seed Coins'
+objectives:
+  wins:
+    name: Gana partidas
+    material: GOLD_INGOT
+    daily-target: 1
+    weekly-target: 10
+    daily-reward: 100
+    weekly-reward: 700
+  kills:
+    name: Elimina enemigos
+    material: IRON_SWORD
+    daily-target: 25
+    weekly-target: 500
+    daily-reward: 60
+    weekly-reward: 500
+  placed:
+    name: Coloca unidades
+    material: CACTUS
+    daily-target: 5
+    weekly-target: 50
+    daily-reward: 50
+    weekly-reward: 350
+  boxes:
+    name: Abre cajas de unidades
+    material: CHEST
+    daily-target: 1
+    weekly-target: 15
+    daily-reward: 30
+    weekly-reward: 300
+  waves:
+    name: Completa oleadas
+    material: CLOCK
+    daily-target: 5
+    weekly-target: 25
+    daily-reward: 70
+    weekly-reward: 450
+  damage:
+    name: Inflige daño
+    material: BLAZE_ROD
+    daily-target: 1000
+    weekly-target: 20000
+    daily-reward: 60
+    weekly-reward: 500
+  sacrifice:
+    name: Realiza sacrificios
+    material: AMETHYST_SHARD
+    daily-target: 1
+    weekly-target: 3
+    daily-reward: 40
+    weekly-reward: 180
+  matches:
+    name: Termina partidas
+    material: PAPER
+    daily-target: 2
+    weekly-target: 10
+    daily-reward: 60
+    weekly-reward: 400
