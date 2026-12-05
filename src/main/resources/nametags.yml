@@ -65,6 +65,7 @@ lobby:
     scale: 0.30
     spacing: 0.38
     height-offset: 1.25
+    aligned-height-v28: 1.45
   format: |-
     &#44DBB0Plantas: {plants}/{capacity}
     &eSeed Coins: &6{coins}

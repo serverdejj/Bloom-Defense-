@@ -1,5 +1,6 @@
 enabled: true
 defaults:
+  model-scale-v28: 0.65
   movement: FLYING
   speed: 0.25
   height: 0.7

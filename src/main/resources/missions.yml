@@ -90,3 +90,6 @@ board-row-spacing-v27: 0.62
 board-column-offset-v27: 1.05
 board-click-width-v27: 1.43
 board-title-scale-v27: 1.48
+
+# Distancia máxima de creación de tablones individuales.
+board-view-distance-v28: 200
