@@ -83,3 +83,10 @@ board-text-scale-v26: 1.0
 board-row-spacing-v26: 0.52
 board-column-offset-v26: 0.85
 board-click-width-v26: 1.15
+
+board-top-v27: 3.80
+board-width-factor-v27: 1.24
+board-row-spacing-v27: 0.62
+board-column-offset-v27: 1.05
+board-click-width-v27: 1.43
+board-title-scale-v27: 1.48

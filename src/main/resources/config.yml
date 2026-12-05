@@ -425,8 +425,8 @@ base-skins:
   price: 1000
   scale: 1.2
   label:
-    scale: 0.6
-    height-offset: 0.35
+    scale: 0.52
+    height-offset: 0.12
     format: "&a♥ {hp}/{max} HP\n&7Skin: &f{skin}\n&7Dueño: &f{owner}\n&eClic derecho para cambiar skin"
   title-crate: '&6Caja de skins de base'
   title-select: '&aSkins de base'

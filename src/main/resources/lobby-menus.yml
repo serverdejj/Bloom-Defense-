@@ -4,7 +4,7 @@ difficulty-names:
   normal: '&6NORMAL'
   dificil: '&cDIFÍCIL'
 messages:
-  save-error: "&cNo se pudo guardar el lobby. Revisa la consola."
+  save-error: '&cNo se pudo guardar el lobby. Revisa la consola.'
   spawn-saved: '&aSpawn guardado.'
   wand-name: '&6Selector de plataformas'
   select-first: '&cSelecciona dos esquinas en el lobby.'
@@ -23,7 +23,17 @@ modes:
     - ''
     - '&aClic para jugar'
     amount: 1
-    texture-url: 'https://textures.minecraft.net/texture/7e69b5cfebe05dd43050277e5be83c807b45ade30e08291f6867c723e854b482'
+    texture-url: https://textures.minecraft.net/texture/7e69b5cfebe05dd43050277e5be83c807b45ade30e08291f6867c723e854b482
+    model-v27: queue_mode_1
+    lore-v27:
+    - '&8✦ Modalidad de partida'
+    - '&8────────────────'
+    - ''
+    - '&aDefiende la base por tu cuenta.'
+    - ''
+    - '&7Jugadores: &a{players}&7/&f{capacity}'
+    - '&8────────────────'
+    - '&e▶ Clic para jugar'
   '2':
     slot: 21
     material: PLAYER_HEAD
@@ -35,7 +45,17 @@ modes:
     - ''
     - '&aClic para jugar'
     amount: 1
-    texture-url: 'https://textures.minecraft.net/texture/43dbcd32b55e8bbc363a7497f0757638a7bb078be07f362d11128cf4288a6bcc'
+    texture-url: https://textures.minecraft.net/texture/43dbcd32b55e8bbc363a7497f0757638a7bb078be07f362d11128cf4288a6bcc
+    model-v27: queue_mode_2
+    lore-v27:
+    - '&8✦ Modalidad de partida'
+    - '&8────────────────'
+    - ''
+    - '&bDefiende junto a un compañero.'
+    - ''
+    - '&7Jugadores: &b{players}&7/&f{capacity}'
+    - '&8────────────────'
+    - '&e▶ Clic para jugar'
   '3':
     slot: 23
     material: PLAYER_HEAD
@@ -47,7 +67,17 @@ modes:
     - ''
     - '&aClic para jugar'
     amount: 1
-    texture-url: 'https://textures.minecraft.net/texture/3c29e477401889c9e263cd49ec4c98805401499b27c954614201018b9170076d'
+    texture-url: https://textures.minecraft.net/texture/3c29e477401889c9e263cd49ec4c98805401499b27c954614201018b9170076d
+    model-v27: queue_mode_3
+    lore-v27:
+    - '&8✦ Modalidad de partida'
+    - '&8────────────────'
+    - ''
+    - '&6Forma un equipo de tres.'
+    - ''
+    - '&7Jugadores: &6{players}&7/&f{capacity}'
+    - '&8────────────────'
+    - '&e▶ Clic para jugar'
   '4':
     slot: 25
     material: PLAYER_HEAD
@@ -59,7 +89,17 @@ modes:
     - ''
     - '&aClic para jugar'
     amount: 1
-    texture-url: 'https://textures.minecraft.net/texture/4d86f0a05dc6fa76bc46c4e3c121b4e0b95178228084747cad67e51d9c5e6bab'
+    texture-url: https://textures.minecraft.net/texture/4d86f0a05dc6fa76bc46c4e3c121b4e0b95178228084747cad67e51d9c5e6bab
+    model-v27: queue_mode_4
+    lore-v27:
+    - '&8✦ Modalidad de partida'
+    - '&8────────────────'
+    - ''
+    - '&dForma un equipo de cuatro.'
+    - ''
+    - '&7Jugadores: &d{players}&7/&f{capacity}'
+    - '&8────────────────'
+    - '&e▶ Clic para jugar'
 size: 45
 decoration:
   enabled: true
@@ -69,9 +109,13 @@ decoration:
     facil: LIME_STAINED_GLASS_PANE
     normal: ORANGE_STAINED_GLASS_PANE
     dificil: RED_STAINED_GLASS_PANE
+  enabled-v27: false
 close:
   slot: 40
   material: BARRIER
   name: '&cCerrar'
   lore: []
+  lore-v27:
+  - '&7Regresa al lobby.'
+  - '&c✦ Clic para cerrar'
 select-sound: minecraft:ui.button.click
