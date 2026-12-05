@@ -77,3 +77,9 @@ board-top-v25: 3.15
 board-line-spacing-v25: 0.23
 board-text-scale-v25: 0.88
 board-click-width: 1.45
+
+board-top-v26: 3.55
+board-text-scale-v26: 1.0
+board-row-spacing-v26: 0.52
+board-column-offset-v26: 0.85
+board-click-width-v26: 1.15
