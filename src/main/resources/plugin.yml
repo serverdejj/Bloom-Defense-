@@ -1,5 +1,5 @@
 name: BloomDefense
-version: 0.26.8
+version: 0.28.0
 main: mc.bastion.bloom.BloomDefense
 api-version: '1.21'
 author: BASTION MC
@@ -43,6 +43,10 @@ commands:
   bloompass:
     description: Administración de Battle Park Pass
     permission: bloom.admin
+  party:
+    description: Grupo de jugadores
+  partidas:
+    description: Menú de partidas
 permissions:
   bloom.admin:
     default: op

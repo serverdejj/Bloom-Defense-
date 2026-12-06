@@ -1,3 +1,133 @@
+results-menu:
+  victory: '&a✦ ¡VICTORIA!'
+  defeat: '&c✦ DERROTA'
+  replay: '&a▶ Jugar de nuevo'
+  lobby: '&cVolver al lobby'
+base-skins:
+  label:
+    scale: 0.52
+    height-offset: 0.12
+    format: |-
+      &a♥ {hp}/{max} HP
+      &7Skin: &f{skin}
+      &7Dueño: &f{owner}
+      &eClic derecho para cambiar skin
+  enabled: true
+  price: 1000
+  scale: 1.2
+  title-crate: '&6Caja de skins de base'
+  title-select: '&aSkins de base'
+  skins:
+    tierra:
+      name: '&7Mini casa de tierra'
+      rarity: '&7COMÚN'
+      weight: 65
+    jardin:
+      name: '&bMini jardín'
+      rarity: '&bRARA'
+      weight: 30
+    castillo:
+      name: '&5Mini castillo'
+      rarity: '&5ÉPICA'
+      weight: 5
+units-3d:
+  enabled: true
+  initial-height: 0.6
+  max-height: 1.0
+  attack-animation-ticks: 12
+  preview:
+    enabled: true
+    distance: 6
+  cactus:
+    range: 3.0
+    range-per-level: 1.0
+  cactus_evolucionado:
+    range: 3.0
+    range-per-level: 1.0
+  flor_hielo:
+    range: 3.0
+    range-per-level: 1.0
+  hongo:
+    range: 3.0
+    range-per-level: 1.0
+visual-pack:
+  pass-box-facing-offset: 0
+  pass-box-yaw-offset: 180
+  waiting-particles:
+    enabled: true
+    interval-ticks: 4
+    points: 24
+    size: 1.1
+    speed: 0.045
+    height: 0.18
+    colors:
+      facil: 77FF44
+      normal: FFAA22
+      dificil: FF4444
+  crate-label-offset: 0.45
+  pouch-scale: 0.45
+  reward-scale: 0.5
+  portal-scale: 1.35
+  countdown-height: 2.4
+  countdown-scale: 2.0
+  countdown-text: '&e&l{seconds}s &7({players}/{capacity})'
+  countdown-subtitle: '&eIniciando en &f{seconds}s'
+  crate-label-scale: 1.25
+  reward-forward: 1.45
+  reward-height: 1.1
+  graphic-holograms: true
+  posed-npcs:
+    animation:
+      enabled: true
+      speed: 1.0
+    enabled: true
+    mage:
+      model-yaw-offset: 0
+      model-scale: 1.25
+      model-label-height: 2.85
+      label-height: 2.25
+      yaw-offset: 180
+      x: -24.477
+      y: 59.0
+      z: 21.518
+      yaw: -92.54
+      scale: 1.5
+    witch:
+      model-yaw-offset: 0
+      model-scale: 1.25
+      model-label-height: 2.85
+      label-height: 2.25
+      yaw-offset: 180
+      x: -24.459
+      y: 59.0
+      z: 27.471
+      yaw: -89.09
+      scale: 1.5
+  npc-props:
+    enabled: true
+    world: spawn
+    cauldron:
+      model-scale: 1.65
+      x: -24.45
+      y: 59.65
+      z: 22.75
+      yaw: -90
+      scale: 1.25
+    roulette:
+      spin-enabled: true
+      spin-speed: 0.012
+      model-scale: 1.65
+      x: -24.45
+      y: 59.65
+      z: 26.2
+      yaw: -90
+      scale: 1.25
+  enabled: true
+new-player-units:
+- cactus
+- ventas
+- hongo
+new-player-auto-equip: true
 world: bloom_prototype
 preparation-seconds: 20
 queue-seconds: 15
@@ -119,7 +249,7 @@ plants:
     - 7
     - 10
   cactus:
-    name: Cactus
+    name: "Cactus &#CC5555Boxeador"
     material: CACTUS
     cost: 200
     damage: 35
@@ -129,7 +259,7 @@ plants:
     max-level: 5
     upgrade-cost: 150
   cactus_evolucionado:
-    name: Cactus Evolucionado
+    name: "Cactus &#FFF2BBKarateca"
     material: CACTUS
     rarity: '&aEVOLUCIONADO'
     cost: 300
@@ -356,87 +486,32 @@ migration:
   balance-v017: true
   vote-v017: true
   vote-v020: true
+  visual-v024: true
+  visual-v025: true
+  units-v0251: true
+  base-label-v027: true
 units-v010-migrated: true
-
-new-player-units: [cactus, ventas, hongo]
-new-player-auto-equip: true
 migration-battle-park-v022: true
 
-# Activar solo cuando los jugadores tengan el resource pack Java.
-visual-pack:
+welcome:
   enabled: true
-  graphic-holograms: true
-  portal-scale: 1.35
-  countdown-height: 2.4
-  countdown-scale: 2.0
-  countdown-text: "&e&l{seconds}s &7({players}/{capacity})"
-  countdown-subtitle: "&eIniciando en &f{seconds}s"
-  crate-label-scale: 1.25
-  crate-label-offset: 0.45
-  pouch-scale: 0.45
-  reward-scale: 0.50
-  reward-forward: 1.45
-  reward-height: 1.1
-  pass-box-facing-offset: 0
-  waiting-particles:
-    enabled: true
-    interval-ticks: 4
-    points: 24
-    size: 1.1
-    speed: 0.045
-    height: 0.18
-    colors: {facil: "77FF44", normal: "FFAA22", dificil: "FF4444"}
-  posed-npcs:
-    enabled: true
-    animation: {enabled: true, speed: 1.0}
-    mage: {x: -24.477, y: 59.0, z: 21.518, yaw: -92.54, scale: 1.5, label-height: 2.25, yaw-offset: 180, model-yaw-offset: 0, model-scale: 1.25, model-label-height: 2.85}
-    witch: {x: -24.459, y: 59.0, z: 27.471, yaw: -89.09, scale: 1.5, label-height: 2.25, yaw-offset: 180, model-yaw-offset: 0, model-scale: 1.25, model-label-height: 2.85}
-  npc-props:
-    enabled: true
-    world: spawn
-    cauldron: {x: -24.45, y: 59.65, z: 22.75, yaw: -90, scale: 1.25, model-scale: 1.65}
-    roulette: {x: -24.45, y: 59.65, z: 26.2, yaw: -90, scale: 1.25, model-scale: 1.65, spin-enabled: true, spin-speed: 0.012}
-
-# Unidades 3D - Battle Park 0.25.0
-units-3d:
-  enabled: true
-  initial-height: 0.60
-  max-height: 1.0
-  attack-animation-ticks: 12
-  preview:
-    enabled: true
-    distance: 6
-  cactus:
-    range: 3.0
-    range-per-level: 1.0
-  cactus_evolucionado:
-    range: 3.0
-    range-per-level: 1.0
-  flor_hielo:
-    range: 3.0
-    range-per-level: 1.0
-  hongo:
-    range: 3.0
-    range-per-level: 1.0
-
-# Skins cosméticas: no alteran la vida ni las estadísticas de la base.
-base-skins:
-  enabled: true
-  price: 1000
-  scale: 1.2
-  label:
-    scale: 0.52
-    height-offset: 0.12
-    format: "&a♥ {hp}/{max} HP\n&7Skin: &f{skin}\n&7Dueño: &f{owner}\n&eClic derecho para cambiar skin"
-  title-crate: '&6Caja de skins de base'
-  title-select: '&aSkins de base'
-  skins:
-    tierra: {name: '&7Mini casa de tierra', rarity: '&7COMÚN', weight: 65}
-    jardin: {name: '&bMini jardín', rarity: '&bRARA', weight: 30}
-    castillo: {name: '&5Mini castillo', rarity: '&5ÉPICA', weight: 5}
-
-results-menu:
-  victory: "&a✦ ¡VICTORIA!"
-  defeat: "&c✦ DERROTA"
-  replay: "&a▶ Jugar de nuevo"
-  lobby: "&cVolver al lobby"
+  title: "&#A9E665Battle Park Defense"
+  subtitle: "&f¡Bienvenido, {player}!"
+  fade-in: 10
+  stay: 60
+  fade-out: 15
+party:
+  invite-seconds: 30
+  countdown-seconds: 5
+  title: "&8Partidas | Jugadores"
+visual-gardener:
+  enabled: false
+  world: spawn
+  x: 0
+  y: 0
+  z: 0
+  yaw: 0
+  scale: 1.25
+  label-height: 2.6
+  label: "&aJardinero\n&eVender"
+  props: true

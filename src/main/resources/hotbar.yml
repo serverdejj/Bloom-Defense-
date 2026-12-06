@@ -34,6 +34,13 @@ items:
     name: '&6Cajas de plantas'
     lore:
     - '&7Clic derecho para abrir'
+  partidas:
+    enabled: true
+    slot: 7
+    material: COMPASS
+    name: '&bPartidas'
+    lore:
+    - '&7Clic derecho para abrir'
 effects:
   enabled: false
   hand-particles: false

@@ -1,46 +1,36 @@
 requirements:
   comun:
-    kills: 25000
-    damage: 10000000
-    wins: 100
+    kills: 1250
+    damage: 250000
   poco_comun:
-    kills: 25000
-    damage: 10000000
-    wins: 100
+    kills: 1250
+    damage: 250000
   rara:
-    kills: 35000
-    damage: 20000000
-    wins: 150
+    kills: 1500
+    damage: 300000
   epica:
-    kills: 50000
-    damage: 35000000
-    wins: 200
+    kills: 1750
+    damage: 350000
   legendaria:
-    kills: 75000
-    damage: 50000000
-    wins: 250
+    kills: 2000
+    damage: 400000
   mitica:
-    kills: 100000
-    damage: 75000000
-    wins: 350
+    kills: 2250
+    damage: 450000
   secreta:
-    kills: 150000
-    damage: 100000000
-    wins: 500
+    kills: 2500
+    damage: 500000
   ventas:
-    generated: 10000000
-    deliveries: 25000
-    wins: 100
+    generated: 180000
+    deliveries: 600
   regador:
-    healed: 100000
-    deliveries: 25000
-    wins: 200
+    healed: 4200
+    deliveries: 840
 evolutions:
   cactus:
     cactus_evolucionado:
-      kills: 25000
-      damage: 10000000
-      wins: 100
+      kills: 1250
+      damage: 250000
 sacrifice:
   comun:
     cost: 100
@@ -65,7 +55,6 @@ sacrifice:
 metrics:
   kills: '&c☠ Eliminaciones:'
   damage: '&6⚔ Daño:'
-  wins: '&a★ Victorias:'
   generated: '&eDinero generado:'
   healed: '&a♥ Vida restaurada:'
   deliveries: '&bEntregas:'
