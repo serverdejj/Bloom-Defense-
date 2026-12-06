@@ -93,11 +93,3 @@ board-title-scale-v27: 1.48
 
 # Distancia máxima de creación de tablones individuales.
 board-view-distance-v28: 200
-
-board-top-v33: 3.55
-board-text-scale-v33: 0.83
-board-width-factor-v33: 1.05
-board-row-spacing-v33: 0.50
-board-column-offset-v33: 0.82
-board-click-width-v33: 1.10
-board-title-scale-v33: 1.80
