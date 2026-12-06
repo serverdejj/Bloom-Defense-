@@ -147,97 +147,97 @@ premium:
   2: {coins: 48, box: false}
   3: {coins: 52, box: false}
   4: {coins: 56, box: false}
-  5: {title: '&6Bloom &7#5', box: true}
+  5: {box: true}
   6: {coins: 64, box: false}
   7: {coins: 68, box: false}
   8: {coins: 72, box: false}
   9: {coins: 76, box: false}
-  10: {title: '&6Bloom &7#10', box: true}
+  10: {box: true}
   11: {coins: 84, box: false}
   12: {coins: 88, box: false}
   13: {coins: 92, box: false}
   14: {coins: 96, box: false}
-  15: {title: '&6Bloom &7#15', box: true}
+  15: {box: true}
   16: {coins: 104, box: false}
   17: {coins: 108, box: false}
   18: {coins: 112, box: false}
   19: {coins: 116, box: false}
-  20: {title: '&6Bloom &7#20', box: true}
+  20: {box: true}
   21: {coins: 124, box: false}
   22: {coins: 128, box: false}
   23: {coins: 132, box: false}
   24: {coins: 136, box: false}
-  25: {title: '&6Bloom &7#25', box: true}
+  25: {box: true}
   26: {coins: 144, box: false}
   27: {coins: 148, box: false}
   28: {coins: 152, box: false}
   29: {coins: 156, box: false}
-  30: {title: '&6Bloom &7#30', box: true}
+  30: {box: true}
   31: {coins: 164, box: false}
   32: {coins: 168, box: false}
   33: {coins: 172, box: false}
   34: {coins: 176, box: false}
-  35: {title: '&6Bloom &7#35', box: true}
+  35: {box: true}
   36: {coins: 184, box: false}
   37: {coins: 188, box: false}
   38: {coins: 192, box: false}
   39: {coins: 196, box: false}
-  40: {title: '&6Bloom &7#40', box: true}
+  40: {box: true}
   41: {coins: 204, box: false}
   42: {coins: 208, box: false}
   43: {coins: 212, box: false}
   44: {coins: 216, box: false}
-  45: {title: '&6Bloom &7#45', box: true}
+  45: {box: true}
   46: {coins: 224, box: false}
   47: {coins: 228, box: false}
   48: {coins: 232, box: false}
   49: {coins: 236, box: false}
-  50: {title: '&6Bloom &7#50', box: true}
+  50: {box: true}
   51: {coins: 244, box: false}
   52: {coins: 248, box: false}
   53: {coins: 252, box: false}
   54: {coins: 256, box: false}
-  55: {title: '&6Bloom &7#55', box: true}
+  55: {box: true}
   56: {coins: 264, box: false}
   57: {coins: 268, box: false}
   58: {coins: 272, box: false}
   59: {coins: 276, box: false}
-  60: {title: '&6Bloom &7#60', box: true}
+  60: {box: true}
   61: {coins: 284, box: false}
   62: {coins: 288, box: false}
   63: {coins: 292, box: false}
   64: {coins: 296, box: false}
-  65: {title: '&6Bloom &7#65', box: true}
+  65: {box: true}
   66: {coins: 304, box: false}
   67: {coins: 308, box: false}
   68: {coins: 312, box: false}
   69: {coins: 316, box: false}
-  70: {title: '&6Bloom &7#70', box: true}
+  70: {box: true}
   71: {coins: 324, box: false}
   72: {coins: 328, box: false}
   73: {coins: 332, box: false}
   74: {coins: 336, box: false}
-  75: {title: '&6Bloom &7#75', box: true}
+  75: {box: true}
   76: {coins: 344, box: false}
   77: {coins: 348, box: false}
   78: {coins: 352, box: false}
   79: {coins: 356, box: false}
-  80: {title: '&6Bloom &7#80', box: true}
+  80: {box: true}
   81: {coins: 364, box: false}
   82: {coins: 368, box: false}
   83: {coins: 372, box: false}
   84: {coins: 376, box: false}
-  85: {title: '&6Bloom &7#85', box: true}
+  85: {box: true}
   86: {coins: 384, box: false}
   87: {coins: 388, box: false}
   88: {coins: 392, box: false}
   89: {coins: 396, box: false}
-  90: {title: '&6Bloom &7#90', box: true}
+  90: {box: true}
   91: {coins: 404, box: false}
   92: {coins: 408, box: false}
   93: {coins: 412, box: false}
   94: {coins: 416, box: false}
-  95: {title: '&6Bloom &7#95', box: true}
+  95: {box: true}
   96: {coins: 424, box: false}
   97: {coins: 428, box: false}
   98: {coins: 432, box: false}

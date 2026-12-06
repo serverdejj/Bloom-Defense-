@@ -1,9 +1,9 @@
 name: BloomDefense
-version: 0.28.1
+version: 0.28.3
 main: mc.bastion.bloom.BloomDefense
 api-version: '1.21'
 author: BASTION MC
-softdepend: [PlaceholderAPI]
+softdepend: [PlaceholderAPI, LuckPerms]
 commands:
   bloom:
     description: Battle Park
