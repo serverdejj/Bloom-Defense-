@@ -513,8 +513,15 @@ visual-gardener:
   yaw: 0
   scale: 1.25
   label-height: 2.6
-  model-y-offset: 0.0
+  model-y-offset: -0.12
   model-yaw-offset: 0.0
-  props-height: 1.05
-  label: "&aJardinero\n&eVender"
+  props-height: 0.05
+  label: "&aJardinero\n&eComprador"
   props: true
+  sign: true
+  sign-text: "&aJardinero, Comprador\n&e<-----"
+  sign-height: 2.05
+  sign-side: -1.65
+  sign-forward: -0.15
+  sign-scale: 1.0
+  sign-view-range: 16

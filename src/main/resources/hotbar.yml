@@ -37,7 +37,7 @@ items:
   partidas:
     enabled: true
     slot: 7
-    material: COMPASS
+    material: CLOCK
     name: '&bPartidas'
     lore:
     - '&7Clic derecho para abrir'
