@@ -69,5 +69,5 @@ lobby:
   format: |-
     &#44DBB0Plantas: {plants}/{capacity}
     &eSeed Coins: &6{coins}
-    &dNivel {level}
+    &r 
     &7{player}
