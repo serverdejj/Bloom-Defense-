@@ -495,7 +495,7 @@ migration-battle-park-v022: true
 
 welcome:
   enabled: true
-  title: "&#A9E665Battle Park Defense"
+  title: "&#66D260&lB&#6DD164&lA&#74D169&lT&#7BD06D&lT&#82D071&lL&#88CF76&lE &#96CE7E&lP&#9DCE83&lA&#A4CD87&lR&#9CCB82&lK &#8CC877&lD&#84C671&lE&#7CC56C&lF&#74C366&lE&#6CC161&lN&#64C05B&lS&#5CBE56&lE"
   subtitle: "&f¡Bienvenido, {player}!"
   fade-in: 10
   stay: 60
@@ -513,5 +513,8 @@ visual-gardener:
   yaw: 0
   scale: 1.25
   label-height: 2.6
+  model-y-offset: 0.0
+  model-yaw-offset: 0.0
+  props-height: 1.05
   label: "&aJardinero\n&eVender"
   props: true
