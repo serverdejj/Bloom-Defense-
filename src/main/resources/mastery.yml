@@ -31,6 +31,10 @@ evolutions:
     cactus_evolucionado:
       kills: 1250
       damage: 250000
+  nekros:
+    nekros_evolucionado:
+      kills: 2250
+      damage: 450000
 sacrifice:
   comun:
     cost: 100

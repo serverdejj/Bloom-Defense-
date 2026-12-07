@@ -2,6 +2,8 @@
 sale:
   default-price: 10
   prices:
+    nekros: 500
+    nekros_evolucionado: 500
     cactus: 10
     ventas: 10
     hongo: 10

@@ -18,7 +18,8 @@ pools:
   epica:
   - regador
   legendaria: []
-  mitica: []
+  mitica:
+  - nekros
   secreta: []
 rarities:
   comun:
@@ -44,6 +45,7 @@ rarities:
     material: DRAGON_EGG
 boxes:
   comun:
+    nekros-chance: 0.05
     enabled: true
     slot: 10
     name: '&7Caja Común'
@@ -59,6 +61,7 @@ boxes:
       secreta: 0.001
     price-ten: 900
   encantada:
+    nekros-chance: 0.25
     enabled: true
     slot: 12
     name: '&5Caja Encantada'
@@ -74,6 +77,7 @@ boxes:
       secreta: 0.001
     price-ten: 1800
   mistica:
+    nekros-chance: 1.0
     enabled: true
     slot: 14
     name: '&dCaja Mística'

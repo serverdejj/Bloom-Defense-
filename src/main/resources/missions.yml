@@ -93,3 +93,25 @@ board-title-scale-v27: 1.48
 
 # Distancia máxima de creación de tablones individuales.
 board-view-distance-v28: 200
+
+sounds:
+  success:
+    enabled: true
+    sound: entity.player.levelup
+    volume: 0.7
+    pitch: 1.0
+  locked:
+    enabled: true
+    sound: block.note_block.bass
+    volume: 0.7
+    pitch: 1.0
+  claimed:
+    enabled: true
+    sound: block.note_block.didgeridoo
+    volume: 0.7
+    pitch: 1.0
+  switch:
+    enabled: true
+    sound: ui.button.click
+    volume: 0.7
+    pitch: 1.0

@@ -5,6 +5,7 @@ facil:
   view-range: 3.5
   flower-height: 2.2
   flower-scale: 0.8
+  flower-x-offset: -0.055
   format: |-
     &#67E68C&l✦ FÁCIL ✦
     &7────────────
@@ -18,6 +19,7 @@ normal:
   view-range: 3.5
   flower-height: 2.2
   flower-scale: 0.8
+  flower-x-offset: -0.055
   format: |-
     &#FFC267&l✦ NORMAL ✦
     &7────────────
@@ -31,6 +33,7 @@ dificil:
   view-range: 3.5
   flower-height: 2.2
   flower-scale: 0.8
+  flower-x-offset: -0.055
   format: |-
     &#FF666D&l✦ DIFÍCIL ✦
     &7────────────
