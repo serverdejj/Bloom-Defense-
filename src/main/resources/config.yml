@@ -53,13 +53,13 @@ units-3d:
   nekros:
     range: 12.0
     range-per-level: 0.0
-    initial-height: 1.05
-    max-height: 1.35
+    smooth-animations: true
+    visual-size-multiplier: 0.94
+    turn-degrees-per-tick: 16.0
+    spell-trail: true
   nekros_evolucionado:
     range: 12.0
     range-per-level: 0.0
-    initial-height: 1.05
-    max-height: 1.35
 visual-pack:
   pass-box-facing-offset: 0
   pass-box-yaw-offset: 180
