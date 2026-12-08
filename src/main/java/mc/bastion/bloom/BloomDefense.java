@@ -444,7 +444,26 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
                 if(code!=visualFrame){visualFrame=code;display.setItemStack(visualModel(new ItemStack(display.getItemStack().getType()),(casting?"nekro_cast_":"nekro_idle_")+frame));}
                 renderNekroSpell();return;
             }
-            if(elyon(type)){if(tick%10==0&&tick>=disabledUntil&&getConfig().getBoolean("units-3d.elyon.idle-particles",true)){Color hue=type.equals("elyon_shiny")?Color.fromRGB(255,100,55):Color.fromRGB(75,155,255);world.spawnParticle(Particle.DUST,loc.clone().add(0,size()*.93,0),2,size()*.32,size()*.12,size()*.15,0,new Particle.DustOptions(hue,.7f));}if(Float.isFinite(desiredYaw)){Location l=display.getLocation();float yaw=turnTowards(l.getYaw(),desiredYaw,12);if(Math.abs(yaw-l.getYaw())>.01){l.setYaw(yaw);l.setPitch(0);display.teleport(l);}}boolean cast=tick<attackVisualUntil;int f=cast?Math.min(7,(int)Math.max(0,(tick-attackVisualStart)*8/Math.max(1,attackVisualUntil-attackVisualStart))):(int)((tick/4)%8);int code=(cast?100:200)+f;if(code!=visualFrame){visualFrame=code;display.setItemStack(visualModel(new ItemStack(display.getItemStack().getType()),"elyon_"+type+"_"+(cast?"cast_":"idle_")+f));}return;}
+            if(elyon(type)){
+                if(tick%6==0&&tick>=disabledUntil&&getConfig().getBoolean("units-3d.elyon.idle-particles",true)){
+                    Color hue=type.equals("elyon_shiny")?Color.fromRGB(255,100,55):Color.fromRGB(75,155,255);
+                    world.spawnParticle(Particle.DUST,loc.clone().add(0,size()*.95,0),3,size()*.34,size()*.14,size()*.18,0,new Particle.DustOptions(hue,.78f));
+                    world.spawnParticle(Particle.END_ROD,loc.clone().add(0,size()*.86,0),1,size()*.18,size()*.08,size()*.18,.0);
+                }
+                Location l=display.getLocation();
+                float yaw=l.getYaw();
+                if(Float.isFinite(desiredYaw))yaw=turnTowards(l.getYaw(),desiredYaw,10);
+                boolean cast=tick<attackVisualUntil&&tick>=attackVisualStart;
+                int f=cast?Math.min(7,(int)Math.max(0,(tick-attackVisualStart)*8/Math.max(1,attackVisualUntil-attackVisualStart))):(int)((tick/3)%8);
+                int code=(cast?100:200)+f;
+                if(code!=visualFrame){visualFrame=code;display.setItemStack(visualModel(new ItemStack(display.getItemStack().getType()),"elyon_"+type+"_"+(cast?"cast_":"idle_")+f));}
+                double bob=Math.sin((tick+(cast?0:7))*.18)*(cast?.08:.045);
+                l.setY(loc.getY()+size()*.5+bob+(cast?.035:0));
+                l.setYaw((float)(yaw+Math.sin(tick*.09)*(cast?4:2.25)));
+                l.setPitch(0);
+                display.teleport(l);
+                return;
+            }
             int frame=tick<attackVisualUntil?2+(int)(((tick-attackVisualStart)/3)%2):(int)((tick/10)%2);
             if(frame!=visualFrame){visualFrame=frame;display.setItemStack(visualModel(new ItemStack(display.getItemStack().getType()),"unit_"+type+"_"+frame));}
         }
@@ -522,7 +541,7 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
             for(int i=0;i<count;i++){double angle=tick*num(key+"speed",.045)+i*2*Math.PI/count;double x=Math.cos(angle),z=Math.sin(angle),m=Math.max(Math.abs(x),Math.abs(z));Location at=c.clone().add(rx*x/m,num(key+"height",.18)+.12*Math.sin(angle*3+tick*.1),rz*z/m);w.spawnParticle(Particle.DUST,at,1,0,0,0,0,new Particle.DustOptions(tint,size));}
         }
     }
-    private void step(){long start=System.nanoTime();tick++;if(tick%20==0){ensureExclusive();updateExclusiveMenus();partyInvites.entrySet().removeIf(e->e.getValue().expiry()<tick);ambient();ensureSkinCrate();ensureMissionBoard();}if(tick%20==0){restorePlatforms();ensurePlatforms();ensureCrates();ensureVisualProps();ensurePosedNpcs();ensureGardener();ensureGardenerSign();}if(tick%3==0){for(var entry:platformTags.entrySet())if(entry.getValue().isValid())entry.getValue().setText(platformText(entry.getKey()));for(var entry:crateVisuals.entrySet())if(entry.getValue().size()>1&&entry.getValue().get(1) instanceof TextDisplay label&&label.isValid()){String old=label.getText();String next=color(graphicBanner(entry.getKey()));if(!next.isEmpty()&&old!=null)label.setText(old.replaceFirst("[\\uE200-\\uE253]",java.util.regex.Matcher.quoteReplacement(ChatColor.stripColor(next).trim())));}}if(tick%4==0){updateLobbyTags();animatePosedNpcs();}updatePets();if(tick%20==0)for(Player p:Bukkit.getOnlinePlayers())if(inLobby(p)){giveHotbar(p);heldHotbarEffects(p);}for(Queue q:queues)q.update();waitingParticles();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
+    private void step(){long start=System.nanoTime();tick++;if(tick%20==0){ensureExclusive();updateExclusiveMenus();partyInvites.entrySet().removeIf(e->e.getValue().expiry()<tick);ambient();ensureSkinCrate();ensureMissionBoard();}if(tick%20==0){restorePlatforms();ensurePlatforms();ensureCrates();ensureVisualProps();ensurePosedNpcs();ensureGardener();ensureGardenerSign();}if(tick%3==0){for(var entry:platformTags.entrySet())if(entry.getValue().isValid())entry.getValue().setText(platformText(entry.getKey()));for(var entry:crateVisuals.entrySet())if(entry.getValue().size()>1&&entry.getValue().get(1) instanceof TextDisplay label&&label.isValid()){String old=label.getText();String next=color(graphicBanner(entry.getKey()));if(!next.isEmpty()&&old!=null)label.setText(old.replaceFirst("[\\uE200-\\uE253]",java.util.regex.Matcher.quoteReplacement(ChatColor.stripColor(next).trim())));}}if(tick%4==0){updateLobbyTags();animatePosedNpcs();}animateExclusive();updatePets();if(tick%20==0)for(Player p:Bukkit.getOnlinePlayers())if(inLobby(p)){giveHotbar(p);heldHotbarEffects(p);}for(Queue q:queues)q.update();waitingParticles();for(Game g:new ArrayList<>(games))g.update();engineNanos=(engineNanos*19+System.nanoTime()-start)/20;}
 
     private String mt(String key,String fallback){return mastery.getString(key,fallback);}
     private String masteryKey(UUID u,String unit){return u+".mastery."+unit;}
@@ -1070,6 +1089,8 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private YamlConfiguration exclusive;
     private final List<Entity> exclusiveVisuals=new ArrayList<>();
     private TextDisplay exclusiveStock;
+    private ItemDisplay exclusiveModel;
+    private int exclusiveAnimCode=-1;
     private static final String EX="exclusive.elyon.";
     private boolean elyon(String type){return Set.of("elyon","elyon_evolucionado","elyon_shiny").contains(type);}
     private String ex(String key,String fallback){return exclusive.getString(key,fallback);}
@@ -1077,25 +1098,33 @@ public final class BloomDefense extends JavaPlugin implements Listener, TabExecu
     private int exTotal(){return Math.max(0,data.getInt(EX+"total"));}
     private int exSold(){return Math.max(0,data.getInt(EX+"sold"));}
     private int exLeft(){return Math.max(0,exTotal()-exSold());}
-    private int exLimit(){return Math.max(0,data.getInt(EX+"per-player",exclusive.getInt("per-player",1)));}
+    private int exLimit(){return Math.max(0,data.getInt(EX+"per-player",exclusive.getInt("per-player",0)));}
     private String exFormat(String text){return text.replace("{remaining}",""+exLeft()).replace("{total}",""+exTotal()).replace("{price}",""+exPrice()).replace("{sold}",""+exSold());}
     private Location exclusiveLocation(){World w=Bukkit.getWorld(data.getString(EX+"world",""));return w==null?null:new Location(w,data.getDouble(EX+"x"),data.getDouble(EX+"y"),data.getDouble(EX+"z"),(float)data.getDouble(EX+"yaw"),0);}
-    private void clearExclusive(){exclusiveVisuals.forEach(Entity::remove);exclusiveVisuals.clear();exclusiveStock=null;}
+    private void clearExclusive(){exclusiveVisuals.forEach(Entity::remove);exclusiveVisuals.clear();exclusiveStock=null;exclusiveModel=null;exclusiveAnimCode=-1;}
     private void exclusiveText(Location at,String line,double size){TextDisplay d=crateText(at,line,null);var tr=d.getTransformation();tr.getScale().set((float)size);d.setTransformation(tr);d.setViewRange((float)exclusive.getDouble("display.view-range",3.5));exclusiveVisuals.add(d);}
     private void ensureExclusive(){
         Location at=exclusiveLocation();if(at==null||!data.getBoolean(EX+"active")||!at.getWorld().isChunkLoaded(at.getBlockX()>>4,at.getBlockZ()>>4)){clearExclusive();return;}
         if(exclusiveVisuals.isEmpty()||exclusiveVisuals.stream().anyMatch(e->!e.isValid())){
-            clearExclusive();float scale=(float)Math.max(.2,Math.min(5,exclusive.getDouble("display.scale",1.7)));
-            ItemDisplay model=crateItem(at.clone().add(0,scale/2,0),unitIcon("elyon",Material.AMETHYST_SHARD),scale,null);model.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);model.setBillboard(Display.Billboard.FIXED);model.setViewRange((float)exclusive.getDouble("display.view-range",3.5));exclusiveVisuals.add(model);
-            Interaction hit=at.getWorld().spawn(at,Interaction.class,e->{mark(e);e.setInteractionWidth(scale*1.25f);e.setInteractionHeight(scale*1.20f);e.setResponsive(true);});exclusiveVisuals.add(hit);
+            clearExclusive();float scale=(float)Math.max(.2,Math.min(5,exclusive.getDouble("display.scale",2.2)));
+            exclusiveModel=crateItem(at.clone().add(0,scale/2,0),visualModel(new ItemStack(Material.AMETHYST_SHARD),"elyon_elyon_idle_0"),scale,null);exclusiveModel.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);exclusiveModel.setBillboard(Display.Billboard.FIXED);exclusiveModel.setViewRange((float)exclusive.getDouble("display.view-range",3.5));exclusiveVisuals.add(exclusiveModel);
+            Interaction hit=at.getWorld().spawn(at,Interaction.class,e->{mark(e);e.setInteractionWidth(scale*1.35f);e.setInteractionHeight(scale*1.45f);e.setResponsive(true);});exclusiveVisuals.add(hit);
             double y=scale+exclusive.getDouble("display.hologram-offset",.35);
             String name=ex("display.name","&#A5DFFF&lELYON");
             exclusiveText(at.clone().add(0,y+.92,0),name,.85);
-            exclusiveText(at.clone().add(0,y+.61,0),getConfig().getBoolean("visual-pack.enabled",true)?"&f\uE7A0":ex("display.exclusive","&b&lEXCLUSIVA"),.85);
+            exclusiveText(at.clone().add(0,y+.61,0),getConfig().getBoolean("visual-pack.enabled",true)?"&f":ex("display.exclusive","&b&lEXCLUSIVA"),.85);
             exclusiveText(at.clone().add(0,y+.30,0),ex("display.description","&7Guardián del fuego ancestral"),.6);
             exclusiveStock=crateText(at.clone().add(0,y,0),"",null);var tr=exclusiveStock.getTransformation();tr.getScale().set((float)exclusive.getDouble("display.stock-scale",1.05));exclusiveStock.setTransformation(tr);exclusiveStock.setViewRange((float)exclusive.getDouble("display.view-range",3.5));exclusiveVisuals.add(exclusiveStock);
         }
-        String text=color(exLeft()==0?exFormat(ex("display.sold-out","&c&lAGOTADA &7({remaining}/{total})")):exFormat(ex("display.stock","&b&l{remaining} &7/ &f&l{total}")));if(!text.equals(exclusiveStock.getText()))exclusiveStock.setText(text);if(exclusive.getBoolean("display.particles",true)&&exLeft()>0){double f=exclusive.getDouble("display.scale",1.7);Location glow=at.clone().add(0,f*.85,0);at.getWorld().spawnParticle(Particle.DUST,glow,5,f*.40,f*.18,f*.15,.0,new Particle.DustOptions(Color.fromRGB(78,153,255),.8f));}
+        String text=color(exLeft()==0?exFormat(ex("display.sold-out","&c&lAGOTADA &7({remaining}/{total})")):exFormat(ex("display.stock","&b&l{remaining} &7/ &f&l{total}")));if(!text.equals(exclusiveStock.getText()))exclusiveStock.setText(text);if(exclusive.getBoolean("display.particles",true)&&exLeft()>0){double f=exclusive.getDouble("display.scale",2.2);Location glow=at.clone().add(0,f*.85,0);at.getWorld().spawnParticle(Particle.DUST,glow,5,f*.40,f*.18,f*.15,.0,new Particle.DustOptions(Color.fromRGB(78,153,255),.8f));}
+    }
+    private void animateExclusive(){
+        if(exclusiveModel==null||!exclusiveModel.isValid()||!data.getBoolean(EX+"active"))return;
+        Location base=exclusiveLocation();if(base==null)return;
+        double scale=Math.max(.2,Math.min(5,exclusive.getDouble("display.scale",2.2)));
+        long cycle=tick%120;boolean cast=cycle>=78&&cycle<94;int frame=cast?Math.min(7,(int)((cycle-78)*8/16)):(int)((tick/3)%8);int code=(cast?100:200)+frame;
+        if(code!=exclusiveAnimCode){exclusiveAnimCode=code;exclusiveModel.setItemStack(visualModel(new ItemStack(Material.AMETHYST_SHARD),"elyon_elyon_"+(cast?"cast_":"idle_")+frame));}
+        Location pose=base.clone().add(0,scale/2+Math.sin(tick*.12)*.06,0);pose.setYaw((float)(base.getYaw()+Math.sin(tick*.08)*5));pose.setPitch(0);exclusiveModel.teleport(pose);
     }
     private boolean nearExclusive(Player p){Location l=exclusiveLocation();return tradeAllowed(p)&&data.getBoolean(EX+"active")&&l!=null&&p.getWorld()==l.getWorld()&&p.getLocation().distanceSquared(l)<=64;}
     private record ExclusiveMenu(int price,int remaining,int total,boolean confirm) implements InventoryHolder{public Inventory getInventory(){return null;}}
