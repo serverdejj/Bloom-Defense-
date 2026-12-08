@@ -1,0 +1,38 @@
+# El stock y las ventas se guardan juntos con los saldos en players.yml.
+# /bloom exclusiva set elyon <precioSC> <stockTotal>
+per-player: 1
+display:
+  name: '&#A5DFFF&lELYON'
+  exclusive: '&b&lEXCLUSIVA'
+  description: '&7Guardián del fuego ancestral'
+  stock: '&b&l{remaining} &7/ &f&l{total}'
+  sold-out: '&c&lAGOTADA &7({remaining}/{total})'
+  particles: true
+  scale: 1.7
+  hologram-offset: 0.35
+  stock-scale: 1.05
+  view-range: 3.5
+menu:
+  title: '&8Elyon &7| &b{remaining}/{total} &7| &6{price} SC'
+  unit: '&#A5DFFF&lElyon'
+  description:
+    - '&#69D9FFEXCLUSIVA'
+    - '&7Guardián de las llamas ancestrales.'
+    - '&7Drenaje vital y lanzallamas.'
+    - '&7Potencia a los aliados cercanos.'
+  stock: '&bDisponibles: &f{remaining}/{total}'
+  sold: '&7Vendidas: &f{sold}'
+  price: '&ePrecio: &f{price} SC'
+  balance: '&7Tu saldo: &e{balance} SC'
+  buy: '&a&lCOMPRAR'
+  confirm: '&a&lCONFIRMAR COMPRA'
+  sold-out: '&c&lAGOTADA'
+  limit: '&cLímite alcanzado'
+  close: '&cCerrar'
+messages:
+  sold-out: '&cNo quedan unidades.'
+  limit: '&cYa alcanzaste el límite de compra.'
+  funds: '&cNo tienes suficientes Seed Coins.'
+  full: '&cTu colección está llena.'
+  error: '&cNo se pudo guardar. No se realizó el cambio.'
+  success: '&b✦ &a¡Compraste a Elyon!'

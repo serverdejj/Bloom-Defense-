@@ -60,6 +60,17 @@ units-3d:
   nekros_evolucionado:
     range: 12.0
     range-per-level: 0.0
+  elyon:
+    range: 8.0
+    range-per-level: 0.0
+    visual-size-multiplier: 1.15
+    idle-particles: true
+  elyon_evolucionado:
+    range: 8.0
+    range-per-level: 0.0
+  elyon_shiny:
+    range: 8.0
+    range-per-level: 0.0
 visual-pack:
   pass-box-facing-offset: 0
   pass-box-yaw-offset: 180
@@ -336,6 +347,87 @@ plants:
     mode-fixed: 'Fijo'
     mode-lore: '&7Clic para cambiar gratuitamente'
     charge-label: '&5Sombras: {bar} &d{charge}/{goal}'
+  elyon:
+    name: '&#A5DFFFElyon'
+    material: AMETHYST_SHARD
+    rarity: '&#69D9FFEXCLUSIVA'
+    cost: 600
+    damage: 25
+    drain-damage: [25, 40, 60, 80, 100]
+    flame-damage: [100, 175, 250, 325, 400]
+    interval-ticks: 40
+    fixed-interval-ticks: 40
+    initial-fixed: false
+    range: 8.0
+    area-radius: 2.5
+    flame-width: 1.4
+    drain-extra-damage-percent: 20
+    drain-duration-seconds: 5
+    buff-charge: 2500
+    buff-damage-percent: 20
+    buff-duration-seconds: 10
+    limit: 1
+    max-level: 5
+    upgrade-costs: [500, 1000, 1500, 2000]
+    mode-button: '&bCambiar modo: {mode}'
+    mode-area: 'Drenaje vital'
+    mode-fixed: 'Lanzallamas'
+    mode-lore: '&7Clic para cambiar gratuitamente'
+    charge-label: '&bAura: {bar} &f{charge}/{goal}'
+  elyon_evolucionado:
+    name: '&#A5DFFFElyon Evolucionado'
+    material: AMETHYST_SHARD
+    rarity: '&#69D9FFEXCLUSIVA'
+    cost: 600
+    damage: 25
+    drain-damage: [25, 40, 60, 80, 100]
+    flame-damage: [100, 175, 250, 325, 400]
+    interval-ticks: 40
+    fixed-interval-ticks: 40
+    initial-fixed: false
+    range: 8.0
+    area-radius: 2.5
+    flame-width: 1.4
+    drain-extra-damage-percent: 20
+    drain-duration-seconds: 5
+    buff-charge: 2500
+    buff-damage-percent: 20
+    buff-duration-seconds: 10
+    limit: 1
+    max-level: 5
+    upgrade-costs: [500, 1000, 1500, 2000]
+    mode-button: '&bCambiar modo: {mode}'
+    mode-area: 'Drenaje vital'
+    mode-fixed: 'Lanzallamas'
+    mode-lore: '&7Clic para cambiar gratuitamente'
+    charge-label: '&bAura: {bar} &f{charge}/{goal}'
+  elyon_shiny:
+    name: '&#A5DFFFElyon Shiny'
+    material: AMETHYST_SHARD
+    rarity: '&#69D9FFEXCLUSIVA'
+    cost: 600
+    damage: 25
+    drain-damage: [25, 40, 60, 80, 100]
+    flame-damage: [100, 175, 250, 325, 400]
+    interval-ticks: 40
+    fixed-interval-ticks: 40
+    initial-fixed: false
+    range: 8.0
+    area-radius: 2.5
+    flame-width: 1.4
+    drain-extra-damage-percent: 20
+    drain-duration-seconds: 5
+    buff-charge: 2500
+    buff-damage-percent: 20
+    buff-duration-seconds: 10
+    limit: 1
+    max-level: 5
+    upgrade-costs: [500, 1000, 1500, 2000]
+    mode-button: '&bCambiar modo: {mode}'
+    mode-area: 'Drenaje vital'
+    mode-fixed: 'Lanzallamas'
+    mode-lore: '&7Clic para cambiar gratuitamente'
+    charge-label: '&bAura: {bar} &f{charge}/{goal}'
 shadow-shield:
   base-label: " &5◆ {hits}"
 messages:
