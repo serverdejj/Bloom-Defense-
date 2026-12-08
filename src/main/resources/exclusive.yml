@@ -1,6 +1,5 @@
 # El stock y las ventas se guardan juntos con los saldos en players.yml.
 # /bloom exclusiva set elyon <precioSC> <stockTotal>
-per-player: 0
 display:
   name: '&#A5DFFF&lELYON'
   exclusive: '&b&lEXCLUSIVA'
@@ -8,7 +7,7 @@ display:
   stock: '&b&l{remaining} &7/ &f&l{total}'
   sold-out: '&c&lAGOTADA &7({remaining}/{total})'
   particles: true
-  scale: 2.2
+  scale: 2.8
   hologram-offset: 0.35
   stock-scale: 1.05
   view-range: 3.5

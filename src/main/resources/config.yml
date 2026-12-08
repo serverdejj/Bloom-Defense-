@@ -63,7 +63,8 @@ units-3d:
   elyon:
     range: 8.0
     range-per-level: 0.0
-    visual-size-multiplier: 1.65
+    initial-display-scale: 1.55
+    max-display-scale: 1.75
     idle-particles: true
   elyon_evolucionado:
     range: 8.0
