@@ -1,5 +1,5 @@
 name: BloomDefense
-version: 0.30.0
+version: 0.30.1
 main: mc.bastion.bloom.BloomDefense
 api-version: '1.21'
 author: BASTION MC
